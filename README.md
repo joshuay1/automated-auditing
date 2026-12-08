@@ -7,8 +7,7 @@ For GitHub Pages, publish this folder as a new repository and select the main
 branch, root folder, in the repository's Pages settings.
 
 All fonts, scripts, styles and illustrations are local. Research citations link
-to external sources. No analytics, backend, credentials or draft-source files
-are included. The font license notices are retained in `assets/fonts/`.
+to external sources. Font license notices are retained in `assets/fonts/`.
 
 ## Working together
 

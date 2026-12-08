@@ -1,4 +1,3 @@
-// Progressive mobile reading controls; original SVGs and semantic tables remain intact.
 (() => {
   const narrow = matchMedia('(max-width: 650px)');
   let serial = 0, opener, savedOverflow;

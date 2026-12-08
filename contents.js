@@ -1,4 +1,3 @@
-// Native anchor links remain usable without JavaScript.
 (() => {
   const rail = document.querySelector('.reading-rail');
   const panel = rail?.querySelector('details');

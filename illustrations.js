@@ -1,4 +1,3 @@
-// Theme and size messages are exchanged only with this page's own frames.
 (() => {
   const frames = [...document.querySelectorAll('.scroll-illustration iframe')];
   const sendTheme = frame => frame.contentWindow?.postMessage({

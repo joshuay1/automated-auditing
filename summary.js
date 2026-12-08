@@ -1,4 +1,3 @@
-// Scroll-paced summary spotlight. All manuscript text stays readable without JS.
 (() => {
   const list = document.querySelector('.summary-list');
   const items = [...document.querySelectorAll('.summary-item')];

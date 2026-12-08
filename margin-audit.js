@@ -13,11 +13,11 @@
     node, body: node.querySelector('[data-actor-body]'),
     feet: [...node.querySelectorAll('[data-foot]')],
     paper: node.querySelector('[data-actor-paper]'),
-    note: node.querySelector('[data-actor-note]')
+    note: node.querySelector('[data-actor-note]'),
+    writing: node.querySelector('[data-actor-writing]')
   }));
   const signal = scene.querySelector('[data-audit-signal]');
   const signalKinds = [...scene.querySelectorAll('[data-signal-kind]')];
-  const findings = [...scene.querySelectorAll('[data-finding]')];
   const evidenceTray = scene.querySelector('[data-evidence-tray]');
   const evidence = [...scene.querySelectorAll('[data-evidence]')];
   const report = scene.querySelector('[data-audit-report]');
@@ -31,9 +31,8 @@
   ];
   const encounters = [[.17,.20,0],[.20,.23,1],[.43,.485,0],[.485,.54,2],[.82,.86,1],[.86,.90,3]];
   const stages = ['collect','trace','compare','investigate','challenge','report'];
-  const transfers = [[.56,.62],[.72,.78],[.86,.9]];
   const stageEdges = [0,.15,.34,.6,.78,.9];
-  const evidenceEdges = [.06,.21,.38,.54,.69,.82];
+  const evidenceEdges = [.18,.5];
   let room = false;
   let active = false;
   let frame = 0;
@@ -68,6 +67,8 @@
   }
 
   function position(route, phase) {
+    const last = route[route.length-1];
+    if (phase >= last[0]) return {x:last[1],y:last[2],walking:false};
     const end = route.findIndex(point => point[0] > phase);
     const a = route[Math.max(0, end - 1)];
     const b = route[end < 0 ? route.length - 1 : end];
@@ -77,10 +78,21 @@
   }
 
   function paint() {
-    const phase = (clock / 4200) % 1;
-    const story = hero ? 0 : progress;
+    const story = hero ? 0 : clamp(clock / 23100);
+    const phase = ((hero ? clock : Math.min(clock, .78 * 23100)) / 4200) % 1;
+    const gathering = clamp((story - .78) / .16);
     const stage = stageEdges.reduce((current, edge, i) => story >= edge ? i : current, 0);
-    const points = routes.map(route => position(route, phase));
+    const points = routes.map((route,i) => {
+      const start = position(route, phase);
+      if (!gathering) return start;
+      const paths = [
+        [[0,start.x,start.y],[.15,112,292],[.38,112,363],[.7,58,450],[1,58,450]],
+        [[0,start.x,start.y],[.25,start.x,start.y],[.47,112,292],[.72,112,363],[1,164,450]],
+        [[0,start.x,start.y],[.45,58,511],[1,58,511]],
+        [[0,start.x,start.y],[.55,164,511],[1,164,511]]
+      ];
+      return position(paths[i], gathering);
+    });
     for (let pass = 0; pass < 8; pass++) {
       for (let i = 0; i < points.length; i++) {
         for (let j = i + 1; j < points.length; j++) {
@@ -97,7 +109,7 @@
       }
       points.forEach((p,i) => {
         p.x = Math.max(38,Math.min(182,p.x));
-        p.y = Math.max(i < 2 ? 122 : 376,Math.min(455,p.y));
+        p.y = Math.max(i < 2 ? 122 : 376,Math.min(520,p.y));
         if (i < 2 && p.y >= 310 && p.y <= 374) p.x = Math.max(103,Math.min(121,p.x));
       });
     }
@@ -109,10 +121,12 @@
       actor.feet[0].setAttribute('transform', `translate(0 ${stride * 2})`);
       actor.feet[1].setAttribute('transform', `translate(0 ${-stride * 2})`);
       if (actor.paper) actor.paper.setAttribute('opacity', story > .06 && p.y < 310 ? '1' : '0');
-      if (actor.note) actor.note.setAttribute('opacity', story > .4 && p.y > 374 ? '1' : '0');
+      if (actor.note) actor.note.setAttribute('opacity', story > .4 && story < .9 && p.y > 374 ? '1' : '0');
+      actor.writing.setAttribute('opacity',clamp((story-.94)/.02));
+      actor.writing.setAttribute('transform',`translate(0 ${story > .94 && story < 1 ? Math.sin(clock/24+i)*1.2 : 0})`);
     });
     const encounter = encounters.find(([a,b]) => phase >= a && phase < b);
-    if (encounter) {
+    if (encounter && !gathering) {
       const [a,b,i] = encounter;
       const x = Math.max(34,Math.min(186,points[i].x));
       const y = points[i].y-55;
@@ -125,11 +139,10 @@
       signal.dataset.speaker = '';
     }
     signalKinds.forEach((icon,i) => icon.setAttribute('opacity',i===stage?'1':'0'));
-    findings.forEach((finding,i) => finding.setAttribute('opacity',clamp((story-transfers[i][1])/.02)));
     evidenceTray.setAttribute('opacity', clamp((story-.03)/.03));
     evidence.forEach((card,i) => card.setAttribute('opacity', clamp((story-evidenceEdges[i])/.025)));
-    report.setAttribute('opacity', clamp((story-.87)/.055));
-    reportLines.forEach((line,i) => line.setAttribute('opacity', clamp((story-(.915+i*.025))/.02)));
+    report.setAttribute('opacity', clamp((story-.91)/.03));
+    reportLines.forEach((line,i) => line.setAttribute('opacity', clamp((story-(.94+i*.02))/.02)));
     scene.dataset.phase = phase.toFixed(3);
     scene.dataset.stage = stages[stage];
     scene.dataset.progress = story.toFixed(4);

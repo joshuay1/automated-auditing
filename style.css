@@ -412,3 +412,25 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
  .summary-word{color:var(--heading);transition:none}
 }
 @media print{.summary-word{color:inherit!important}.summary-item::before{display:none!important}}
+
+@media screen{
+ .reading-layout :is(.manuscript-table-scroll,.comparison-scroll){overflow:visible;max-height:none}
+ .reading-layout :is(.manuscript-table,.arrangement-table){width:100%;min-width:0;table-layout:fixed;font-size:1rem;line-height:1.55}
+ .reading-layout :is(.manuscript-table,.arrangement-table) :is(th,td){position:static;padding:14px 10px;overflow-wrap:anywhere;hyphens:auto}
+ .reading-layout :is(.manuscript-table,.arrangement-table) p{font-size:inherit;line-height:inherit}
+ .reading-layout .arrangement-description{width:40%}
+ .reading-layout .status-badge{min-width:0;max-width:100%;padding:4px;gap:4px;flex-wrap:wrap;font-size:.875rem}
+ .reading-layout .manuscript-table .list-item{gap:4px;margin-bottom:8px}
+ .reading-layout .manuscript-table .list-marker{flex-basis:10px}
+ .reading-layout .manuscript-table :is(.level-1,.level-2,.level-3){margin-left:0}
+}
+@media screen and (max-width:650px){
+ .reading-layout :is(.manuscript-table,.arrangement-table){font-size:.875rem;line-height:1.5}
+ .reading-layout :is(.manuscript-table,.arrangement-table) :is(th,td){padding:12px 5px}
+ .reading-layout .manuscript-table :is(th:first-child,col:first-child){width:26%}
+ .reading-layout .arrangement-description{width:37%}
+ .reading-layout .arrangement-table thead th{font-size:.75rem}
+ .reading-layout .arrangement-table tbody th strong{font-size:.875rem}
+ .reading-layout .status-badge{font-size:.75rem;gap:2px;padding:2px}
+ .reading-layout .status-symbol{font-size:16px;width:16px;height:18px}
+}

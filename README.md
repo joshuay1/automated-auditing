@@ -16,7 +16,8 @@ request. Coauthors with write access can create a branch here and open a pull
 request into `main`. Review changes before merging; `main` is the published page.
 
 Edit `index.html` for the text and inline SVG figures, `style.css` for typography
-and layout, and `motion/pace.html` / `motion/pace.js` for the looping animation.
+and layout, `margin-audit.js` for the scrolling side investigation, and
+`motion/pace.html` / `motion/pace.js` for the looping animation.
 Keep tables as HTML tables and preserve citation links and section anchors.
 Keep animation playback automatic with no pause or replay buttons.
 

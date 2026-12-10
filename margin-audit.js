@@ -38,10 +38,10 @@
     trace: {pose:[[60,292],[78,180],[44,405],[181,450]], icon:'trace', speakers:[1,0]},
     custody: {pose:[[80,245],[164,205],[44,405],[181,450]], icon:'privacy', speakers:[0,1], gate:true},
     compare: {pose:[[80,245],[136,245],[44,405],[181,450]], icon:'compare', speakers:[1,0]},
-    review: {pose:[[91,405],[164,205],[44,405],[181,450]], icon:'report', speakers:[0,2]},
+    review: {pose:[[80,245],[164,205],[78,180],[181,450]], icon:'report', speakers:[0,2]},
     independent: {pose:[[65,177],[134,450],[44,405],[181,450]], icon:'report', speakers:[1,3]},
-    pilot: {pose:[[91,405],[134,450],[44,405],[181,450]], icon:'compare', speakers:[2,1]},
-    verify: {pose:[[65,177],[136,245],[44,405],[181,450]], icon:'trace', speakers:[0,1]},
+    pilot: {pose:[[65,177],[134,450],[136,245],[181,450]], icon:'compare', speakers:[2,0]},
+    verify: {pose:[[65,177],[136,245],[60,292],[181,450]], icon:'trace', speakers:[2,1]},
     risks: {pose:[[60,292],[164,205],[58,420],[181,450]], icon:'challenge', speakers:[0,1], gap:true},
     challenge: {pose:[[91,405],[136,245],[44,405],[181,450]], icon:'challenge', speakers:[2,0], gap:true},
     participation: {pose:shared, icon:'compare', speakers:[2,3]},
@@ -89,12 +89,16 @@
     return {x:a[1]+(b[1]-a[1])*ease,y:a[2]+(b[2]-a[2])*ease,walking:a[1]!==b[1] || a[2]!==b[2]};
   }
 
-  function travel(from, to, phase, actor, sharedCrossing) {
-    const times = sharedCrossing && actor<2
-      ? (actor===0 ? [.02,.10,.20,.32] : [.32,.42,.52,.62])
+  function travel(from, to, phase, actor, crossings) {
+    // Humans and agents share the gate, taking turns when paths cross.
+    const slot = crossings.indexOf(actor);
+    const span = .6 / Math.max(1,crossings.length);
+    const begin = .02 + Math.max(0,slot)*span;
+    const times = slot>=0 && crossings.length>1
+      ? [begin,begin+span*.27,begin+span*.60,begin+span]
       : [actor===1?.12:.04,.28,.44,.62];
     const route = [[0,...from],[times[0],...from]];
-    if (actor < 2 && (from[1] < 330) !== (to[1] < 330)) {
+    if ((from[1] < 330) !== (to[1] < 330)) {
       const entering = to[1] < 330;
       route.push([times[1],112,entering?363:292],[times[2],112,entering?292:363]);
     }
@@ -111,9 +115,10 @@
     const previous = modes[milestones[Math.max(0,index-1)]?.mode || 'collect'].pose;
     const phase = hero ? clock : clock-index;
     const ending = hero ? 0 : clamp(clock-reportIndex);
-    const sharedCrossing = [0,1].every(i=>(previous[i][1]<330)!==(mode.pose[i][1]<330));
     const destinations = hero ? modes.claims.pose : mode.pose;
-    const points = destinations.map((to,i) => travel(hero?home[i]:previous[i],to,phase,i,sharedCrossing));
+    const origins = hero ? home : previous;
+    const crossings = destinations.map((to,i)=>(origins[i][1]<330)!==(to[1]<330)?i:-1).filter(i=>i>=0);
+    const points = destinations.map((to,i) => travel(origins[i],to,phase,i,crossings));
     for (let pass = 0; pass < 8; pass++) {
       for (let i = 0; i < points.length; i++) for (let j = i+1; j < points.length; j++) {
         const a = points[i], b = points[j];
@@ -128,8 +133,8 @@
       }
       points.forEach((p,i) => {
         p.x = Math.max(38,Math.min(182,p.x));
-        p.y = Math.max(i<2?122:376,Math.min(520,p.y));
-        if (i<2 && p.y>=310 && p.y<=374) p.x = Math.max(103,Math.min(121,p.x));
+        p.y = Math.max(i===3?376:122,Math.min(520,p.y));
+        if (p.y>=310 && p.y<=374) p.x = Math.max(103,Math.min(121,p.x));
       });
     }
     actors.forEach((actor,i) => {

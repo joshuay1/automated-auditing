@@ -390,6 +390,8 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
  .summary-story .summary-item{--summary-color:var(--blue);position:relative;grid-template-columns:72px minmax(0,1fr);gap:28px;min-height:72svh;padding-block:64px;align-content:center;scroll-margin-block:110px}
  .summary-story .summary-item:nth-child(3n+2){--summary-color:var(--accent)}
  .summary-story .summary-item:nth-child(3n){--summary-color:var(--violet)}
+ .summary-story .summary-item::before{content:'';position:absolute;inset:0 -16px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 55% 42%,color-mix(in srgb,var(--summary-color) 12%,transparent),transparent 68%);opacity:0;transition:opacity .6s ease}
+ .summary-story .summary-item.is-summary-active::before{opacity:1}
  .summary-story .summary-number{position:sticky;top:120px;align-self:start;padding:0;font-size:clamp(3rem,5vw,4.5rem);line-height:1;color:var(--summary-color);opacity:.55;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
  .summary-story .is-summary-active .summary-number{opacity:1;transform:none}
  .summary-story .summary-takeaway{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.28;letter-spacing:-.025em;margin-bottom:24px}
@@ -400,13 +402,15 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
  .summary-story .summary-item{grid-template-columns:32px minmax(0,1fr);gap:16px;min-height:0;padding-block:40px}
  .summary-story .summary-number{font-size:1.75rem;top:90px;padding-top:3px}
  .summary-story .summary-takeaway{font-size:1.375rem;line-height:1.35;margin-bottom:20px}
+ .summary-story .summary-item::before{inset:0}
 }
 @media (prefers-reduced-motion:reduce){
  .summary-story .summary-item{min-height:0}
  .summary-story .summary-number{position:static;transform:none;opacity:1;transition:none}
+ .summary-story .summary-item::before{display:none}
  .summary-word{color:var(--heading);transition:none}
 }
-@media print{.summary-word{color:inherit!important}}
+@media print{.summary-word{color:inherit!important}.summary-item::before{display:none!important}}
 
 .margin-audit{position:fixed;top:max(110px,calc((100vh - 560px)/2));height:min(560px,calc(100vh - 150px));pointer-events:none;user-select:none;opacity:0;transition:opacity .6s ease;z-index:0;contain:layout style paint}
 .margin-audit[hidden]{display:none}

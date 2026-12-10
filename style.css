@@ -1,6 +1,6 @@
 @font-face{font-family:Inter;src:url('assets/fonts/inter-1.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url('assets/fonts/inter-3.ttf') format('truetype');font-weight:600 900;font-display:swap}
-@font-face{font-family:Pixel;src:url('assets/fonts/vt323.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Pixel;src:url('assets/fonts/audit-pixel-wide.woff2') format('woff2');font-weight:400;font-display:swap}
 :root{color-scheme:dark;--background:#0b1214;--text:#dce4e4;--muted:#aebebd;--accent:#a5dac5;--line:#304142;--heading:#eff5f3;--description:#d0dfdb;--emphasis:#c7eddb;--surface:#18292b;--scrollbar:#819f94;--light-display:none;--dark-display:block}
 @media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--background:#fafbf8;--text:#293735;--muted:#566560;--accent:#24634f;--line:#d4ddd6;--heading:#172c25;--description:#41584e;--emphasis:#265b48;--surface:#e6eee7;--scrollbar:#718c7d;--light-display:block;--dark-display:none}}
 :root[data-theme="light"]{color-scheme:light;--background:#fafbf8;--text:#293735;--muted:#566560;--accent:#24634f;--line:#d4ddd6;--heading:#172c25;--description:#41584e;--emphasis:#265b48;--surface:#e6eee7;--scrollbar:#718c7d;--light-display:block;--dark-display:none}

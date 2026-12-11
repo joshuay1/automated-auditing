@@ -28,10 +28,10 @@ in the HTML so returning readers receive the new version.
 ## Manuscript sync
 
 Content reflects the collaborative Main draft checked on December 11, 2026,
-including its proposed text. Figures are native inline SVG using the site’s
-fonts and theme colours; simple diagrams reflow as HTML on phones. The research
-map has source selection and zoom controls. Tables remain semantic HTML and
-stack into labelled rows on phones. Keep this web presentation when syncing
-manuscript content; do not replace figures or tables with document images.
+including its proposed text. Preserve the original web figure design: inline
+SVG, pixel typography, theme colours and diagram geometry. The same diagrams
+remain visible on phones. Keep tables as row-and-column HTML tables on every
+screen size; do not convert them into cards or stacked labelled entries. Mobile
+body text is 16 px. Draft syncs update content without redesigning these elements.
 Editorial Before/After comparisons are omitted. Table 1 keeps its web-specific
 caption because the site uses explicit status symbols.

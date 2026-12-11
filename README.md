@@ -28,9 +28,10 @@ in the HTML so returning readers receive the new version.
 ## Manuscript sync
 
 Content reflects the collaborative Main draft checked on December 11, 2026,
-including its proposed text. The site uses the latest “After” figures: Figure 1
-v53, Figure 2 v72, and Figure 3 v19, stored in `assets/figures/`. Figures 1 and 3
-use the manuscript’s rendered PNGs to preserve font metrics across browsers;
-Figure 2’s SVG embeds its font. Editorial comparison labels and superseded
-“Before” figures are omitted. Table 1 keeps its web-specific caption because
-the site uses explicit status symbols rather than the draft’s shading scale.
+including its proposed text. Figures are native inline SVG using the site’s
+fonts and theme colours; simple diagrams reflow as HTML on phones. The research
+map has source selection and zoom controls. Tables remain semantic HTML and
+stack into labelled rows on phones. Keep this web presentation when syncing
+manuscript content; do not replace figures or tables with document images.
+Editorial Before/After comparisons are omitted. Table 1 keeps its web-specific
+caption because the site uses explicit status symbols.

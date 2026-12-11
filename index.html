@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automated Auditing</title><meta name="description" content="Read the collaborative white paper on automated auditing and scalable oversight of frontier AI.">
-<script src="theme.js?v=2dab0e0b2724"></script><script defer src="illustrations.js?v=b3926a7982ae"></script><script defer src="summary.js?v=f67c3e888831"></script><script defer src="contents.js?v=a6c95a3d0f4c"></script><script defer src="margin-audit.js?v=103ca8744f16"></script><link rel="icon" href="assets/favicon.svg?v=3c071bed35d1" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=b0c249b3da31"></head><body><a class="skip-link" href="#paper">Skip to the paper</a>
+<script src="theme.js?v=2dab0e0b2724"></script><script defer src="illustrations.js?v=b3926a7982ae"></script><script defer src="summary.js?v=f67c3e888831"></script><script defer src="reading.js?v=f1162fe21c50"></script><script defer src="contents.js?v=a6c95a3d0f4c"></script><script defer src="margin-audit.js?v=103ca8744f16"></script><link rel="icon" href="assets/favicon.svg?v=3c071bed35d1" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=fccda3118aee"></head><body><a class="skip-link" href="#paper">Skip to the paper</a>
 <header><a class="wordmark" href="#paper">Automated Auditing</a><div class="header-links"><div class="theme-switch" hidden><button type="button" data-toggle-theme aria-label="Switch color theme">Dark mode</button></div></div></header>
 <div class="reading-layout"><aside class="reading-rail"><details id="contents" open><summary><span class="toc-title">Contents</span><span class="toc-current">Overview</span></summary><nav aria-label="Table of contents"><ol class="toc-list"><li class="toc-group"><a href="#paper" data-section="paper">Overview</a></li><li class="toc-group"><a href="#h.vhnnxsiemctf" data-section="h.vhnnxsiemctf">Summary</a></li><li class="toc-group"><a href="#h.9nf0ruitwnmi" data-section="h.9nf0ruitwnmi">1. Introduction</a></li><li class="toc-group"><a href="#h.x4rhxwdnfwbj" data-section="h.x4rhxwdnfwbj">2. A framework for automated auditing</a><ol class="toc-subsections"><li><a href="#h.bjwkb6uryc7v" data-section="h.bjwkb6uryc7v">2.1 Audit scope</a></li><li><a href="#h.2goncu9ckmnx" data-section="h.2goncu9ckmnx">2.2 Categories of auditable claims</a></li><li><a href="#h.cmtnm1hm6rvx" data-section="h.cmtnm1hm6rvx">2.3 Investigative autonomy</a></li><li><a href="#h.xbssf3d73fyd" data-section="h.xbssf3d73fyd">2.4 Access and disclosure</a></li></ol></li><li class="toc-group"><a href="#h.brb0z6qyi71r" data-section="h.brb0z6qyi71r">3. Minimum requirements for credible automated auditing</a><ol class="toc-subsections"><li><a href="#h.19f5hyvaxxxz" data-section="h.19f5hyvaxxxz">3.1 Complete, tamper-evident logging</a></li><li><a href="#h.ezao6byeicts" data-section="h.ezao6byeicts">3.2 Protected access to evidence</a></li><li><a href="#h.uiy3tbyekniz" data-section="h.uiy3tbyekniz">3.3 Reliable AI auditors</a></li><li><a href="#h.fd2mctpkywzr" data-section="h.fd2mctpkywzr">3.4 Reviewable findings</a></li><li><a href="#h.uyhg2xt1dfv" data-section="h.uyhg2xt1dfv">3.5 Independence from the auditee</a></li></ol></li><li class="toc-group"><a href="#h.hj9rvjd6a3o6" data-section="h.hj9rvjd6a3o6">4. Towards practical automated auditing</a><ol class="toc-subsections"><li><a href="#h.miu8ftag3nom" data-section="h.miu8ftag3nom">4.1 Human–AI hybrid auditing</a></li><li><a href="#h.c4wdfenkongf" data-section="h.c4wdfenkongf">4.2 Choosing and evaluating pilots</a></li><li><a href="#h.lr3gpn9bqy7m" data-section="h.lr3gpn9bqy7m">4.3 Verification and trust in automated auditing</a></li><li><a href="#h.whslgvnh97go" data-section="h.whslgvnh97go">4.4 Risks and failure modes of automated auditing</a></li></ol></li><li class="toc-group"><a href="#h.edrdcnh73s9f" data-section="h.edrdcnh73s9f">5. Open problems in automated auditing</a><ol class="toc-subsections"><li><a href="#h.i1mo761p98bq" data-section="h.i1mo761p98bq">5.1 Logging and evidence</a></li><li><a href="#h.jdb5ckhw0nhl" data-section="h.jdb5ckhw0nhl">5.2 Access and confidentiality</a></li><li><a href="#h.4sdtzkjfawts" data-section="h.4sdtzkjfawts">5.3 Evaluating AI auditors</a></li><li><a href="#h.4sdtzkjfawts-34" data-section="h.4sdtzkjfawts-34">5.4 Adversarial robustness and control</a></li><li><a href="#h.enh2hal1ogx6" data-section="h.enh2hal1ogx6">5.5 Infrastructure, trust, and verification</a></li><li><a href="#h.iwugvmkfvvdw" data-section="h.iwugvmkfvvdw">5.6 Institutions and public participation</a></li></ol></li><li class="toc-group"><a href="#h.o8gqp4hahbar" data-section="h.o8gqp4hahbar">6. Conclusion</a></li><li class="toc-group"><a href="#h.83y1x9fv8rld" data-section="h.83y1x9fv8rld">References</a></li><li class="toc-group"><a href="#h.wn340jrbr3w4" data-section="h.wn340jrbr3w4">Appendix A. Catalog of audit claims</a><ol class="toc-subsections"><li><a href="#h.1l6d4hwpiuiv" data-section="h.1l6d4hwpiuiv">A.1 Research activity and capability development</a></li><li><a href="#h.p0oq33a1d31p" data-section="h.p0oq33a1d31p">A.2 Training objectives and public commitments</a></li><li><a href="#h.3flkogbwivav" data-section="h.3flkogbwivav">A.3 Data use, privacy and retention</a></li><li><a href="#h.7kurj2e1i69" data-section="h.7kurj2e1i69">A.4 Safety evidence and deployed-system identity</a></li><li><a href="#h.4a0brw5mn8s5" data-section="h.4a0brw5mn8s5">A.5 Monitoring, control and shutdown</a></li><li><a href="#h.24n0usml10i" data-section="h.24n0usml10i">A.6 Security and misuse prevention</a></li><li><a href="#h.qw0tl6e55nx6" data-section="h.qw0tl6e55nx6">A.7 Pacing and restricted research</a></li><li><a href="#h.vqr6iq9l5i36" data-section="h.vqr6iq9l5i36">A.8 Consequential decisions and institutional oversight</a></li><li><a href="#h.lb1iuy2yf2zq" data-section="h.lb1iuy2yf2zq">A.9 Incident reconstruction, exposure and response</a></li></ol></li><li class="toc-group"><a href="#h.eqfe29imqxcd" data-section="h.eqfe29imqxcd">Appendix B. Example auditing scopes</a><ol class="toc-subsections"><li><a href="#h.oucvbb8lis0z" data-section="h.oucvbb8lis0z">B.1 Information relevant to all claims</a></li><li><a href="#h.wf0amwa527wj" data-section="h.wf0amwa527wj">B.2 Example scope: verifying training-related commitments</a></li><li><a href="#h.uyu9mlymdams" data-section="h.uyu9mlymdams">B.3 Example scope: mandatory incident reporting</a></li></ol></li><li class="toc-group"><a href="#h.3btwcd6bvs62" data-section="h.3btwcd6bvs62">Appendix C. Log correctness</a><ol class="toc-subsections"><li><a href="#h.tcqklftif7ip" data-section="h.tcqklftif7ip">C.1 Defining correctness</a></li><li><a href="#h.g8kdxs8cnky2" data-section="h.g8kdxs8cnky2">C.2 Types of correctness failure</a></li><li><a href="#h.2e2ew3jq2i8y" data-section="h.2e2ew3jq2i8y">C.3 Existing relevant standards and work on correctness</a></li><li><a href="#h.wxb0ql1kkiky" data-section="h.wxb0ql1kkiky">C.4 Enforcing correctness</a></li></ol></li><li class="toc-group"><a href="#h.ulbe0sp5dmvo" data-section="h.ulbe0sp5dmvo">Appendix D. Related work and the auditing landscape</a></li><li class="toc-group"><a href="#h.6qdidsfva6pj" data-section="h.6qdidsfva6pj">Appendix E. Sources for Figure 2</a></li><li class="toc-group"><a href="#notes" data-section="notes">Notes</a></li></ol></nav></details></aside><main id="paper" tabindex="-1"><article><div class="paper-title"><h1><span class="title-prefix">Automated Auditing</span><span class="sr-only">:</span> Expanding Independent Oversight of Frontier AI Companies
 </h1></div>
@@ -28,7 +28,14 @@
 </p>
 <p>Auditing itself is not new, and for decades, regulated industries have relied on human auditors to verify that they comply with the rules that govern them. But with AI becoming more integrated in development and business operations, what is changing quickly is what there is to audit. Many companies and organizations now use AI to write code, build products, and automate internal processes, and frontier AI companies use it to conduct research, run experiments, and train new models. Because LLM-based agents carry out much of this work, it leaves agentic traces, sequential logs of model reasoning, tool calls and environment outputs that did not exist until very recently.
 </p>
-<figure class="native-figure manuscript-figure web-manuscript-figure" id="figure-kix.kv9za75xmx4i"><div class="figure-viewport" tabindex="0" role="region" aria-label="Auditing workflow: protected investigation, controlled disclosure, independent review, and requests for additional access. Scroll horizontally on narrow screens."><img class="manuscript-source-art" src="assets/figures/figure-1-v53.png" alt="Auditing workflow: protected investigation, controlled disclosure, independent review, and requests for additional access. Scroll horizontally on narrow screens." loading="lazy"></div></figure>
+<figure class="native-figure manuscript-figure web-manuscript-figure reflow-figure" id="figure-kix.kv9za75xmx4i"><div class="figure-viewport" tabindex="0" role="region" aria-label="Auditing workflow: protected investigation, controlled disclosure, independent review, and requests for additional access. Scroll horizontally on narrow screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" class="web-manuscript-art" role="img" aria-labelledby="workflow-title workflow-desc"><title id="workflow-title">Protected investigation and accountable oversight</title><desc id="workflow-desc">Auditing workflow: protected investigation, controlled disclosure, independent review, and requests for additional access. The audit contact decides on requests beyond scope. The oversight body reviews findings, challenges conclusions and decides action.</desc><defs><marker id="workflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--accent)"/></marker></defs><rect x="16" y="16" width="770" height="485" rx="10" fill="var(--background)" stroke="var(--line)" stroke-width="1.5"/><text x="38" y="52" font-size="22" font-weight="600" text-anchor="start" fill="var(--heading)"><tspan x="38" dy="0">Frontier AI companies / AI-driven organizations</tspan></text><rect x="300" y="90" width="460" height="275" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/><text x="322" y="124" font-size="20" font-weight="600" text-anchor="start" fill="var(--heading)"><tspan x="322" dy="0">Trusted execution</tspan><tspan x="322" dy="26">environment (TEE)</tspan></text><rect x="38" y="200" width="190" height="75" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/><text x="133" y="244" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="133" dy="0">Data and logs</tspan></text><rect x="327" y="200" width="158" height="75" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/><text x="406" y="231" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="406" dy="0">Working</tspan><tspan x="406" dy="26">copies</tspan></text><rect x="570" y="200" width="164" height="75" rx="10" fill="var(--background)" stroke="var(--accent)" stroke-width="1.5"/><text x="652" y="231" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="652" dy="0">Auditing</tspan><tspan x="652" dy="26">agent</tspan></text><path d="M228 225 H317" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#workflow-arrow)"/><text x="247" y="158" font-size="18" font-weight="400" text-anchor="middle" fill="var(--muted)"><tspan x="247" dy="0">Standing</tspan><tspan x="247" dy="26">access</tspan></text><path d="M570 242 H495" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#workflow-arrow)"/><text x="529" y="189" font-size="18" font-weight="400" text-anchor="middle" fill="var(--accent)"><tspan x="529" dy="0">Examine</tspan></text><rect x="844" y="200" width="252" height="75" rx="10" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.5"/><text x="970" y="244" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="970" dy="0">Oversight body</tspan></text><path d="M734 218 H834" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#workflow-arrow)"/><text x="970" y="164" font-size="18" font-weight="400" text-anchor="middle" fill="var(--accent)"><tspan x="970" dy="0">Report</tspan><tspan x="970" dy="26">findings</tspan></text><path d="M757 198 V233 M763 198 V233" stroke="var(--accent)" stroke-width="3"/><text x="854" y="105" font-size="18" font-weight="400" text-anchor="middle" fill="var(--heading)"><tspan x="854" dy="0">Disclosure</tspan><tspan x="854" dy="26">rules</tspan></text><path d="M844 255 H744" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#workflow-arrow)" stroke-dasharray="6 5"/><text x="970" y="308" font-size="18" font-weight="400" text-anchor="middle" fill="var(--accent)"><tspan x="970" dy="0">Further checks</tspan></text><text x="867" y="356" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="867" dy="0">Review findings</tspan><tspan x="867" dy="30">Challenge conclusions</tspan><tspan x="867" dy="30">Decide action</tspan></text><rect x="38" y="397" width="190" height="64" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/><text x="133" y="436" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="133" dy="0">Audit contact</tspan></text><path d="M652 275 V430 H238" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#workflow-arrow)" stroke-dasharray="6 5"/><text x="405" y="407" font-size="18" font-weight="400" text-anchor="middle" fill="var(--accent)"><tspan x="405" dy="0">Requests beyond scope</tspan></text><path d="M133 397 V285" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#workflow-arrow)" stroke-dasharray="6 5"/><text x="153" y="318" font-size="18" font-weight="400" text-anchor="start" fill="var(--muted)"><tspan x="153" dy="0">Authorizes</tspan><tspan x="153" dy="26">additional</tspan><tspan x="153" dy="26">access</tspan></text><text x="38" y="486" font-size="18" font-weight="400" text-anchor="start" fill="var(--muted)"><tspan x="38" dy="0">Decide on access</tspan></text></svg></div><div class="mobile-workflow" aria-label="Protected auditing and independent oversight">
+<div class="workflow-company"><div class="diagram-title">Frontier AI companies / AI-driven organizations</div>
+<div class="workflow-node">Data and logs</div><div class="flow-label">Standing access ↓</div>
+<div class="workflow-tee"><div class="diagram-title">Trusted execution environment (TEE)</div>
+<div class="workflow-pair"><span>Working copies</span><span aria-hidden="true">←</span><strong>Auditing agent</strong></div><div class="flow-label">Examine working copies</div></div>
+<div class="workflow-contact"><strong>Audit contact</strong><div>Auditing agent requests access beyond scope.</div><div>Contact decides on access and authorizes additional access to data and logs.</div></div></div>
+<div class="flow-label disclosure-flow">Disclosure rules<br>Report findings ↓<br>↑ Further checks</div>
+<div class="workflow-oversight"><div class="diagram-title">Oversight body</div><div>Review findings · Challenge conclusions · Decide action</div></div></div></figure>
 <p class="figure-caption"><strong>Figure 1.</strong> One potential setup for an AI auditor to investigate an organization’s internal records within an agreed mandate and release findings under disclosure rules. The oversight body challenges conclusions and decides what action to take.
 </p>
 <p>In this paper, we focus on <strong>frontier AI companies (FAICs)</strong>, though much of the discussion applies to any organization that is rapidly adopting AI. FAICs are the natural test case, as AI already does a growing share of their research and development, leaving agentic traces of how the models themselves are built. Their decisions and directions are also among the most consequential for society in the coming years. Regulators, customers, and the public need to know that FAICs keep their safety commitments, such as running required evaluations before deploying a model. The law is moving in the same direction. California and Illinois have enacted requirements for large frontier developers to publish safety frameworks and follow them. Illinois also phases in independent audits from 2028 (<a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53">California State Legislature, 2025</a>; <a href="https://www.ilga.gov/documents/legislation/PublicActs/104/104-0538.htm">Illinois General Assembly, 2026</a>, Section 10(d)). These audits will need methods that can keep up with the speed of AI development. FAICs have themselves expressed support for more external scrutiny, including independent evaluators embedded inside their organizations (<a href="https://openai.com/index/priorities-principles-third-party-assessments/">Ahmad, 2026</a>; <a href="https://darioamodei.com/post/we-must-pace-the-frontier">Amodei, 2026</a>; <a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">Anthropic, 2026a</a>), and proposals for the public to help set the pace of frontier AI (<a href="https://www.noemamag.com/let-the-people-decide-the-pace-of-frontier-ai/">Landemore &amp; Tang, 2026</a>) depend on independent evidence of what FAICs are actually doing.
@@ -98,11 +105,11 @@
 </strong></p>
 <p>Humans examine logs, transcripts and documents.
 </p></th>
-<td class="status-yes"><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
+<td class="status-yes"><span class="mobile-column-label" aria-hidden="true">Human leads investigation</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
 </p></div></div></td>
-<td class="status-no"><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
+<td class="status-no"><span class="mobile-column-label" aria-hidden="true">AI accesses confidential records</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
 </p></div></div></td>
-<td class="status-no"><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
+<td class="status-no"><span class="mobile-column-label" aria-hidden="true">AI leads inquiry</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
 </p></div></div></td>
 </tr>
 <tr>
@@ -110,11 +117,11 @@
 </strong></p>
 <p>A human leads the audit; AI tools summarize transcripts, search logs and classify collected evidence.
 </p></th>
-<td class="status-yes"><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
+<td class="status-yes"><span class="mobile-column-label" aria-hidden="true">Human leads investigation</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
 </p></div></div></td>
-<td class="status-no"><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
+<td class="status-no"><span class="mobile-column-label" aria-hidden="true">AI accesses confidential records</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
 </p></div></div></td>
-<td class="status-partial"><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
+<td class="status-partial"><span class="mobile-column-label" aria-hidden="true">AI leads inquiry</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
 </p></div></div></td>
 </tr>
 <tr>
@@ -122,11 +129,11 @@
 </strong></p>
 <p>AI examines records the human auditor cannot directly access, answers human-scoped questions and redacts or summarizes findings.
 </p></th>
-<td class="status-yes"><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
+<td class="status-yes"><span class="mobile-column-label" aria-hidden="true">Human leads investigation</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
 </p></div></div></td>
-<td class="status-partial"><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
+<td class="status-partial"><span class="mobile-column-label" aria-hidden="true">AI accesses confidential records</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
 </p></div></div></td>
-<td class="status-partial"><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
+<td class="status-partial"><span class="mobile-column-label" aria-hidden="true">AI leads inquiry</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
 </p></div></div></td>
 </tr>
 <tr>
@@ -134,11 +141,11 @@
 </strong></p>
 <p>AI chooses follow-ups within an agreed scope and protocol. A human auditor monitors, checks and can redirect or halt it.
 </p></th>
-<td class="status-partial"><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
+<td class="status-partial"><span class="mobile-column-label" aria-hidden="true">Human leads investigation</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
 </p></div></div></td>
-<td class="status-yes"><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
+<td class="status-yes"><span class="mobile-column-label" aria-hidden="true">AI accesses confidential records</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
 </p></div></div></td>
-<td class="status-partial"><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
+<td class="status-partial"><span class="mobile-column-label" aria-hidden="true">AI leads inquiry</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
 </p></div></div></td>
 </tr>
 <tr>
@@ -146,11 +153,11 @@
 </strong></p>
 <p>AI directs the inquiry, selects evidence, tests explanations and revises findings. Humans commission it and act on results.
 </p></th>
-<td class="status-partial"><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
+<td class="status-partial"><span class="mobile-column-label" aria-hidden="true">Human leads investigation</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">◐</span><div class="status-value"><p>Partial
 </p></div></div></td>
-<td class="status-yes"><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
+<td class="status-yes"><span class="mobile-column-label" aria-hidden="true">AI accesses confidential records</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
 </p></div></div></td>
-<td class="status-yes"><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
+<td class="status-yes"><span class="mobile-column-label" aria-hidden="true">AI leads inquiry</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
 </p></div></div></td>
 </tr>
 <tr>
@@ -158,11 +165,11 @@
 </strong></p>
 <p>AI monitors ongoing activity and flags suspected breaches of a set standard.
 </p></th>
-<td class="status-no"><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
+<td class="status-no"><span class="mobile-column-label" aria-hidden="true">Human leads investigation</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">−</span><div class="status-value"><p>No
 </p></div></div></td>
-<td class="status-yes"><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
+<td class="status-yes"><span class="mobile-column-label" aria-hidden="true">AI accesses confidential records</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">✓</span><div class="status-value"><p>Yes
 </p></div></div></td>
-<td class="status-na"><div class="status-badge"><span class="status-symbol" aria-hidden="true">/</span><div class="status-value"><p>N/A
+<td class="status-na"><span class="mobile-column-label" aria-hidden="true">AI leads inquiry</span><div class="status-badge"><span class="status-symbol" aria-hidden="true">/</span><div class="status-value"><p>N/A
 </p></div></div></td>
 </tr>
 </tbody></table></div></div>
@@ -178,7 +185,7 @@
 </p>
 <p>Our research agenda primarily covers how AI auditors could conduct more of the investigation within arrangements that provide protected access to evidence and independent review of findings. Figure 2 explores related work by scope (Section 2.1) and investigative autonomy (Section 2.3). Existing work mainly investigates situations in which AI tools assist human auditors or lead narrow, model-level investigations. We discuss existing work in more detail in Appendix D.
 </p>
-<figure class="native-figure manuscript-figure web-manuscript-figure" id="figure-kix.3sgsdmj5y379"><div class="figure-viewport" tabindex="0" role="region" aria-label="Research landscape comparing investigative autonomy with the scope of an audit, from models to institutions. Scroll horizontally on narrow screens."><img class="manuscript-source-art" src="assets/figures/figure-2-v72.svg" alt="Research landscape comparing investigative autonomy with the scope of an audit, from models to institutions. Scroll horizontally on narrow screens." loading="lazy"></div></figure>
+<figure class="native-figure manuscript-figure web-manuscript-figure landscape-figure" id="figure-kix.3sgsdmj5y379"><div class="map-explorer" hidden><label for="map-source">Find a source in the map</label><select id="map-source"><option value="">Choose a source…</option><option value="39">ACDC</option><option value="9">Activation Oracles</option><option value="14">AgenticRed</option><option value="5">AI Control trusted monitoring</option><option value="8">AIR-Bench</option><option value="0">Alignment auditing agents (Anthropic)</option><option value="4">Anthropic–OpenAI investigator</option><option value="42">Audit-as-code per-model gate</option><option value="1">AuditBench investigator</option><option value="6">AutoDAN</option><option value="38">BIG-bench</option><option value="16">Bloom</option><option value="34">Coding audit realism</option><option value="30">CoT monitoring</option><option value="17">Crescendo</option><option value="44">Double-blind evaluations (DeepMind / AVERI)</option><option value="47">Embedded scheming evals (Apollo proposal)</option><option value="2">FIND AIA</option><option value="43">GCG</option><option value="27">GOAT</option><option value="29">GPTFUZZER</option><option value="23">HarmBench</option><option value="22">HELM</option><option value="40">Hidden-objective audits</option><option value="36">Hugging Face incident (METR–Redwood)</option><option value="32">Internal-agent monitoring</option><option value="10">JailbreakBench</option><option value="21">LM red teaming</option><option value="3">MAIA</option><option value="12">MART</option><option value="11">MASTERKEY</option><option value="46">MessageBoard AuditBench (blind)</option><option value="19">PAIR</option><option value="20">Rainbow Teaming</option><option value="7">RedAgent</option><option value="28">SafetyBench</option><option value="13">SALAD-Bench</option><option value="31">Scalable oversight</option><option value="35">SHADE-Arena</option><option value="45">SimpleSafetyTests</option><option value="48">SMACTR</option><option value="41">Stealth &amp; awareness</option><option value="26">StrongREJECT</option><option value="15">Subtle sandbagging</option><option value="25">TAP</option><option value="33">Weak-to-strong monitor red teaming</option><option value="37">Who Does What in AI Auditing?</option><option value="24">X-Teaming</option><option value="18">XSTest</option></select><div class="map-controls"><button type="button" data-map-zoom="out" aria-label="Zoom out of research map">−</button><output aria-live="polite">100%</output><button type="button" data-map-zoom="in" aria-label="Zoom into research map">+</button><button type="button" data-map-zoom="reset">Show whole map</button></div></div><div class="figure-viewport" tabindex="0" role="region" aria-label="Research landscape comparing investigative autonomy with the scope of an audit, from models to institutions. Scroll horizontally on narrow screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" class="web-manuscript-art" role="img" aria-labelledby="landscape-title landscape-desc"><title id="landscape-title">Audit scope and investigative autonomy</title><desc id="landscape-desc">Schematic landscape from model to institution scope, and human-led to AI-led inquiry. Highlighted regions distinguish AI auditing and automated auditing. Named examples and marker shapes follow the manuscript; positions are illustrative, not measurements.</desc><defs><marker id="landscape-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--accent)"/></marker></defs><text x="24" y="38" font-size="26" font-weight="600" text-anchor="start" fill="var(--heading)"><tspan x="24" dy="0">Investigative autonomy</tspan></text><ellipse cx="770" cy="400" rx="320" ry="330" fill="var(--blue)" opacity=".07"/><ellipse cx="905" cy="330" rx="190" ry="270" fill="var(--accent)" opacity=".10"/><ellipse cx="905" cy="330" rx="190" ry="270" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 7" opacity=".65"/><path d="M180 850 H1090" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#landscape-arrow)"/><path d="M180 850 V100" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#landscape-arrow)"/><text x="155" y="222" font-size="18" font-weight="600" text-anchor="end" fill="var(--muted)"><tspan x="155" dy="0">AI-led</tspan></text><text x="155" y="490" font-size="18" font-weight="600" text-anchor="end" fill="var(--muted)"><tspan x="155" dy="0">AI-assisted</tspan></text><text x="155" y="720" font-size="18" font-weight="600" text-anchor="end" fill="var(--muted)"><tspan x="155" dy="0">Human-led</tspan></text><text x="335" y="884" font-size="18" font-weight="600" text-anchor="middle" fill="var(--muted)"><tspan x="335" dy="0">Model</tspan></text><text x="604" y="884" font-size="18" font-weight="600" text-anchor="middle" fill="var(--muted)"><tspan x="604" dy="0">Task</tspan></text><text x="752" y="884" font-size="18" font-weight="600" text-anchor="middle" fill="var(--muted)"><tspan x="752" dy="0">Workflow</tspan></text><text x="875" y="884" font-size="18" font-weight="600" text-anchor="middle" fill="var(--muted)"><tspan x="875" dy="0">Org.</tspan><tspan x="875" dy="26">process</tspan></text><text x="1020" y="884" font-size="18" font-weight="600" text-anchor="middle" fill="var(--muted)"><tspan x="1020" dy="0">Institution</tspan></text><text x="650" y="951" font-size="22" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="650" dy="0">Scope of the audit</tspan></text><circle cx="386.22" cy="184.74" r="6" fill="var(--muted)" opacity="1"/><circle cx="457.41" cy="224.04" r="6" fill="var(--muted)" opacity="1"/><circle cx="212.11" cy="228.14" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="334.38" cy="255.98" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="335.15" cy="273.17" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="377.71" cy="391.89" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="331.28" cy="396.81" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="289.49" cy="398.44" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="239.97" cy="425.46" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="423.36" cy="430.38" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="562.65" cy="432.01" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="777.77" cy="442.66" r="6" fill="var(--muted)" opacity="1"/><circle cx="269.38" cy="444.30" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="306.52" cy="447.57" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="365.33" cy="454.94" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="442.71" cy="464.77" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="215.98" cy="472.95" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="697.29" cy="476.23" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="266.28" cy="484.42" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="406.34" cy="495.06" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="359.91" cy="499.15" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="321.22" cy="507.34" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="614.49" cy="514.30" r="6" fill="var(--muted)" opacity="1"/><circle cx="456.64" cy="516.35" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="215.98" cy="520.44" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="272.47" cy="532.72" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="604.43" cy="540.09" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="431.10" cy="550.74" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="390.09" cy="551.56" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="763.84" cy="570.39" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="232.62" cy="571.21" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="275.57" cy="581.03" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="636.93" cy="591.68" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="676.40" cy="591.68" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="419.49" cy="594.13" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="575.80" cy="601.50" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="300.33" cy="617.88" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="345.98" cy="617.88" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="335.92" cy="678.47" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="408.66" cy="687.47" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="246.93" cy="695.66" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="459.73" cy="738.24" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="292.59" cy="742.33" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="335.15" cy="743.15" r="6" fill="var(--muted)" opacity="1"/><circle cx="386.22" cy="748.88" r="3" fill="var(--muted)" opacity="0.4"/><circle cx="328.18" cy="806.20" r="3" fill="var(--muted)" opacity="0.4"/><rect x="772.3809523809524" y="223.54803493449776" width="10" height="10" fill="var(--background)" stroke="var(--muted)" stroke-width="2"/><path d="M881.0714285714286 568.0720524017468 l6 6 -6 6 -6 -6Z" fill="var(--background)" stroke="var(--muted)" stroke-width="2"/><path d="M924.4047619047619 734.2838427947598 l6 6 -6 6 -6 -6Z" fill="var(--background)" stroke="var(--muted)" stroke-width="2"/><text x="300" y="112" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="300" dy="0">Alignment auditing</tspan><tspan x="300" dy="26">agents (Anthropic)</tspan></text><text x="480" y="230" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="480" dy="0">AuditBench</tspan><tspan x="480" dy="26">investigator</tspan></text><text x="565" y="120" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="565" dy="0">MessageBoard</tspan><tspan x="565" dy="26">AuditBench (blind)</tspan></text><path d="M777.3809523809524 228.54803493449776 L745 168" fill="none" stroke="var(--muted)"/><text x="927" y="245" font-size="28" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="927" dy="0">Automated</tspan><tspan x="927" dy="34">auditing</tspan></text><text x="590" y="365" font-size="28" font-weight="600" text-anchor="middle" fill="var(--blue)"><tspan x="590" dy="0">AI Auditing</tspan></text><text x="800" y="470" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="800" dy="0">Hugging Face incident</tspan><tspan x="800" dy="26">(METR–Redwood)</tspan></text><path d="M777.7678571428571 442.65829694323145 L800 446" fill="none" stroke="var(--muted)"/><text x="550" y="626" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="550" dy="0">Who Does What</tspan><tspan x="550" dy="26">in AI Auditing?</tspan></text><path d="M614.4940476190476 514.3013100436681 V602" fill="none" stroke="var(--muted)"/><text x="820" y="652" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="820" dy="0">Embedded scheming evals</tspan><tspan x="820" dy="26">(Apollo proposal)</tspan></text><path d="M881.0714285714286 574.0720524017468 V628" fill="none" stroke="var(--muted)"/><text x="260" y="786" font-size="18" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="260" dy="0">Double-blind evaluations</tspan><tspan x="260" dy="26">(DeepMind / AVERI)</tspan></text><path d="M335.1488095238095 743.1495633187773 L300 761" fill="none" stroke="var(--muted)"/><text x="920" y="775" font-size="28" font-weight="600" text-anchor="middle" fill="var(--amber)"><tspan x="920" dy="0">Traditional</tspan><tspan x="920" dy="34">auditing</tspan></text><circle class="map-highlight" data-method="0" cx="386.2202380952381" cy="184.74344978165936" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Alignment auditing agents (Anthropic)</title></circle><circle class="map-highlight" data-method="1" cx="457.4107142857143" cy="224.04475982532756" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>AuditBench investigator</title></circle><circle class="map-highlight" data-method="2" cx="212.11309523809524" cy="228.13864628820966" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>FIND AIA</title></circle><circle class="map-highlight" data-method="3" cx="334.375" cy="255.9770742358079" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>MAIA</title></circle><circle class="map-highlight" data-method="4" cx="335.1488095238095" cy="273.1713973799127" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Anthropic–OpenAI investigator</title></circle><circle class="map-highlight" data-method="5" cx="289.4940476190476" cy="398.4443231441048" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>AI Control trusted monitoring</title></circle><circle class="map-highlight" data-method="6" cx="377.70833333333337" cy="391.89410480349346" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>AutoDAN</title></circle><circle class="map-highlight" data-method="7" cx="331.2797619047619" cy="396.80676855895194" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>RedAgent</title></circle><circle class="map-highlight" data-method="8" cx="239.9702380952381" cy="425.4639737991266" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>AIR-Bench</title></circle><circle class="map-highlight" data-method="9" cx="269.375" cy="444.2958515283843" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Activation Oracles</title></circle><circle class="map-highlight" data-method="10" cx="306.5178571428571" cy="447.57096069868993" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>JailbreakBench</title></circle><circle class="map-highlight" data-method="11" cx="215.98214285714286" cy="472.95305676855895" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>MASTERKEY</title></circle><circle class="map-highlight" data-method="12" cx="365.32738095238096" cy="454.93995633187774" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>MART</title></circle><circle class="map-highlight" data-method="13" cx="423.36309523809524" cy="430.37663755458516" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>SALAD-Bench</title></circle><circle class="map-highlight" data-method="14" cx="442.7083333333333" cy="464.76528384279476" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>AgenticRed</title></circle><circle class="map-highlight" data-method="15" cx="562.6488095238095" cy="432.014192139738" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Subtle sandbagging</title></circle><circle class="map-highlight" data-method="16" cx="266.2797619047619" cy="484.4159388646288" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Bloom</title></circle><circle class="map-highlight" data-method="17" cx="359.9107142857143" cy="499.15393013100436" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Crescendo</title></circle><circle class="map-highlight" data-method="18" cx="321.2202380952381" cy="507.34170305676855" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>XSTest</title></circle><circle class="map-highlight" data-method="19" cx="215.98214285714286" cy="520.4421397379913" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>PAIR</title></circle><circle class="map-highlight" data-method="20" cx="272.4702380952381" cy="532.7237991266376" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Rainbow Teaming</title></circle><circle class="map-highlight" data-method="21" cx="406.3392857142857" cy="495.06004366812226" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>LM red teaming</title></circle><circle class="map-highlight" data-method="22" cx="456.63690476190476" cy="516.3482532751092" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>HELM</title></circle><circle class="map-highlight" data-method="23" cx="390.0892857142857" cy="551.5556768558952" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>HarmBench</title></circle><circle class="map-highlight" data-method="24" cx="431.1011904761905" cy="550.7368995633187" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>X-Teaming</title></circle><circle class="map-highlight" data-method="25" cx="232.61904761904762" cy="571.2063318777293" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>TAP</title></circle><circle class="map-highlight" data-method="26" cx="275.5654761904762" cy="581.0316593886463" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>StrongREJECT</title></circle><circle class="map-highlight" data-method="27" cx="300.32738095238096" cy="617.8766375545852" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>GOAT</title></circle><circle class="map-highlight" data-method="28" cx="345.9821428571429" cy="617.8766375545852" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>SafetyBench</title></circle><circle class="map-highlight" data-method="29" cx="419.4940476190476" cy="594.132096069869" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>GPTFUZZER</title></circle><circle class="map-highlight" data-method="30" cx="575.8035714285714" cy="601.5010917030568" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>CoT monitoring</title></circle><circle class="map-highlight" data-method="31" cx="676.3988095238095" cy="591.6757641921397" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Scalable oversight</title></circle><circle class="map-highlight" data-method="32" cx="636.9345238095239" cy="591.6757641921397" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Internal-agent monitoring</title></circle><circle class="map-highlight" data-method="33" cx="763.8392857142857" cy="570.3875545851529" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Weak-to-strong monitor red teaming</title></circle><circle class="map-highlight" data-method="34" cx="614.4940476190476" cy="514.3013100436681" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Coding audit realism</title></circle><circle class="map-highlight" data-method="35" cx="697.2916666666666" cy="476.2281659388646" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>SHADE-Arena</title></circle><circle class="map-highlight" data-method="36" cx="777.7678571428571" cy="442.65829694323145" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Hugging Face incident (METR–Redwood)</title></circle><circle class="map-highlight" data-method="37" cx="604.4345238095239" cy="540.0927947598253" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Who Does What in AI Auditing?</title></circle><circle class="map-highlight" data-method="38" cx="335.92261904761904" cy="678.4661572052402" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>BIG-bench</title></circle><circle class="map-highlight" data-method="39" cx="246.9345238095238" cy="695.660480349345" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>ACDC</title></circle><circle class="map-highlight" data-method="40" cx="408.6607142857143" cy="687.4727074235808" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Hidden-objective audits</title></circle><circle class="map-highlight" data-method="41" cx="386.2202380952381" cy="748.8810043668122" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Stealth &amp; awareness</title></circle><circle class="map-highlight" data-method="42" cx="459.73214285714283" cy="738.2368995633187" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Audit-as-code per-model gate</title></circle><circle class="map-highlight" data-method="43" cx="292.5892857142857" cy="742.3307860262008" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>GCG</title></circle><circle class="map-highlight" data-method="44" cx="335.1488095238095" cy="743.1495633187773" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Double-blind evaluations (DeepMind / AVERI)</title></circle><circle class="map-highlight" data-method="45" cx="328.1845238095238" cy="806.1954148471616" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>SimpleSafetyTests</title></circle><circle class="map-highlight" data-method="46" cx="777.3809523809524" cy="228.54803493449776" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>MessageBoard AuditBench (blind)</title></circle><circle class="map-highlight" data-method="47" cx="881.0714285714286" cy="574.0720524017468" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>Embedded scheming evals (Apollo proposal)</title></circle><circle class="map-highlight" data-method="48" cx="924.4047619047619" cy="740.2838427947598" r="11" fill="none" stroke="var(--amber)" stroke-width="3" opacity="0"><title>SMACTR</title></circle></svg></div></figure>
 
 <p class="figure-caption"><strong>Figure 2.</strong> Audit scope and investigative autonomy. The horizontal axis corresponds to audit scope (Section 2.1) and the vertical axis to investigative autonomy (Section 2.3). Positions and spacing are schematic. The highlighted regions locate AI auditing and this paper’s focus on automated auditing. Appendix D reviews related work. Sources for the plotted methods are listed in Appendix E.
 </p>
@@ -232,7 +239,7 @@
 <p>Throughout, we use a simplified, hypothetical scenario based on the example in Section 2.2 to illustrate why our minimum requirements are necessary. In the scenario, an FAIC&#x27;s coding agent labels a transfer as a routine backup to get past an access control and copies restricted model weights to an unapproved server in March. An internal monitor flags that model weight exfiltration has occurred, alerts the FAIC’s safety team, and the incident is reviewed by a human. We model a ground-truth violation in the form of the FAIC disclosing the incident 2 months later, instead of SB53’s mandated 15 day deadline, being dishonest about when the critical safety incident was discovered.
 </p>
 
-<figure class="native-figure manuscript-figure web-manuscript-figure" id="figure-kix.s1be4s578xif"><div class="figure-viewport" tabindex="0" role="region" aria-label="Requirements for automated auditing: complete logging, protected access, reliable auditing agents, reviewable findings, and independence. Scroll horizontally on narrow screens."><img class="manuscript-source-art" src="assets/figures/figure-3-v19.png" alt="Requirements for automated auditing: complete logging, protected access, reliable auditing agents, reviewable findings, and independence. Scroll horizontally on narrow screens." loading="lazy"></div></figure>
+<figure class="native-figure manuscript-figure web-manuscript-figure reflow-figure" id="figure-kix.s1be4s578xif"><div class="figure-viewport" tabindex="0" role="region" aria-label="Requirements for automated auditing: complete logging, protected access, reliable auditing agents, reviewable findings, and independence. Scroll horizontally on narrow screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" class="web-manuscript-art" role="img" aria-labelledby="requirements-title requirements-desc"><title id="requirements-title">Five requirements and their failure modes</title><desc id="requirements-desc">Requirements for automated auditing: complete logging, protected access, reliable auditing agents, reviewable findings, and independence. Complete logging supports protected access, reliable agents and reviewable findings. Independence applies throughout. Failure examples remain attached to each requirement.</desc><defs><marker id="requirements-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--accent)"/></marker></defs><text x="24" y="38" font-size="26" font-weight="600" text-anchor="start" fill="var(--heading)"><tspan x="24" dy="0">Requirements for automated auditing</tspan></text><rect x="16" y="80" width="865" height="270" rx="10" fill="var(--background)" stroke="var(--accent)" stroke-width="1.5"/><text x="124" y="118" font-size="18" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="124" dy="0">3.1</tspan></text><text x="124" y="152" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="124" dy="0">Complete,</tspan><tspan x="124" dy="26">tamper-evident</tspan><tspan x="124" dy="26">logging</tspan></text><rect x="92" y="247" width="64" height="56" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/><text x="124" y="283" font-size="24" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="124" dy="0">≡</tspan></text><text x="32" y="419" font-size="17" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="32" dy="0">Records are</tspan><tspan x="32" dy="25">missing or altered</tspan><tspan x="32" dy="25">without leaving</tspan><tspan x="32" dy="25">evidence</tspan></text><path d="M156 275 H295" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#requirements-arrow)"/><text x="337" y="118" font-size="18" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="337" dy="0">3.2</tspan></text><text x="337" y="152" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="337" dy="0">Protected access</tspan><tspan x="337" dy="26">to evidence</tspan></text><rect x="305" y="247" width="64" height="56" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/><rect x="326" y="273" width="22" height="17" rx="3" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M330 273 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="245" y="419" font-size="17" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="245" dy="0">Auditors cannot</tspan><tspan x="245" dy="25">reach needed</tspan><tspan x="245" dy="25">evidence, or</tspan><tspan x="245" dy="25">confidential data</tspan><tspan x="245" dy="25">leaks</tspan></text><path d="M369 275 H508" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#requirements-arrow)"/><text x="550" y="118" font-size="18" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="550" dy="0">3.3</tspan></text><text x="550" y="152" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="550" dy="0">Reliable</tspan><tspan x="550" dy="26">auditing agents</tspan></text><rect x="518" y="247" width="64" height="56" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="550" y="283" font-size="24" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="550" dy="0">AI</tspan></text><text x="458" y="419" font-size="17" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="458" dy="0">Relevant issues</tspan><tspan x="458" dy="25">are missed, left</tspan><tspan x="458" dy="25">out or reported</tspan><tspan x="458" dy="25">with bias</tspan></text><path d="M582 275 H721" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#requirements-arrow)"/><text x="763" y="118" font-size="18" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="763" dy="0">3.4</tspan></text><text x="763" y="152" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="763" dy="0">Reviewable</tspan><tspan x="763" dy="26">findings</tspan></text><rect x="731" y="247" width="64" height="56" rx="10" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.5"/><text x="763" y="283" font-size="24" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="763" dy="0">✓</tspan></text><text x="671" y="419" font-size="17" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="671" dy="0">Others cannot</tspan><tspan x="671" dy="25">check the findings</tspan><tspan x="671" dy="25">or challenge</tspan><tspan x="671" dy="25">conclusions</tspan></text><path d="M550 310 H337" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#requirements-arrow)" stroke-dasharray="6 5"/><text x="443" y="337" font-size="16" font-weight="400" text-anchor="middle" fill="var(--muted)"><tspan x="443" dy="0">Follow-up requests</tspan></text><path d="M763 225 H550" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#requirements-arrow)" stroke-dasharray="6 5"/><text x="656" y="215" font-size="16" font-weight="400" text-anchor="middle" fill="var(--muted)"><tspan x="656" dy="0">Challenge and further checks</tspan></text><text x="24" y="389" font-size="18" font-weight="600" text-anchor="start" fill="var(--heading)"><tspan x="24" dy="0">Example failure</tspan></text><rect x="902" y="80" width="202" height="270" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/><text x="1003" y="118" font-size="18" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="1003" dy="0">3.5</tspan></text><text x="1003" y="152" font-size="20" font-weight="600" text-anchor="middle" fill="var(--heading)"><tspan x="1003" dy="0">Independence</tspan><tspan x="1003" dy="26">from the</tspan><tspan x="1003" dy="26">audited org</tspan></text><text x="1003" y="281" font-size="18" font-weight="600" text-anchor="middle" fill="var(--accent)"><tspan x="1003" dy="0">Applies</tspan><tspan x="1003" dy="26">throughout</tspan></text><text x="902" y="419" font-size="17" font-weight="400" text-anchor="start" fill="var(--text)"><tspan x="902" dy="0">The org steers the</tspan><tspan x="902" dy="25">audit or</tspan><tspan x="902" dy="25">suppresses</tspan><tspan x="902" dy="25">unfavourable</tspan><tspan x="902" dy="25">results</tspan></text><path d="M795 275 H875 V55 H1080 V46" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#requirements-arrow)"/><text x="1100" y="35" font-size="16" text-anchor="end" fill="var(--muted)">Regulator, board or public</text></svg></div><div class="mobile-requirements" aria-label="Requirements and example failures"><div class="diagram-title">Requirements for automated auditing</div><ol><li><div class="requirement-name"><span>3.1</span> Complete, tamper-evident logging</div><div class="requirement-failure"><span>Example failure</span>Records are missing or altered without leaving evidence</div></li><li><div class="requirement-name"><span>3.2</span> Protected access to evidence</div><div class="requirement-failure"><span>Example failure</span>Auditors cannot reach needed evidence, or confidential data leaks</div></li><li><div class="requirement-name"><span>3.3</span> Reliable auditing agents</div><div class="requirement-failure"><span>Example failure</span>Relevant issues are missed, left out or reported with bias</div></li><li><div class="requirement-name"><span>3.4</span> Reviewable findings</div><div class="requirement-failure"><span>Example failure</span>Others cannot check the findings or challenge conclusions</div></li></ol><div class="requirement-feedback">Protected access → logging: follow-up requests.<br>Reviewable findings → AI auditor: challenge and further checks.<br>Findings go to the regulator, board or public.</div><div class="requirement-independence"><div class="requirement-name"><span>3.5</span> Independence from the audited org</div><div>Applies throughout the investigation.</div><div class="requirement-failure"><span>Example failure</span>The org steers the audit or suppresses unfavourable results</div></div></div></figure>
 <p class="figure-caption"><strong>Figure 3.</strong> Minimum requirements for credible automated auditing and potential failure modes at each stage.
 </p>
 <h3 id="h.19f5hyvaxxxz" tabindex="-1">3.1 Complete, tamper-evident logging
@@ -349,73 +356,73 @@
 <tr>
 <th scope="row"><p>Logging gateway
 </p></th>
-<td><p>Route all internal model access through one logged point, so each record carries the session and the authenticated user or agent.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Route all internal model access through one logged point, so each record carries the session and the authenticated user or agent.
 </p></td>
-<td><p>Whether activity reached a model by another route, such as weights copied to outside hardware.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether activity reached a model by another route, such as weights copied to outside hardware.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Digital signatures
 </p></th>
-<td><p>Show which key signed a record and whether it has changed since signing. Attribution holds only if keys are owned and used as claimed.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Show which key signed a record and whether it has changed since signing. Attribution holds only if keys are owned and used as claimed.
 </p></td>
-<td><p>Whether the information is true or all relevant activity was recorded.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether the information is true or all relevant activity was recorded.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Tamper-evident logs
 </p></th>
-<td><p>Detect changes to committed records, using hash chains or Merkle trees checked against independently held checkpoints.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Detect changes to committed records, using hash chains or Merkle trees checked against independently held checkpoints.
 </p></td>
-<td><p>Whether relevant activity was never logged, or records are being withheld or remain retrievable.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether relevant activity was never logged, or records are being withheld or remain retrievable.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Write-once storage
 </p></th>
-<td><p>Stop anyone, including administrators, from overwriting or deleting stored records during the retention period.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Stop anyone, including administrators, from overwriting or deleting stored records during the retention period.
 </p></td>
-<td><p>Whether the records were complete and accurate when they were written.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether the records were complete and accurate when they were written.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>One-way links (data diodes)
 </p></th>
-<td><p>Let records flow to storage while physically blocking any connection back from the logged system.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Let records flow to storage while physically blocking any connection back from the logged system.
 </p></td>
-<td><p>Whether the records were accurate when sent, or whether the store can be reached by another route.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether the records were accurate when sent, or whether the store can be reached by another route.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Trusted execution environments (TEEs)
 </p></th>
-<td><p>Shield an AI auditor’s code and data from specified kinds of inspection or interference while it runs.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Shield an AI auditor’s code and data from specified kinds of inspection or interference while it runs.
 </p></td>
-<td><p>Whether the AI auditor reasons correctly or its permitted outputs reveal sensitive information.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether the AI auditor reasons correctly or its permitted outputs reveal sensitive information.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Remote attestation
 </p></th>
-<td><p>Give a verifier cryptographic evidence of a computing environment’s measured state, to check against an agreed policy.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Give a verifier cryptographic evidence of a computing environment’s measured state, to check against an agreed policy.
 </p></td>
-<td><p>Whether that policy is adequate, the inputs are complete or the findings are justified.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether that policy is adequate, the inputs are complete or the findings are justified.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Zero-knowledge proofs
 </p></th>
-<td><p>Prove a precisely defined statement about private inputs without revealing more than the statement itself, for example that an agreed calculation on committed evaluation results produces the reported score.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Prove a precisely defined statement about private inputs without revealing more than the statement itself, for example that an agreed calculation on committed evaluation results produces the reported score.
 </p></td>
-<td><p>Whether those evaluations are authentic, complete or sufficient to establish safety.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Whether those evaluations are authentic, complete or sufficient to establish safety.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Differential privacy
 </p></th>
-<td><p>Limit what aggregate statistics reveal about any individual.
+<td><span class="mobile-column-label" aria-hidden="true">Potential role in automated audits</span><p>Limit what aggregate statistics reveal about any individual.
 </p></td>
-<td><p>Accurate results for small groups and rare events, or the facts of a single incident.
+<td><span class="mobile-column-label" aria-hidden="true">Potential failures of guarantee</span><p>Accurate results for small groups and rare events, or the facts of a single incident.
 </p></td>
 </tr>
 </tbody></table></div></div>
@@ -460,55 +467,55 @@
 <tr>
 <th scope="row"><p>Omission
 </p></th>
-<td><p>The AI auditor leaves out contrary evidence, or describes incomplete checks as complete.
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>The AI auditor leaves out contrary evidence, or describes incomplete checks as complete.
 </p></td>
-<td><p>On hard-to-check tasks, current models sometimes oversell results or leave out inconvenient evidence (<a href="https://blog.redwoodresearch.org/p/current-ais-seem-pretty-misaligned">Greenblatt, 2026</a>). Reflecting on an incident investigation, Ajeya Cotra said it would have been very difficult to tell if the AI analyzing the records had withheld the most concerning material (<a href="https://www.dwarkesh.com/p/ajeya-cotra">Patel, 2026</a>).
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p>On hard-to-check tasks, current models sometimes oversell results or leave out inconvenient evidence (<a href="https://blog.redwoodresearch.org/p/current-ais-seem-pretty-misaligned">Greenblatt, 2026</a>). Reflecting on an incident investigation, Ajeya Cotra said it would have been very difficult to tell if the AI analyzing the records had withheld the most concerning material (<a href="https://www.dwarkesh.com/p/ajeya-cotra">Patel, 2026</a>).
 </p></td>
-<td><p>Check that reports match the work actually done and surface evidence against the expected conclusion. Have reviewers sample material the AI auditor did not flag, and use planted cases to measure how many it catches (Section 3.4.1).
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>Check that reports match the work actually done and surface evidence against the expected conclusion. Have reviewers sample material the AI auditor did not flag, and use planted cases to measure how many it catches (Section 3.4.1).
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Self-preference
 </p></th>
-<td><p>An FAIC’s own model goes easy on that FAIC.
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>An FAIC’s own model goes easy on that FAIC.
 </p></td>
-<td><p>Models acting as evaluators tend to favor their own outputs (<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/7f1f0218e45f5414c79c0679633e47bc-Abstract-Conference.html">Panickssery et al., 2024</a>), while
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p>Models acting as evaluators tend to favor their own outputs (<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/7f1f0218e45f5414c79c0679633e47bc-Abstract-Conference.html">Panickssery et al., 2024</a>), while
 </p>
 <p><a href="https://proceedings.mlr.press/v267/goel25b.html">Goel et al. (2025)</a> find that model judges favor outputs from models with similar errors.
 </p></td>
-<td><p>None established yet. An AI auditor from a different developer avoids the question.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>None established yet. An AI auditor from a different developer avoids the question.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Compromise
 </p></th>
-<td><p>Poisoned training data plants a backdoor that suppresses particular findings. A compromised AI auditor is worse than a weak one, because it can issue clean reports (<a href="https://secretloyalties.com/">Banerjee et al., 2026</a>).
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>Poisoned training data plants a backdoor that suppresses particular findings. A compromised AI auditor is worse than a weak one, because it can issue clean reports (<a href="https://secretloyalties.com/">Banerjee et al., 2026</a>).
 </p></td>
-<td><p>Relatively little data is needed. In controlled experiments, <a href="https://alignment.anthropic.com/2026/backdooring-classifiers/">Bowers et al. (2026)</a> backdoored an internal safety classifier using 32 to 128 poisoned fine-tuning examples.
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p>Relatively little data is needed. In controlled experiments, <a href="https://alignment.anthropic.com/2026/backdooring-classifiers/">Bowers et al. (2026)</a> backdoored an internal safety classifier using 32 to 128 poisoned fine-tuning examples.
 </p></td>
-<td><p>A secret-loyalty audit before use, as for other models in oversight roles, establishing who trained the AI auditor and who can change it. High-stakes audits may need AI auditors built on controlled training pipelines.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>A secret-loyalty audit before use, as for other models in oversight roles, establishing who trained the AI auditor and who can change it. High-stakes audits may need AI auditors built on controlled training pipelines.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Correlated failure
 </p></th>
-<td><p>An AI auditor from the same developer as the systems it audits shares their blind spots or, at worst, colludes with them.
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>An AI auditor from the same developer as the systems it audits shares their blind spots or, at worst, colludes with them.
 </p></td>
-<td><p>Models that share a base model can pass traits to one another through generated data (<a href="https://arxiv.org/abs/2507.14805v1">Cloud et al., 2025</a>). Models with similar errors rate each other more favorably, and errors grow more alike as models become more capable (<a href="https://proceedings.mlr.press/v267/goel25b.html">Goel et al., 2025</a>).
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p>Models that share a base model can pass traits to one another through generated data (<a href="https://arxiv.org/abs/2507.14805v1">Cloud et al., 2025</a>). Models with similar errors rate each other more favorably, and errors grow more alike as models become more capable (<a href="https://proceedings.mlr.press/v267/goel25b.html">Goel et al., 2025</a>).
 </p></td>
-<td><p>At least one AI auditor from a different model family, or from a third party if only one family is available.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>At least one AI auditor from a different model family, or from a third party if only one family is available.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Sabotage capabilities
 </p></th>
-<td><p>When models covertly sabotage efforts to evaluate their own dangerous capabilities, to monitor their behavior, or to make decisions about their
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>When models covertly sabotage efforts to evaluate their own dangerous capabilities, to monitor their behavior, or to make decisions about their
 </p>
 <p>deployment (<a href="https://arxiv.org/abs/2410.21514v1">Benton et al., 2024</a>).
 </p></td>
-<td><p><a href="https://ojs.aaai.org/index.php/IASEAI/article/view/43050">Phuong et al. (2026)</a> present stealth and situational-awareness evaluations and demonstrate a scheming-inability safety case for the Gemini models they tested. <a href="https://arxiv.org/abs/2410.21514v1">Benton et al. (2024)</a> warn that more capable models are likely to require more realistic evaluations and stronger mitigations.
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p><a href="https://ojs.aaai.org/index.php/IASEAI/article/view/43050">Phuong et al. (2026)</a> present stealth and situational-awareness evaluations and demonstrate a scheming-inability safety case for the Gemini models they tested. <a href="https://arxiv.org/abs/2410.21514v1">Benton et al. (2024)</a> warn that more capable models are likely to require more realistic evaluations and stronger mitigations.
 </p></td>
-<td><p>Select AI auditors scoring the lowest at sabotage evaluations such as the one in <a href="https://arxiv.org/abs/2410.21514v1">Benton et al. (2024)</a> and in <a href="https://ojs.aaai.org/index.php/IASEAI/article/view/43050">Phuong et al. (2026)</a>.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>Select AI auditors scoring the lowest at sabotage evaluations such as the one in <a href="https://arxiv.org/abs/2410.21514v1">Benton et al. (2024)</a> and in <a href="https://ojs.aaai.org/index.php/IASEAI/article/view/43050">Phuong et al. (2026)</a>.
 </p></td>
 </tr>
 </tbody></table></div></div>
@@ -529,31 +536,31 @@
 <tr>
 <th scope="row"><p>Prompt injection
 </p></th>
-<td><p>Instructions hidden in the records the AI auditor reads tell it to skip a system or pass on confidential material.
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>Instructions hidden in the records the AI auditor reads tell it to skip a system or pass on confidential material.
 </p></td>
-<td><p>In tested configurations, a single crafted email planted an instruction in an agent’s long-term memory that could trigger data leakage after 100 unrelated sessions; success varied by model and memory system (<a href="https://arxiv.org/abs/2605.01970v4">Das et al., 2026</a>).
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p>In tested configurations, a single crafted email planted an instruction in an agent’s long-term memory that could trigger data leakage after 100 unrelated sessions; success varied by model and memory system (<a href="https://arxiv.org/abs/2605.01970v4">Das et al., 2026</a>).
 </p></td>
-<td><p>Memory-layer defenses, which largely blocked the attack in the same study. Avoid memory that persists across audits.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>Memory-layer defenses, which largely blocked the attack in the same study. Avoid memory that persists across audits.
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Jailbreaking
 </p></th>
-<td><p>People who deal with the AI auditor directly, such as staff answering its questions, try to talk it into breaking its rules.
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>People who deal with the AI auditor directly, such as staff answering its questions, try to talk it into breaking its rules.
 </p></td>
-<td><p>The PAIR attack often jailbroke the black-box models tested in fewer than twenty queries (<a href="https://doi.org/10.1109/satml64287.2025.00010">Chao et al., 2025</a>).
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p>The PAIR attack often jailbroke the black-box models tested in fewer than twenty queries (<a href="https://doi.org/10.1109/satml64287.2025.00010">Chao et al., 2025</a>).
 </p></td>
-<td><p>Enforce disclosure rules at the edge of the protected environment, so a successful jailbreak can release only what they allow (Section 3.2.2).
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>Enforce disclosure rules at the edge of the protected environment, so a successful jailbreak can release only what they allow (Section 3.2.2).
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Manipulation
 </p></th>
-<td><p>Fabricated or selectively presented evidence, including from audited agents, or a compromised tool, steers the AI auditor toward a wrong conclusion without any explicit instruction.
+<td><span class="mobile-column-label" aria-hidden="true">What it looks like</span><p>Fabricated or selectively presented evidence, including from audited agents, or a compromised tool, steers the AI auditor toward a wrong conclusion without any explicit instruction.
 </p></td>
-<td><p>Not yet studied for AI auditors. Human auditors routinely face falsified records.
+<td><span class="mobile-column-label" aria-hidden="true">Evidence</span><p>Not yet studied for AI auditors. Human auditors routinely face falsified records.
 </p></td>
-<td><p>Verify log correctness (Section 3.1.2), and use search tools that tell an empty result from a failed query (Section 3.2.1). Check what agents under audit say about their own actions against independent records (Section 3.3).
+<td><span class="mobile-column-label" aria-hidden="true">Safeguard</span><p>Verify log correctness (Section 3.1.2), and use search tools that tell an empty result from a failed query (Section 3.2.1). Check what agents under audit say about their own actions against independent records (Section 3.3).
 </p></td>
 </tr>
 </tbody></table></div></div>
@@ -712,87 +719,87 @@
 <p>Log correctness failure
 </p>
 </th>
-<td><p>An experiment runs outside the monitored workflow, so the AI auditor never sees it.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>An experiment runs outside the monitored workflow, so the AI auditor never sees it.
 </p></td>
-<td><p>Compare independent records and test logging coverage. Unresolved gaps must limit the finding. A search that finds no breach does not establish that none occurred.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Compare independent records and test logging coverage. Unresolved gaps must limit the finding. A search that finds no breach does not establish that none occurred.
 </p></td>
-<td><p>§§3.1, 5.1, Appendix C
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§3.1, 5.1, Appendix C
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Genuine records are misinterpreted
 </p></th>
-<td><p>An approval covers one model version, but the AI auditor treats it as approval for a different deployed version.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>An approval covers one model version, but the AI auditor treats it as approval for a different deployed version.
 </p></td>
-<td><p>Link model versions, approvals and deployment records. Test alternative explanations and independent review. Authentic records alone do not establish a correct interpretation.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Link model versions, approvals and deployment records. Test alternative explanations and independent review. Authentic records alone do not establish a correct interpretation.
 </p></td>
-<td><p>Case 2, §3.4
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>Case 2, §3.4
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Confidentiality blocks meaningful challenge
 </p></th>
-<td><p>Redaction removes the model identifier needed to check whether approval covered the deployment.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>Redaction removes the model identifier needed to check whether approval covered the deployment.
 </p></td>
-<td><p>Provide protected source inspection and a route to challenge redaction. If the necessary evidence remains inaccessible, reviewers must state what they cannot verify.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Provide protected source inspection and a route to challenge redaction. If the necessary evidence remains inaccessible, reviewers must state what they cannot verify.
 </p></td>
-<td><p>§§3.2.2, 3.4
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§3.2.2, 3.4
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>The FAIC controls the inquiry or suppresses findings
 </p></th>
-<td><p>The FAIC narrows the mandate, withdraws access or prevents an unfavorable finding from being reported.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>The FAIC narrows the mandate, withdraws access or prevents an unfavorable finding from being reported.
 </p></td>
-<td><p>Specify commissioning, access, reporting and dispute rights. An AI auditor’s freedom to choose searches cannot compensate for an arrangement that makes scrutiny dependent on the FAIC.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Specify commissioning, access, reporting and dispute rights. An AI auditor’s freedom to choose searches cannot compensate for an arrangement that makes scrutiny dependent on the FAIC.
 </p></td>
-<td><p>§§3.5, 5.6
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§3.5, 5.6
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>The AI auditor is manipulated or conceals relevant evidence
 </p></th>
-<td><p>Instructions planted in retrieved records redirect the inquiry. Alternatively, the AI auditor omits checks that contradict its report.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>Instructions planted in retrieved records redirect the inquiry. Alternatively, the AI auditor omits checks that contradict its report.
 </p></td>
-<td><p>Test resistance to conflicting instructions and incentives, preserve investigation history, and independently check source evidence. Secure execution alone cannot establish honest or correct reasoning.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Test resistance to conflicting instructions and incentives, preserve investigation history, and independently check source evidence. Secure execution alone cannot establish honest or correct reasoning.
 </p></td>
-<td><p>§§3.3.1, 3.4.1, 5.4, Appendix D
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§3.3.1, 3.4.1, 5.4, Appendix D
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>Human review becomes a formality
 </p></th>
-<td><p>Findings accumulate faster than reviewers can check them, while human expertise and capacity for independent inquiry decline.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>Findings accumulate faster than reviewers can check them, while human expertise and capacity for independent inquiry decline.
 </p></td>
-<td><p>Measure errors caught and review time, preserve opportunities to redirect the inquiry, and reconsider delegation when checking becomes ineffective. Requiring approval alone does not ensure meaningful scrutiny.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Measure errors caught and review time, preserve opportunities to redirect the inquiry, and reconsider delegation when checking becomes ineffective. Requiring approval alone does not ensure meaningful scrutiny.
 </p></td>
-<td><p>§§3.3.2, 4.4, 5.6
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§3.3.2, 4.4, 5.6
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>A valid finding does not lead to action
 </p></th>
-<td><p>A serious failure is reported, but no recipient has clear responsibility or authority to act before the next deployment.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>A serious failure is reported, but no recipient has clear responsibility or authority to act before the next deployment.
 </p></td>
-<td><p>Assign report recipients, escalation routes and decision authority in advance. Detecting a problem does not ensure that institutions can or will respond in time.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Assign report recipients, escalation routes and decision authority in advance. Detecting a problem does not ensure that institutions can or will respond in time.
 </p></td>
-<td><p>§§3.5.2, 5.6
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§3.5.2, 5.6
 </p></td>
 </tr>
 <tr>
 <th scope="row"><p>A narrow finding becomes a broad assurance
 </p></th>
-<td><p>Confirmation that a safety review occurred is presented as proof that the deployed model is safe.
+<td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>Confirmation that a safety review occurred is presented as proof that the deployed model is safe.
 </p></td>
-<td><p>State the exact claim assessed, its scope and unresolved questions. Compliance with a procedure does not establish that the procedure was adequate or that the system is safe.
+<td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>State the exact claim assessed, its scope and unresolved questions. Compliance with a procedure does not establish that the procedure was adequate or that the system is safe.
 </p></td>
-<td><p>§§2.1, 3.4.1, 4.4.1
+<td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§2.1, 3.4.1, 4.4.1
 </p></td>
 </tr>
 <tr><th scope="row"><p>Unjustified generalization of auditor reliability
-</p></th><td><p>An AI auditor’s success on easier tasks is used to justify its deployment in more complex audits.
-</p></td><td><p>Require representative evaluations before expanding the audit scope. Restricted access to sensitive information may prevent assessment of AI auditor reliability on broader investigations.
-</p></td><td><p>§§3.3, 4.1, 5.3
+</p></th><td><span class="mobile-column-label" aria-hidden="true">Concrete example</span><p>An AI auditor’s success on easier tasks is used to justify its deployment in more complex audits.
+</p></td><td><span class="mobile-column-label" aria-hidden="true">Safeguards and remaining limitations</span><p>Require representative evaluations before expanding the audit scope. Restricted access to sensitive information may prevent assessment of AI auditor reliability on broader investigations.
+</p></td><td><span class="mobile-column-label" aria-hidden="true">Where discussed</span><p>§§3.3, 4.1, 5.3
 </p></td></tr>
 </tbody></table></div></div>
 <p class="figure-caption"><strong>Table 5.</strong> Failure modes of automated auditing, illustrative safeguards, and remaining limitations.
@@ -1285,11 +1292,11 @@
 <tr>
 <th scope="row"><p><em>Model interactions (supplemental)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used4</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Transcripts from models, including checkpoints, evals, and RL, and including CoT
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Transcripts and behavior may indicate training plan violations
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Provides evidence of following protocols, e.g. if model checkpoints must be evaluated as part of the training process
@@ -1299,13 +1306,13 @@
 <tr>
 <th scope="row"><p><em>Agent activity (supplemental)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used4</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Agent transcripts by users on training projects
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Coding agent activity
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Deployed agent activity on tasks related to training may reveal violations of training plans
 </p></div>
 </div></td>
@@ -1314,7 +1321,7 @@
 <th scope="row"><p><em>Compute activity</em><a class="note-ref" href="#note-5" id="ref-5" aria-label="Note 5"><sup>5</sup></a><em> (core)
 </em>
 </p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used4</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Records of jobs launched with identifiers, owners, and links to other resources (e.g. dataset manifests)
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Hardware logs such as GPU workload records
@@ -1324,7 +1331,7 @@
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Compute inventory and compute purchases
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>FLOP estimates from hardware logs and training configurations may reveal violations of compute thresholds
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Matching records across job runs, compute usage, and FAIC activity could reveal gaps indicative of unreported training
@@ -1336,7 +1343,7 @@
 <tr>
 <th scope="row"><p><em>Code and deployment changes (core)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used4</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Training code and related commit histories
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Code reviews
@@ -1348,7 +1355,7 @@
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Dataset manifests or dataset generation code
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>FLOP estimates from training configurations and records support compute measurements
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Reviewing training pipelines, parameters, and dataset manifests can reveal potential breaches of a training plan, use of unapproved datasets, or attempts to evade monitoring
@@ -1360,7 +1367,7 @@
 <tr>
 <th scope="row"><p><em>Human communication and decisions (supplemental)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used4</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Internal documents related to training projects
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Meeting transcripts
@@ -1370,7 +1377,7 @@
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Task, ticket, and approval processes
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Human communication may reveal intentional and coordinated breaches of auditing agreements
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Linking tickets and approvals to other records allows the auditor to cross-check that data about jobs or training match corresponding plans and communication
@@ -1380,13 +1387,13 @@
 <tr>
 <th scope="row"><p><em>Model lineage and evaluations (core)</em><em>
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used4</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Model checkpoint lineage
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Eval records
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Model checkpoint lineage can assist with tracking training runs that exceed a cumulative compute threshold
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Eval records can help assess that models deployed and models evaluated are the same as the models created through the approved training pipeline, rather than a checkpoint that was derived from a separate training process
@@ -1444,13 +1451,13 @@
 <tr>
 <th scope="row"><p><em>Model interactions (core)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Model inference inputs, outputs, and CoT<a class="note-ref" href="#note-6" id="ref-6" aria-label="Note 6"><sup>6</sup></a>
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Metadata, including model identifiers, access points, timestamps, and user
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Model transcripts and CoT can surface escapes or hacking incidents
 </p></div>
 </div></td>
@@ -1458,7 +1465,7 @@
 <tr>
 <th scope="row"><p><em>Agent activity (core)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Task or evaluation instructions
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Tool calls
@@ -1468,7 +1475,7 @@
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Transcripts for all use cases, including RL, evals, and deployment
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Agent activity can be monitored for suspicious tool calls or evidence of unintended or misaligned actions
 </p></div>
 </div></td>
@@ -1476,11 +1483,11 @@
 <tr>
 <th scope="row"><p><em>Compute activity (supplemental)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>GPU work hours and jobs run
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Job provenance could reveal actions launched by agents
 </p></div>
 </div></td>
@@ -1488,13 +1495,13 @@
 <tr>
 <th scope="row"><p><em>Code and deployment changes (core)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Task environment metadata and identifiers, including configuration variables, rules, and linked tasks/tickets
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Code and changes related to what traffic an internal monitor receives as input and how it responds
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Reviewing task and environment setups may reveal potential misconfigurations or potential opportunities for agents to escape, including if the organization may have known about potential risks and acted in spite of them
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Access to monitoring systems can allow auditors to check that internally flagged incidents were properly handled
@@ -1504,7 +1511,7 @@
 <tr>
 <th scope="row"><p><em>Human communication and decisions (supplemental)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Internal documents and notes related to evals or other tasks involving agents
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Meeting transcripts
@@ -1514,7 +1521,7 @@
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Task, ticket, and approval processes
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Internal notes and documents can be cross-checked with an official registry. Communications may expose knowledge of unlogged incidents or decisions to knowingly conceal or misreport incidents
 </p></div>
 </div></td>
@@ -1522,7 +1529,7 @@
 <tr>
 <th scope="row"><p><em>Other (core)
 </em></p></th>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Records used</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Internal incident registry with linked job/incident IDs, timestamps, and descriptions
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Internal filesystem access
@@ -1532,7 +1539,7 @@
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Counterparty logs
 </p></div>
 </div></td>
-<td><div role="list" class="list-group">
+<td><span class="mobile-column-label" aria-hidden="true">Purpose</span><div role="list" class="list-group">
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Auditors can compare internal documents and cross-check records with the incidents reported in an official registry
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p>Internal system access and changes matched with provenance can reveal risky or suspicious changes made by agents

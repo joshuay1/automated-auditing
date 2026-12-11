@@ -444,3 +444,9 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
 
 .paper-authors .author-group{display:block}
 .paper-authors .author-group + .sr-only + .author-group{margin-top:1em}
+
+/* Manuscript figures retain the latest draft’s artwork and label geometry. */
+.manuscript-source-art{display:block;width:100%;height:auto;max-width:none}
+@media screen and (max-width:650px){
+ .manuscript-source-art{width:900px;min-width:900px}
+}

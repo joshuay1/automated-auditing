@@ -445,8 +445,47 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
 .paper-authors .author-group{display:block}
 .paper-authors .author-group + .sr-only + .author-group{margin-top:1em}
 
-/* Manuscript figures retain the latest draft’s artwork and label geometry. */
-.manuscript-source-art{display:block;width:100%;height:auto;max-width:none}
+/* Native diagrams share the site's fonts and theme. Simple flows reflow on phones. */
+.mobile-workflow,.mobile-requirements,.mobile-column-label{display:none}
+.landscape-figure .map-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.map-controls button{font:inherit;color:var(--text);background:var(--surface);border:0;border-radius:4px;min-height:44px;min-width:44px;padding:8px 12px;cursor:pointer}
+.map-controls button:focus-visible,.map-explorer select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.map-controls output{min-width:3em;text-align:center;font-size:.875rem}
+.reading-layout .landscape-figure .web-manuscript-art{width:100%;min-width:0;max-width:none}
 @media screen and (max-width:650px){
- .manuscript-source-art{width:900px;min-width:900px}
+ .reflow-figure>.figure-viewport{display:none}
+ .mobile-workflow,.mobile-requirements{display:block;font:1rem/1.55 Manrope,Inter,sans-serif;color:var(--text)}
+ .diagram-title{font:1.5rem/1.2 Pixel,monospace;color:var(--heading);margin-bottom:16px}
+ .workflow-company{background:var(--surface);padding:20px 16px;border-radius:4px}
+ .workflow-node{font:1.5rem/1.2 Pixel,monospace;color:var(--heading)}
+ .flow-label{color:var(--accent);padding:12px 0}
+ .workflow-tee{padding:16px;background:color-mix(in srgb,var(--accent) 10%,var(--background));border-radius:4px}
+ .workflow-pair{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .workflow-pair strong{color:var(--accent)}
+ .workflow-contact{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+ .workflow-contact div+div{margin-top:8px}
+ .disclosure-flow{text-align:center}
+ .workflow-oversight,.requirement-independence{background:var(--amber-soft);padding:20px 16px;border-radius:4px}
+ .mobile-requirements ol{list-style:none;padding:0;margin:0}
+ .mobile-requirements li{padding:16px;margin:0 0 14px;background:color-mix(in srgb,var(--accent) 10%,var(--background));border-radius:4px}
+ .requirement-name{font:1.5rem/1.2 Pixel,monospace;color:var(--heading);margin-bottom:12px}
+ .requirement-name>span{color:var(--accent)}
+ .requirement-failure>span{display:block;color:var(--muted);font-size:.8125rem;margin-bottom:4px}
+ .requirement-feedback{color:var(--muted);margin:20px 0;line-height:1.8}
+ .requirement-independence .requirement-failure{margin-top:16px}
+ /* Keep each complete row readable, with its column labels, at phone widths. */
+ .reading-layout :is(.manuscript-table,.arrangement-table){display:block;font-size:1rem;line-height:1.6}
+ .reading-layout :is(.manuscript-table,.arrangement-table) colgroup{display:none}
+ .reading-layout :is(.manuscript-table,.arrangement-table) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .reading-layout :is(.manuscript-table,.arrangement-table) tbody{display:block}
+ .reading-layout :is(.manuscript-table,.arrangement-table) tbody tr{display:block;padding:20px 0;border-top:1px solid var(--line)}
+ .reading-layout :is(.manuscript-table,.arrangement-table) tbody :is(th,td){display:block;width:100%!important;padding:8px 0;text-align:left;overflow-wrap:normal;hyphens:none}
+ .reading-layout :is(.manuscript-table,.arrangement-table) tbody th{font-weight:600;color:var(--heading)}
+ .reading-layout .arrangement-table tbody th strong{font-size:1rem}
+ .mobile-column-label{display:block;font-size:.8125rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+ .reading-layout .status-badge{font-size:1rem;justify-content:flex-start;padding:5px 8px}
+ .reading-layout .arrangement-table tbody tr:hover{background:transparent}
 }
+
+.landscape-figure.map-zoomed .figure-viewport{max-height:65dvh;overflow:auto}
+.map-controls button:disabled{opacity:.4;cursor:default}

@@ -472,6 +472,13 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
 @font-face{font-family:AuditCJK;src:url('assets/fonts/audit-cjk.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 .language-switch a[lang="zh-Hans"]{font-family:AuditCJK,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 
+/* Older browsers without ch-width adjustment can use a metric-matched
+   local face while the 0.46 em pixel font is unavailable. */
+@font-face {
+  font-family:AuditMonoFallback;
+  src:local("Menlo-Regular"),local("Menlo"),local("Courier New"),local("DejaVu Sans Mono"),local("Liberation Mono");
+  size-adjust:76%;
+}
 /* Each mobile layout shares its anchor and caption with the full-size figure. */
 .phone-figure {display:none}
 @media screen and (max-width:650px) {
@@ -484,7 +491,19 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
     font:400 18px/1.15 Pixel,monospace;
     letter-spacing:0;
   }
-  .phone-figure svg {display:block;width:100%;height:auto}
+  .phone-figure svg {
+    display:block;
+    width:100%;
+    height:auto;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  /* Match the pixel font's advance so wider device fonts fit the same grid. */
+  html:lang(en) .phone-figure text {
+    font-family:Pixel,AuditMonoFallback,monospace;
+    font-size-adjust:ch-width .46;
+    text-rendering:geometricPrecision;
+  }
   .phone-figure text {font-family:inherit;font-weight:400;letter-spacing:0}
   .phone-plot {touch-action:pan-y pinch-zoom;cursor:crosshair}
   .method-picker {margin-top:16px;border-top:1px solid var(--line);padding-top:12px}

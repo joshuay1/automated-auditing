@@ -45,7 +45,7 @@ const frames=[
   ],
   [
     90,
-    "motion/story/coordination.png?v=6bd8ef9bb349"
+    "motion/story/coordination.png?v=e5d01d28bbdd"
   ]
 ];
 const byId=id=>document.getElementById(id);
@@ -57,6 +57,16 @@ const still=matchMedia('(prefers-reduced-motion: reduce)');
 const captions=[...document.querySelectorAll('#words p')],hint=byId('advance').querySelector('span');
 const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>clamp(v)*clamp(v)*(3-2*clamp(v));
 let step=0,target=0,current=0,raf=0,prior=0,started=0,prev='',ready=false;
+// The twelve intervals total twelve units. Give the evidence and audit scenes
+// more space than the shorter questions. Scrolling and Continue use the same map.
+const stops=[0,.92,1.90,2.98,4.12,5.26,6.31,7.39,8.50,9.38,10.18,11.07,12];
+function sceneAt(y){
+ const x=Math.max(0,y/step);
+ const end=stops.findIndex(stop=>stop>x);
+ if(end<0)return stops.length-1;
+ return end-1+(x-stops[end-1])/(stops[end]-stops[end-1]);
+}
+let captionIndex=-1;
 function paint(p){
  if(p>6.4)return;
  const i=Math.min(clips.length-1,Math.floor(p)+1);
@@ -78,18 +88,20 @@ function story(p){
  byId('question').classList.toggle('solo',lift>.8);
  byId('opening').style.transform='translateY('+(-lift*46)+'%)';
  byId('content').querySelector('h2').style.transform='translateY('+(lift*19)+'%)';
- const j=Math.min(captions.length-2,Math.floor(q)),u=q-j;
- const k=ease((u-.34)/.32);
+ const nextCaption=Math.min(captions.length-1,Math.round(q));
  const turn=ease((q-6.14)/.24);
  byId('question').style.opacity=1-ease(turn/.54);
  byId('question').style.transform='translateY('+(-turn*50)+'%)';
  byId('international').style.opacity=ease((q-6.20)/.18);
  byId('international').style.transform='translateY('+(22-42*turn)+'%)';
- captions.forEach((el,i)=>{
-  let d=i-j-k;
-  el.style.opacity=1-ease((Math.abs(d)-.12)/.76);
-  el.style.transform='translateY('+(Math.sign(d)*Math.min(1,Math.abs(d))*18)+'%)';
- });
+ // Keep just one caption visible, even if a swipe stops halfway.
+ if(nextCaption!==captionIndex){
+   captions.forEach((el,i)=>{
+     el.style.opacity=i===nextCaption?1:0;
+     el.classList.toggle('arriving',i===nextCaption && captionIndex!==-1);
+   });
+   captionIndex=nextCaption;
+ }
  paint(q);
 }
 let reviewID=-1,reviewStart=0,reviewFrame=0,reviewKey='',previousScene=false;
@@ -99,7 +111,7 @@ const snapshotPen=snapshot.getContext('2d');
 function renderReview(now){
  reviewFrame=0;
  if(reviewID<0)return;
- const age=Math.max(0,now-reviewStart),progress=still.matches?1:clamp(age/2800);
+ const age=Math.max(0,now-reviewStart),progress=still.matches?1:clamp(age/3150);
  const {sheet,count}=clips[8+reviewID];
  const n=Math.round(progress*(count-1)),key=reviewID+':'+n;
  if(reviewKey!==key||age<260){
@@ -202,7 +214,7 @@ function tick(now){
  const goal=visualPosition();
  const diff=goal-current;
  if(still.matches||Math.abs(diff)<.003||Math.abs(diff)>1.25)current=goal;
- else current+=diff*(1-Math.exp(-dt/(settling?66:38)));
+ else current+=diff*(1-Math.exp(-dt/(settling?95:56)));
  display(current);
  if(current!==goal)raf=requestAnimationFrame(tick);
 }
@@ -225,7 +237,7 @@ function update(force=false){
    offset=0;current=target=12;return;
  }
  const reenter=below;below=false;
- const value=Math.min(12,Math.max(0,pos/step));
+ const value=sceneAt(pos);
  if(!reenter&&force!==true&&target===value)return;
  if(settling){
    anchor=target;
@@ -235,7 +247,7 @@ function update(force=false){
  if(reenter||force===true)offset=0;
  target=value;settling=false;
  clearTimeout(finishTimeout);
- if(!still.matches && target!==Math.round(target))finishTimeout=setTimeout(finish,115);
+ if(!still.matches && target!==Math.round(target))finishTimeout=setTimeout(finish,155);
  schedule();
 }
 function measure(){
@@ -248,9 +260,9 @@ function measure(){
  update(true);
 }
 function go(){
- const next=Math.round(Math.max(0,scrollY/step))+1;
+ const next=Math.round(sceneAt(scrollY))+1;
  if(next>12){byId('reader').focus({preventScroll:true});byId('reader').scrollIntoView({behavior:still.matches?'instant':'smooth'});return}
- window.scrollTo({top:next*step,behavior:still.matches?'instant':'smooth'});
+ window.scrollTo({top:stops[next]*step,behavior:still.matches?'instant':'smooth'});
 }
 byId('advance').onclick=go;
 window.addEventListener('scroll',update,{passive:true});

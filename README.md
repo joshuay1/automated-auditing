@@ -51,3 +51,12 @@ caption because the site uses explicit status symbols.
 figures and an understated English / 中文 switch. Translation sources, terminology
 references, source-version checks and maintenance instructions are in
 [i18n/README.md](i18n/README.md). Keep both editions synchronized when editing the paper.
+
+## English introduction
+
+The introductory scenes and credits are in `index.html`. The scroll timing and
+artwork paths are in `story.js`. Each image in `motion/story/` contains ten
+frames per row. Use `story.css` for the introduction and reading layout,
+and `reader.js` for the collapsed contents and simplified figure controls.
+The source manuscript stays in `main`. The Chinese build omits elements
+marked `data-english-only`. Link to `/#reader` to skip the introduction.

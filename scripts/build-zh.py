@@ -31,6 +31,11 @@ def decode(value, source):
 
 def main():
     s=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
+    # The illustrated introduction is currently available in English.
+    for node in s.select('[data-english-only]'):node.decompose()
+    s.header.attrs.pop('id',None)
+    s.header.attrs.pop('tabindex',None)
+    s.select_one('#contents')['open']=''
     sources=json.loads((ROOT/'i18n/en-blocks.json').read_text())
     translations={}
     for line in (ROOT/'i18n/zh-Hans.txt').read_text().splitlines():

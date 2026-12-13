@@ -2,6 +2,7 @@
   const scene = document.querySelector('.margin-audit');
   const article = document.querySelector('#paper article');
   if (!scene || !article) return;
+  const reader = document.getElementById('reader');
   const openingFigure = article.querySelector('.manuscript-figure');
   const openingAnimation = article.querySelector('.audit-scene');
   if (!openingFigure) return;
@@ -62,7 +63,7 @@
   let milestones = [], reportIndex = Infinity, lastTime = 0;
 
   function updateStory() {
-    hero = scrollY < heroEnd;
+    hero = scrollY < heroEnd && (!reader || reader.getBoundingClientRect().top < innerHeight * .2);
     active = room && (hero || scrollY > start);
     scene.hidden = !active;
     scene.classList.toggle('is-visible', active);

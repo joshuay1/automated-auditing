@@ -27,9 +27,10 @@ in the HTML so returning readers receive the new version.
 
 ## Manuscript sync
 
-Content reflects the collaborative Main draft checked on December 11, 2026,
-including its proposed text. Preserve the original web figure design: inline
-SVG, pixel typography, theme colours and diagram geometry. The same diagrams
+Content reflects the current collaborative Main draft, including its proposed
+text, the revised example auditing scopes, and the auditor manipulation appendix.
+Preserve the original web figure design: inline SVG, pixel typography, theme
+colours and diagram geometry. The same diagrams
 remain visible on phones. Keep tables as row-and-column HTML tables on every
 screen size; do not convert them into cards or stacked labelled entries. Mobile
 body text is 16 px. Draft syncs update content without redesigning these elements.

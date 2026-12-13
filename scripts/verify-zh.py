@@ -11,6 +11,16 @@ for selector in ['main [id]','main a[href]','main table','main tr','main td','ma
  a=en.select(selector);b=zh.select(selector);assert len(a)==len(b),(selector,len(a),len(b))
  if selector=='main [id]':assert [e['id'] for e in a]==[e['id'] for e in b]
  if selector=='main a[href]':assert [e['href'] for e in a]==[e['href'] for e in b]
+for page in (en,zh):
+ assert len(page.select('main .web-manuscript-art'))==len(page.select('main .phone-figure svg'))==3
+ markers=page.select('.map-highlight[data-method]')
+ points=page.select('.phone-plot [data-point]')
+ assert len(markers)==len(points)==49
+ assert [m['data-method'] for m in markers]==[p['data-point'] for p in points]
+ for marker,point in zip(markers,points):
+  x=70+(float(marker['cx'])-180)*281/910
+  y=39+(float(marker['cy'])-60)*310/790
+  assert point['transform']==f'translate({round(x,2)} {round(y,2)})'
 # Every source anchor, figure shape and table relationship stays available.
 for a,b in zip(en.select('main svg'),zh.select('main svg')):
  for shape in ['path','rect','circle','polygon','line','polyline','ellipse']:
@@ -27,5 +37,5 @@ alltext=zh.get_text()+BeautifulSoup((ROOT/'motion/pace-zh.html').read_text(),'ht
 missing=sorted({c for c in alltext if '\u3400'<=c<='\u9fff' and ord(c) not in cmap})
 assert not missing,missing
 assert all('aria-current' in s.select_one('.language-switch a[hreflang="'+lang+'"]') .attrs for s,lang in [(en,'en'),(zh,'zh-Hans')])
-print('PASS: matching source anchors/links, table structure, three native SVG geometries; no broken internal links, duplicate IDs, placeholders or missing CJK glyphs.')
+print('PASS: matching source anchors/links, table structure, desktop and mobile SVG geometries; no broken internal links, duplicate IDs, placeholders or missing CJK glyphs.')
 print('Counts:',{k:len(zh.select(k)) for k in ['main a[href]','main [id]','main table','main tr','main svg','main .note-ref']})

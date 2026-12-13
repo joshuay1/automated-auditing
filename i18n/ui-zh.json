@@ -50,5 +50,6 @@
   "Release 02 appears in the release register but has no matching approval entry.": "发布登记中有版本 02，审批日志中却找不到对应记录。",
   "At the human auditor’s request, the AI auditor searches the archive and finds a sign-off at 09:12.": "应人工审计员要求，AI 审计员复查档案，找到一份时间为 09:12 的审批记录。",
   "The recorded sign-off at 09:12 follows the 09:00 release. Earlier approval remains unverified.": "审批记录的时间为 09:12，比 09:00 的发布时间晚了 12 分钟。此前是否获批仍无法核实。",
-  "The public asks about approval. An auditor reports the timing gap and invites follow-up questions.": "公众询问审批情况，审计员报告了时间差，公众可以进一步追问。"
+  "The public asks about approval. An auditor reports the timing gap and invites follow-up questions.": "公众询问审批情况，审计员报告了时间差，公众可以进一步追问。",
+  "Select a method or tap a point": "选择方法或轻触图中的点"
 }

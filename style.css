@@ -361,7 +361,7 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
  .reading-layout :is(.figure-viewport,.chapter-viewport){overflow-x:auto;overscroll-behavior-x:contain}
 }
 @media screen and (max-width:650px){
- .reading-layout :is(.web-manuscript-art,.chapter-art){width:900px;min-width:900px;max-width:none}
+ .reading-layout .chapter-art{width:900px;min-width:900px;max-width:none}
  .summary-item{padding-block:24px}
 }
 
@@ -471,3 +471,59 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
 
 @font-face{font-family:AuditCJK;src:url('assets/fonts/audit-cjk.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 .language-switch a[lang="zh-Hans"]{font-family:AuditCJK,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+
+/* Each mobile layout shares its anchor and caption with the full-size figure. */
+.phone-figure {display:none}
+@media screen and (max-width:650px) {
+  .web-manuscript-figure > .figure-viewport {display:none}
+  .phone-figure {
+    display:block;
+    max-width:414px;
+    margin-inline:auto;
+    padding-block:8px;
+    font:400 18px/1.15 Pixel,monospace;
+    letter-spacing:0;
+  }
+  .phone-figure svg {display:block;width:100%;height:auto}
+  .phone-figure text {font-family:inherit;font-weight:400;letter-spacing:0}
+  .phone-plot {touch-action:pan-y pinch-zoom;cursor:crosshair}
+  .method-picker {margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  .method-picker label {display:block;color:var(--muted);margin-bottom:6px}
+  .method-field {
+    position:relative;
+    display:flex;
+    align-items:center;
+    padding:9px 36px 9px 12px;
+    min-height:46px;
+    border:1px solid var(--accent);
+    border-radius:2px;
+    color:var(--accent);
+    font-size:20px;
+    overflow-wrap:anywhere;
+  }
+  .method-field:after {
+    content:'';
+    position:absolute;
+    right:14px;
+    top:calc(50% - 6px);
+    width:8px;
+    height:8px;
+    border:solid currentColor;
+    border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+    pointer-events:none;
+  }
+  /* Use the native picker, with a wrapping label even for long method names. */
+  .method-field select {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    cursor:pointer;
+    font-size:16px;
+  }
+  .method-field:focus-within {outline:2px solid var(--accent);outline-offset:3px}
+  html:lang(zh-Hans) .phone-figure {font-family:var(--cjk);font-size:14px;line-height:1.45}
+  html:lang(zh-Hans) .method-field {font-size:16px}
+}

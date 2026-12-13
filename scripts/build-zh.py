@@ -65,8 +65,9 @@ def main():
             else:
                 assert value in ui,f'Untranslated {attr}: {value}'
                 e[attr]=ui[value]
-    for i,svg in enumerate(s.select('main svg')):
-        spec=json.loads((ROOT/'i18n/figures-zh.json').read_text())[i]
+    specs=json.loads((ROOT/'i18n/figures-zh.json').read_text())
+    for i,svg in enumerate(s.select('main svg.web-manuscript-art')):
+        spec=specs[i]
         svg.find('title').string=spec['title'];svg.find('desc').string=spec['desc']
         texts=svg.select('text');assert len(texts)==len(spec['labels'])
         for j,(t,label) in enumerate(zip(texts,spec['labels'])):
@@ -82,6 +83,18 @@ def main():
         for title in svg.select('title')[1:]:
             original=title.get_text();title.string=ui.get(original,original)
         svg['data-locale']='zh-Hans'
+    for figure,spec in zip(s.select('main .phone-figure svg'),specs,strict=True):
+        figure.find('title').string=spec['title']
+        figure.find('desc').string=spec['desc']
+        for node,label in zip(figure.select('text'),spec['phoneLabels'],strict=True):
+            spans=node.select('tspan')
+            leading=spans[1]['dy'] if len(spans)>1 else '20'
+            node['font-size']='16' if float(node['font-size'])>20 else '14'
+            node.clear()
+            for k,line in enumerate(label.split('|')):
+                span=s.new_tag('tspan',attrs={'x':node['x'],'dy':leading if k else '0'})
+                span.string=line
+                node.append(span)
     # Source labels in the Figure 2 bibliography retain the original paper titles.
     for e in nodes[805:854]:
         label=e.find('strong')
@@ -103,6 +116,6 @@ def main():
         attr='href' if el.name=='link' else 'src';path=el[attr].split('?')[0]
         if (ROOT/path).exists():el[attr]=path+'?v='+hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
     (ROOT/'zh.html').write_text(str(s)+'\n')
-    print('Built zh.html: 713 translated blocks + 160 original bibliographic entries; 3 native figures.')
+    print('Built zh.html: 713 translated blocks + 160 original bibliographic entries; 3 figures with desktop and mobile layouts.')
 
 if __name__=='__main__':main()

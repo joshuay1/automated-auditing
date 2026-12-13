@@ -36,6 +36,7 @@
 #opening,#question,#international em{display:block}
 #opening{font-size:.8em;line-height:1.23;max-width:95%;margin:auto}
 #question{margin-top:.12em}
+#proposal{position:absolute;inset-inline:0;bottom:1.65em;font-size:.8em;opacity:0;color:#fff6df}
 #international{position:absolute;inset:0;opacity:0}
 #intro .pic{width:min(96vw,91svh,1000px);aspect-ratio:308 / 156;margin:1.65svh 0 2.2svh;position:relative}
 #intro .pic canvas{width:100%;height:100%;position:absolute;inset:0}

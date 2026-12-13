@@ -9,11 +9,11 @@ const frames=[
   ],
   [
     70,
-    "motion/story/agent.png?v=9977c394aacb"
+    "motion/story/agent.png?v=2e4a9d3eaeb0"
   ],
   [
     70,
-    "motion/story/trace.png?v=9495c70cbd3d"
+    "motion/story/trace.png?v=2329680e82c1"
   ],
   [
     70,
@@ -24,16 +24,12 @@ const frames=[
     "motion/story/evidence.png?v=4f7f2df279c3"
   ],
   [
-    70,
-    "motion/story/version.png?v=048ab522985d"
+    100,
+    "motion/story/version.png?v=a21dfa4bdeee"
   ],
   [
-    70,
-    "motion/story/investigation.png?v=36c2b067d915"
-  ],
-  [
-    80,
-    "motion/story/report.png?v=373d742dda5e"
+    100,
+    "motion/story/investigation.png?v=2f36bcba42bf"
   ],
   [
     90,
@@ -68,8 +64,9 @@ function sceneAt(y){
 }
 let captionIndex=-1;
 function paint(p){
- if(p>6.4)return;
- const i=Math.min(clips.length-1,Math.floor(p)+1);
+ if(p>=4.5)return;
+ // Hold the auditor's question until the monitoring sequence starts.
+ const i=Math.min(4,Math.floor(p)+1);
  const {sheet,count}=clips[i];
  const n=Math.round(clamp(p-i+1)*(count-1)),key=i+'-'+n;
  if(!sheet.naturalWidth||prev===key)return;
@@ -87,10 +84,15 @@ function story(p){
  byId('question').style.textTransform='none';
  byId('question').classList.toggle('solo',lift>.8);
  byId('opening').style.transform='translateY('+(-lift*46)+'%)';
- byId('content').querySelector('h2').style.transform='translateY('+(lift*19)+'%)';
+ byId('content').querySelector('h2').style.transform='translateY('+(lift*19-17*ease((q-4.28)/.33)*(1-ease((q-6.05)/.31)))+'%)';
+ const heading=byId('question');
+ const label=q<4.5?'Can oversight keep up?':q<5.5?'automated auditing':'Continuous monitoring';
+ const fade=still.matches?1:ease(Math.min(Math.abs(q-4.5),Math.abs(q-5.5))/.14);
+ byId('proposal').style.opacity=q>=4.5&&q<5.5?fade:0;
+ if(heading.textContent!==label)heading.textContent=label;
  const nextCaption=Math.min(captions.length-1,Math.round(q));
  const turn=ease((q-6.14)/.24);
- byId('question').style.opacity=1-ease(turn/.54);
+ heading.style.opacity=(1-ease(turn/.54))*fade;
  byId('question').style.transform='translateY('+(-turn*50)+'%)';
  byId('international').style.opacity=ease((q-6.20)/.18);
  byId('international').style.transform='translateY('+(22-42*turn)+'%)';
@@ -111,8 +113,8 @@ const snapshotPen=snapshot.getContext('2d');
 function renderReview(now){
  reviewFrame=0;
  if(reviewID<0)return;
- const age=Math.max(0,now-reviewStart),progress=still.matches?1:clamp(age/3150);
- const {sheet,count}=clips[8+reviewID];
+ const age=Math.max(0,now-reviewStart),progress=still.matches?1:clamp(age/(reviewID<2?4400:3150));
+ const {sheet,count}=clips[5+reviewID];
  const n=Math.round(progress*(count-1)),key=reviewID+':'+n;
  if(reviewKey!==key||age<260){
    ctx.imageSmoothingEnabled=false;ctx.globalAlpha=1;
@@ -125,10 +127,11 @@ function renderReview(now){
  if(progress<1)reviewFrame=requestAnimationFrame(renderReview);
 }
 function chooseReview(a){
- const id=a<6.38?-1:Math.min(2,Math.max(0,Math.round(a)-7));
+ // Start each check on arrival, so it continues while the reader pauses.
+ const id=a<3.5?-1:a<4.5?0:a<5.4?1:a<6.38?-1:Math.min(4,Math.max(2,Math.round(a)-5));
  if(reviewID===id&&(!still.matches||!reviewFrame))return;
  cancelAnimationFrame(reviewFrame);reviewFrame=0;
- previousScene=reviewID>=0;
+ previousScene=reviewID>=0 || (id===0 && !!prev);
  if(previousScene)snapshotPen.drawImage(canvas,0,0);
  reviewID=id;reviewStart=performance.now();reviewKey='';
  if(id>=0)renderReview(reviewStart);

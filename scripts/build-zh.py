@@ -93,8 +93,8 @@ def main():
     iframe=s.select_one('.illustration-pace iframe');iframe['src']='motion/pace-zh.html'
     for e in s.select('link[rel="alternate"], link[rel="canonical"]'):e.decompose()
     for lang,url in [('en','index.html'),('zh-Hans','zh.html'),('x-default','index.html')]:
-        s.head.append(s.new_tag('link',attrs={'rel':'alternate','hreflang':lang,'href':'https://joshuacyang.com/automated-auditing/'+url}))
-    s.head.append(s.new_tag('link',attrs={'rel':'canonical','href':'https://joshuacyang.com/automated-auditing/zh.html'}))
+        s.head.append(s.new_tag('link',attrs={'rel':'alternate','hreflang':lang,'href':'https://automatedauditing.ai/'+url}))
+    s.head.append(s.new_tag('link',attrs={'rel':'canonical','href':'https://automatedauditing.ai/zh.html'}))
     css=s.new_tag('link',attrs={'rel':'stylesheet','href':'zh.css'});s.head.append(css)
     for a in s.select('.language-switch a'):
         a.attrs.pop('aria-current',None)

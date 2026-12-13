@@ -3,7 +3,8 @@
 Static white-paper reading page. No installation or build is required.
 
 Open `index.html`, or serve this folder with `python3 -m http.server 8000`.
-Published at https://joshuacyang.com/automated-auditing/ through GitHub Pages
+Custom domain: https://automatedauditing.ai/ (DNS setup required before it serves the site).
+Published through GitHub Pages
 from this repository’s `main` branch, root folder.
 
 All fonts, scripts, styles and illustrations are local. Research citations link

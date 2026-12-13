@@ -36,3 +36,10 @@ screen size; do not convert them into cards or stacked labelled entries. Mobile
 body text is 16 px. Draft syncs update content without redesigning these elements.
 Editorial Before/After comparisons are omitted. Table 1 keeps its web-specific
 caption because the site uses explicit status symbols.
+
+## Simplified Chinese edition
+
+`zh.html` contains the complete Simplified Chinese edition with native translated
+figures and an understated English / 中文 switch. Translation sources, terminology
+references, source-version checks and maintenance instructions are in
+[i18n/README.md](i18n/README.md). Keep both editions synchronized when editing the paper.

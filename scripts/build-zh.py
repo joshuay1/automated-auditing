@@ -35,9 +35,9 @@ def main():
     translations={}
     for line in (ROOT/'i18n/zh-Hans.txt').read_text().splitlines():
         k,v=line.split('|',1);assert int(k) not in translations;translations[int(k)]=v
-    refs=set(range(395,504))|set(range(769,818))
-    nodes=list(blocks(s));assert len(nodes)==len(sources)==836
-    assert set(translations)==set(range(836))-refs,'Missing or extra translation blocks'
+    refs=set(json.loads((ROOT/'i18n/reference-blocks.json').read_text()))
+    nodes=list(blocks(s));assert len(nodes)==len(sources)==873
+    assert set(translations)==set(range(873))-refs,'Missing or extra translation blocks'
     for i,(e,source) in enumerate(zip(nodes,sources)):
         assert e.decode_contents()==source['html'],f'English source changed at block {i}; review translation before rebuilding'
         if i in refs:
@@ -79,11 +79,11 @@ def main():
                 span=s.new_tag('tspan');span['x']=x;span['dy']='0' if k==0 else str(spec.get('leading',26));span.string=line
                 if i==0 and j==1 and k==1:span['style']='font-size:14px'
                 t.append(span)
-        for title in svg.select('g title'):
+        for title in svg.select('title')[1:]:
             original=title.get_text();title.string=ui.get(original,original)
         svg['data-locale']='zh-Hans'
     # Source labels in the Figure 2 bibliography retain the original paper titles.
-    for e in nodes[769:818]:
+    for e in nodes[805:854]:
         label=e.find('strong')
         if label and label.get_text().rstrip(':') in ui:
             label.string=ui[label.get_text().rstrip(':')]+ '：';label['lang']='zh-Hans'
@@ -104,6 +104,6 @@ def main():
         attr='href' if el.name=='link' else 'src';path=el[attr].split('?')[0]
         if (ROOT/path).exists():el[attr]=path+'?v='+hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
     (ROOT/'zh.html').write_text(str(s)+'\n')
-    print('Built zh.html: 678 translated blocks + 158 original bibliographic entries; 4 native figures.')
+    print('Built zh.html: 713 translated blocks + 160 original bibliographic entries; 3 native figures.')
 
 if __name__=='__main__':main()

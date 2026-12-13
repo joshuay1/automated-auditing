@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-12-12",
+  "scope": "Chinese terminology usage only; not a refresh of underlying manuscript claims or evidence of a single community consensus",
+  "sources": [
+    {"url":"https://saif.org/research/primer-cn/","publication":"September 2025","depth":"Landing-page authorship and translation context"},
+    {"url":"https://saif.org/wp-content/uploads/2025/09/Chinese-appendix.pdf","version":"September 2025 Chinese technical appendix, 13 pages","depth":"Selected terminology passages, especially pp. 2–6","terms":["对齐","未对齐","思维链","可扩展监督","越狱","故意失误 (sandbagging)"]},
+    {"url":"https://internationalaisafetyreport.org/sites/default/files/2026-02/summary-for-policymakers-2026-zh.pdf","version":"2026 Chinese policymakers summary, February 2026, 25 pages","depth":"Contents, capabilities sections and terminology passages","terms":["智能体","前沿AI","开放权重"]},
+    {"url":"https://genai.owasp.org/wp-content/uploads/2024/05/OWASP-Top-10-for-LLM-Applications-v1_1_Chinese.pdf","version":"v1.1, October 16, 2023; hosted May 2024","depth":"Introduction and prompt-injection terminology; not adoption of the older taxonomy","terms":["提示词注入"]},
+    {"url":"https://openai.com/zh-Hans-CN/index/towards-safety-cases-for-frontier-ai-training/","publication":"2026-09-28","depth":"Title, opening definition and technical safeguards","terms":["安全论证","红队测试","对齐","思维链"]},
+    {"url":"https://www.alibabacloud.com/help/zh/kms/key-management-service/use-cases/kms-confidential-environment-remote-attestation-best-practices","updated":"2026-09-11","depth":"Opening explanation of TEE, confidential computing and remote attestation","terms":["可信执行环境","机密计算","远程证明"]},
+    {"url":"https://support.huaweicloud.com/devg-tics/tics_08_0006.html","publication":"not established; unversioned documentation","depth":"Heading and MPC terminology","terms":["多方安全计算"]},
+    {"url":"https://www.aliyun.com/product/news/28506","publication":"2026-03-17","depth":"WORM feature description","terms":["一次写入、多次读取"]},
+    {"url":"https://cloud.tencent.com/developer/article/2546345","publication":"2025-07-24","authors":"曹建峰、杨浩然（腾讯研究院）","depth":"Opening terminology paragraphs; used as primary evidence of the authors' Chinese wording, not empirical model claims","terms":["谋划行为","策略性谋划"]},
+    {"url":"https://www.isclab.org.cn/wp-content/uploads/2021/04/提高对抗鲁棒性的特征降噪方法-于浩淼.pdf","publication":"2021-04-18","depth":"Title and adversarial-robustness terminology, especially pp. 1, 12","terms":["对抗鲁棒性"]},
+    {"url":"https://aws.amazon.com/cn/what-is/differential-privacy/","publication":"not shown; unversioned page","depth":"Opening definition","terms":["差分隐私"]},
+    {"url":"https://bbs.huaweicloud.com/blogs/263777","publication":"2021-04-29","depth":"Vendor-authored technical introduction and privacy section","terms":["差分隐私","同态加密","安全多方计算"]},
+    {"url":"https://www.huaweicloud.com/product/bcs","publication":"not shown; unversioned product page","depth":"Technology terminology only","terms":["零知识证明"]}
+  ],
+  "editorial_translations": ["自动化审计 (automated auditing)","秘密效忠 (secret loyalties)","调查自主性 (investigative autonomy)","节奏协调协议 (pacing agreements)","结构化透明度 (structured transparency)","可显现篡改 (tamper-evident)","删隐 (redaction)","看似合理的否认空间 (plausible deniability)","诱饵违规 (decoy violations)","损害审计员公信力 (auditor discreditation)","淹没证据 (burying)","分散执行 (distribution)"]
+}

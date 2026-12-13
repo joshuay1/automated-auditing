@@ -14,7 +14,7 @@ for selector in ['main [id]','main a[href]','main table','main tr','main td','ma
 # Every source anchor, figure shape and table relationship stays available.
 for a,b in zip(en.select('main svg'),zh.select('main svg')):
  for shape in ['path','rect','circle','polygon','line','polyline','ellipse']:
-  assert [str(e) for e in a.select(shape)]==[str(e) for e in b.select(shape)],shape
+  assert [e.attrs for e in a.select(shape)]==[e.attrs for e in b.select(shape)],shape
 for a,b in zip(en.select('main table'),zh.select('main table')):
  assert [(e.name,e.get('scope'),e.get('colspan'),e.get('rowspan')) for e in a.select('th,td')]==[(e.name,e.get('scope'),e.get('colspan'),e.get('rowspan')) for e in b.select('th,td')]
 for soup in [en,zh]:
@@ -27,5 +27,5 @@ alltext=zh.get_text()+BeautifulSoup((ROOT/'motion/pace-zh.html').read_text(),'ht
 missing=sorted({c for c in alltext if '\u3400'<=c<='\u9fff' and ord(c) not in cmap})
 assert not missing,missing
 assert all('aria-current' in s.select_one('.language-switch a[hreflang="'+lang+'"]') .attrs for s,lang in [(en,'en'),(zh,'zh-Hans')])
-print('PASS: matching source anchors/links, table structure, four native SVG geometries; no broken internal links, duplicate IDs, placeholders or missing CJK glyphs.')
+print('PASS: matching source anchors/links, table structure, three native SVG geometries; no broken internal links, duplicate IDs, placeholders or missing CJK glyphs.')
 print('Counts:',{k:len(zh.select(k)) for k in ['main a[href]','main [id]','main table','main tr','main svg','main .note-ref']})

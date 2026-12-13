@@ -1,19 +1,19 @@
 # Simplified Chinese edition
 
 The full static edition is `zh.html`; `index.html` remains the English source.
-The source snapshot is the December 11 Main website at Git commit
-`3c2b992b5cf004fbac8db176b23b995f9d406224` (translation work December 12, 2026).
+The source snapshot is the December 12 Main website sync at Git commit
+`4b746c5` (translation work December 12, 2026).
 
 ## Translation scope and editorial choices
 
-- 678 prose, heading, caption and table blocks translated, plus navigation,
+- 713 prose, heading, caption and table blocks translated, plus navigation,
   accessibility labels, three additional minor headings and the animated illustration.
-- All four inline SVG figures use selectable Chinese text. Their underlying
+- All three inline SVG figures use selectable Chinese text. Their underlying
   geometry, marker classifications and source relationships remain unchanged.
-- 109 reference entries and 49 Figure 2 source entries keep original author names,
+- 111 reference entries and 49 Figure 2 source entries keep original author names,
   titles and publication/version metadata for retrieval. Descriptive Figure 2
   labels are translated; the originals remain available through the English page.
-- Main content preserves 366 links, 123 IDs, seven tables / 51 rows and 15 note
+- Main content preserves 372 links, 124 IDs, eight tables / 58 rows and 16 note
   references. The language links preserve a section hash without requiring JS.
 - Standard technical terms retain parenthetical English at key introductions;
   terminology choices and primary Chinese usage examples are linked in the
@@ -47,8 +47,8 @@ checked-in static translation. Use Python 3.10+ and `scripts/requirements-i18n.t
 When the English paper changes, compare the old `en-blocks.json` with the new
 extraction from `scripts/extract-zh.py`; review and migrate affected translations
 before replacing the snapshot. Do not blindly reuse numeric block IDs after
-insertions or deletions. Bibliography ranges and the expected block count in the
-builder must be reviewed too. `motion/pace-zh.html` is the native Chinese counterpart
+insertions or deletions. The explicit bibliographic IDs in `reference-blocks.json` and the expected block
+count in the builder must be reviewed too. `motion/pace-zh.html` is the native Chinese counterpart
 of `motion/pace.html`; update both if the original illustration changes.
 
 No external font/CDN/translation service is needed by either page. Local Noto Sans
@@ -63,6 +63,11 @@ SC was subset and renamed Audit CJK under OFL-1.1; exact hashes are recorded in
   no page-level horizontal overflow, JS exceptions or failed local resources.
 - Light/dark modes, mobile contents, section-preserving language links,
   Chinese iframe labels and no-JavaScript language navigation passed.
-- All visible Chinese glyphs are in the local font subset. Four native figures,
+- All visible Chinese glyphs are in the local font subset. Three native figures,
   hero, summary, table and animation were visually inspected.
 - No independent human translation review is claimed.
+
+The concurrent December 12 sync was incorporated before delivery: rewritten
+Appendix B, restored manipulation Appendix D, related work moved to E, and
+Figure 2 sources moved to F. The pilot-stage illustration removed by that sync
+is absent in both editions. English source changes were retained in full.

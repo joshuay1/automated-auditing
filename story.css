@@ -60,7 +60,19 @@
 #paper .paper-title h1{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.22}
 #paper .paper-title{padding-bottom:0}
 #paper .paper-authors{padding-top:1.4rem}
-#paper .paper-authors+h2{margin-top:2.5rem}
+#paper .paper-authors+h2,#paper .credit-note+h2{margin-top:2.5rem}
+#paper .compact-byline{font-size:clamp(14px,1.46vw,16px);line-height:1.68;color:var(--muted);margin:0}
+#paper .compact-byline .author-group{margin:0 0 .7rem}
+.compact-byline .author-group>span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.compact-byline .author-group:is(:first-child,:last-child){font-weight:600;color:var(--heading)}
+.credit-note{display:flex;gap:.35em 1.25em;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.83rem;line-height:1.65;margin-top:1.25rem}
+.credit-note a{margin-left:auto;scroll-margin-top:65svh}
+@media(max-width:640px){.credit-note a{margin-left:0}}
+}
+#paper .author-affiliations{list-style:none;padding:0}
+#paper .author-affiliations li{display:grid;grid-template-columns:1fr 1fr;gap:1em;padding:.55em 0;margin:0;border-bottom:1px solid var(--line);break-inside:avoid;overflow-wrap:anywhere}
+@media screen and (max-width:520px){
+ #paper .author-affiliations li{grid-template-columns:1fr;gap:0}
 }
 @media(max-aspect-ratio:1/1){
  #intro .bar{font-size:clamp(13px,3.52vw,19px)}

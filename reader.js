@@ -59,3 +59,63 @@
   }));
   document.querySelector('.skip').addEventListener('click',close);
 })();
+
+// Reuse the manuscript byline so the names and the affiliation list stay in sync.
+(() => {
+  const byline = document.querySelector('.paper-authors');
+  const reference = byline?.querySelector('#ref-1');
+  const note = document.querySelector('#note-1 > div');
+  if (!reference || !note) return;
+
+  const groups = [...byline.querySelectorAll('.author-group')];
+  const entries = groups.map(group => {
+    const copy = group.cloneNode(true);
+    copy.querySelector('.note-ref')?.remove();
+    const text = copy.textContent.trim();
+    const people = [...text.matchAll(/(?!\s)([^(),]+) \(([^()]+)\)([*§]?)/g)];
+    // Keep the complete original byline if the manuscript format changes.
+    return people.length && people.map(match => match[0]).join(', ') === text ? people : null;
+  });
+  if (!groups.length || entries.includes(null)) return;
+
+  const list = document.createElement('ul');
+  list.className = 'author-affiliations';
+  groups.forEach((group, i) => {
+    group.replaceChildren();
+    entries[i].forEach(([,name,org,mark], j) => {
+      const person = document.createElement('span');
+      person.textContent = name + mark;
+      if (j) group.append(', ');
+      group.append(person);
+
+      const row = document.createElement('li');
+      const author = document.createElement('strong');
+      const affiliation = document.createElement('span');
+      author.textContent = name;
+      affiliation.textContent = org;
+      row.append(author, affiliation);
+      list.append(row);
+    });
+  });
+
+  const credits = document.createElement('div');
+  credits.className = 'credit-note';
+  for (const label of ['* Equal contribution', '§ Project advisors']) {
+    const key = document.createElement('span');
+    key.textContent = label;
+    credits.append(key);
+  }
+  reference.removeAttribute('aria-label');
+  reference.classList.remove('note-ref');
+  reference.textContent = 'Affiliations and contributions';
+  credits.append(reference);
+  byline.classList.add('compact-byline');
+  byline.after(credits);
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Author affiliations';
+  const back = document.createElement('a');
+  back.href = '#ref-1';
+  back.textContent = 'Back to authors';
+  note.append(heading, list, back);
+})();

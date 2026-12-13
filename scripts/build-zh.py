@@ -90,7 +90,6 @@ def main():
     title=s.select_one('.title-prefix')
     if title:
         title.clear();title.append('自动化审计');term=s.new_tag('span',attrs={'class':'title-english','lang':'en'});term.string='(Automated Auditing)';title.append(term)
-    iframe=s.select_one('.illustration-pace iframe');iframe['src']='motion/pace-zh.html'
     for e in s.select('link[rel="alternate"], link[rel="canonical"]'):e.decompose()
     for lang,url in [('en','index.html'),('zh-Hans','zh.html'),('x-default','index.html')]:
         s.head.append(s.new_tag('link',attrs={'rel':'alternate','hreflang':lang,'href':'https://automatedauditing.ai/'+url}))

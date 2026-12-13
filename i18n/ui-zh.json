@@ -10,8 +10,6 @@
   "Core authors": "主要作者",
   "Supporting authors": "参与作者",
   "Senior authors": "指导作者",
-  "Growing review queue": "不断增长的待审阅队列",
-  "Growing review queue — animated illustration": "不断增长的待审阅队列——动画示意",
   "Auditing arrangements": "审计安排",
   "Auditing arrangements comparison.": "审计安排对照。",
   "Auditing workflow: protected investigation, controlled disclosure, independent review, and requests for additional access. Scroll horizontally on narrow screens.": "审计流程：受保护的调查、受控披露、独立复核与额外访问请求。窄屏可横向滚动。",
@@ -46,5 +44,11 @@
   "Double-blind evaluations (DeepMind / AVERI)": "双盲评估（double-blind evaluations；DeepMind / AVERI）",
   "MessageBoard AuditBench (blind)": "MessageBoard AuditBench（盲测）",
   "Embedded scheming evals (Apollo proposal)": "嵌入式谋划倾向评估（embedded scheming evaluations；Apollo 提案）",
-  "Attack; Description; Example; Auditor Behavior Tested": "攻击；说明；示例；所测试的审计员行为"
+  "Attack; Description; Example; Auditor Behavior Tested": "攻击；说明；示例；所测试的审计员行为",
+  "AI agents assemble a model as records pile up for a human auditor.": "AI 智能体正在构建模型，等待人工审计员审阅的记录不断增加。",
+  "An AI auditor flags a missing sign-off for release 02 while keeping staff IDs inside the lab.": "AI 审计员指出版本 02 缺少审批记录，员工编号则留在实验室内。",
+  "Release 02 appears in the release register but has no matching approval entry.": "发布登记中有版本 02，审批日志中却找不到对应记录。",
+  "At the human auditor’s request, the AI auditor searches the archive and finds a sign-off at 09:12.": "应人工审计员要求，AI 审计员复查档案，找到一份时间为 09:12 的审批记录。",
+  "The recorded sign-off at 09:12 follows the 09:00 release. Earlier approval remains unverified.": "审批记录的时间为 09:12，比 09:00 的发布时间晚了 12 分钟。此前是否获批仍无法核实。",
+  "The public asks about approval. An auditor reports the timing gap and invites follow-up questions.": "公众询问审批情况，审计员报告了时间差，公众可以进一步追问。"
 }

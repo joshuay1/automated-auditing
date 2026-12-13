@@ -18,7 +18,11 @@ request into `main`. Review changes before merging; `main` is the published page
 
 Edit `index.html` for the text and inline SVG figures, `style.css` for typography
 and layout, `margin-audit.js` for the scrolling side investigation, and
-`motion/pace.html` / `motion/pace.js` for the looping animation.
+`illustrations.js` for the six inline animations. Each scene uses a local
+sheet of 360 × 156 pixel tiles in `motion/scenes/` with ten columns at 24 fps.
+Use the scene name, language and theme in its filename. Include the final
+frame at the duration given by `data-seconds`. It doubles as the reduced
+motion illustration. Bump the illustrations.js version when replacing art.
 Keep tables as HTML tables and preserve citation links and section anchors.
 Keep animation playback automatic with no pause or replay buttons.
 

@@ -3,7 +3,7 @@
   const article = document.querySelector('#paper article');
   if (!scene || !article) return;
   const openingFigure = article.querySelector('.manuscript-figure');
-  const openingAnimation = article.querySelector('.illustration-pace');
+  const openingAnimation = article.querySelector('.audit-scene');
   if (!openingFigure) return;
   const headings = [...article.querySelectorAll('h2,h3,h4')];
   const summaryHeading = document.getElementById('h.vhnnxsiemctf');

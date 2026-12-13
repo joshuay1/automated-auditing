@@ -1,0 +1,109 @@
+"""Build the static Chinese edition; preserve source links, IDs, tables and SVG geometry."""
+from pathlib import Path
+from bs4 import BeautifulSoup, NavigableString
+import json, re, hashlib, html
+ROOT=Path(__file__).resolve().parents[1]
+
+def blocks(s):
+    for e in s.select('main h1,main h2,main h3,main h4,main p,main li,main figcaption,main th,main td'):
+        if e.find_parent('svg') or e.find_parent(class_='paper-authors') or 'paper-authors' in e.get('class',[]):continue
+        if e.find(['p','li','h1','h2','h3','h4','figcaption']):continue
+        if 'reference' in ' '.join(e.get('class',[])) or e.find_parent(class_='references'):continue
+        if e.get_text().strip():yield e
+
+def decode(value, source):
+    tokens=re.findall(r'⟦/?\d+/?⟧',value)
+    expected=re.findall(r'⟦/?\d+/?⟧',source['source'])
+    assert sorted(tokens)==sorted(expected),f"Inline markup mismatch in block {source['id']}: {tokens} != {expected}"
+    stack=[]
+    for token in tokens:
+        if token.startswith('⟦/'):
+            assert stack.pop()==int(token[2:-1]),f"Unbalanced markup {source['id']}"
+        elif not token.endswith('/⟧'):stack.append(int(token[1:-1]))
+    assert not stack
+    def replace(m):
+        token=m.group();i=int(re.search(r'\d+',token).group())
+        tag=BeautifulSoup(source['tags'][i],'html.parser').find()
+        if token.startswith('⟦/'):return '</'+tag.name+'>'
+        if token.endswith('/⟧'):return str(tag)
+        tag.clear();return str(tag).split('></',1)[0]+'>'
+    return re.sub(r'⟦/?\d+/?⟧',replace,html.escape(value,quote=False))
+
+def main():
+    s=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
+    sources=json.loads((ROOT/'i18n/en-blocks.json').read_text())
+    translations={}
+    for line in (ROOT/'i18n/zh-Hans.txt').read_text().splitlines():
+        k,v=line.split('|',1);assert int(k) not in translations;translations[int(k)]=v
+    refs=set(range(395,504))|set(range(769,818))
+    nodes=list(blocks(s));assert len(nodes)==len(sources)==836
+    assert set(translations)==set(range(836))-refs,'Missing or extra translation blocks'
+    for i,(e,source) in enumerate(zip(nodes,sources)):
+        assert e.decode_contents()==source['html'],f'English source changed at block {i}; review translation before rebuilding'
+        if i in refs:
+            e['lang']='en'
+            continue
+        fragment=BeautifulSoup(decode(translations[i],source),'html.parser')
+        e.clear();e.extend(list(fragment.contents))
+    s.html['lang']='zh-Hans'
+    s.title.string='自动化审计 | Automated Auditing'
+    s.select_one('meta[name="description"]')['content']='自动化审计白皮书：扩大对前沿人工智能公司的独立监督。简体中文全文、原生图表与中英技术术语。'
+    # Update the existing navigation from stable section anchors.
+    for link in s.select('a[data-section]'):
+        target=s.find(id=link['data-section'])
+        link.string='概览' if link['data-section']=='paper' else target.get_text(' ',strip=True)
+    ui=json.loads((ROOT/'i18n/ui-zh.json').read_text())
+    for t in list(s.find_all(string=True)):
+        if t.find_parent(['script','style','svg']):continue
+        if str(t).strip() in ui:t.replace_with(str(t).replace(str(t).strip(),ui[str(t).strip()]))
+    for e in s.select('[aria-label], [title]'):
+        for attr in ['aria-label','title']:
+            value=e.get(attr)
+            if not value:continue
+            if re.fullmatch(r'Note \d+',value):e[attr]='注释 '+value.split()[-1]
+            elif re.fullmatch(r'Back to note \d+ reference',value):e[attr]='返回注释 '+re.search(r'\d+',value).group()+' 的引用位置'
+            else:
+                assert value in ui,f'Untranslated {attr}: {value}'
+                e[attr]=ui[value]
+    for i,svg in enumerate(s.select('main svg')):
+        spec=json.loads((ROOT/'i18n/figures-zh.json').read_text())[i]
+        svg.find('title').string=spec['title'];svg.find('desc').string=spec['desc']
+        texts=svg.select('text');assert len(texts)==len(spec['labels'])
+        for j,(t,label) in enumerate(zip(texts,spec['labels'])):
+            original=t.get_text(' ',strip=True)
+            t['data-en']=original
+            size=spec.get('sizes',{}).get(str(j),20 if int(t.get('font-size','18'))<22 else 25)
+            t['style']=f'font-size:{size}px'
+            x=t['x'];t.clear()
+            for k,line in enumerate(label.split('|')):
+                span=s.new_tag('tspan');span['x']=x;span['dy']='0' if k==0 else str(spec.get('leading',26));span.string=line
+                if i==0 and j==1 and k==1:span['style']='font-size:14px'
+                t.append(span)
+        for title in svg.select('g title'):
+            original=title.get_text();title.string=ui.get(original,original)
+        svg['data-locale']='zh-Hans'
+    # Source labels in the Figure 2 bibliography retain the original paper titles.
+    for e in nodes[769:818]:
+        label=e.find('strong')
+        if label and label.get_text().rstrip(':') in ui:
+            label.string=ui[label.get_text().rstrip(':')]+ '：';label['lang']='zh-Hans'
+    title=s.select_one('.title-prefix')
+    if title:
+        title.clear();title.append('自动化审计');term=s.new_tag('span',attrs={'class':'title-english','lang':'en'});term.string='(Automated Auditing)';title.append(term)
+    iframe=s.select_one('.illustration-pace iframe');iframe['src']='motion/pace-zh.html'
+    for e in s.select('link[rel="alternate"], link[rel="canonical"]'):e.decompose()
+    for lang,url in [('en','index.html'),('zh-Hans','zh.html'),('x-default','index.html')]:
+        s.head.append(s.new_tag('link',attrs={'rel':'alternate','hreflang':lang,'href':'https://joshuacyang.com/automated-auditing/'+url}))
+    s.head.append(s.new_tag('link',attrs={'rel':'canonical','href':'https://joshuacyang.com/automated-auditing/zh.html'}))
+    css=s.new_tag('link',attrs={'rel':'stylesheet','href':'zh.css'});s.head.append(css)
+    for a in s.select('.language-switch a'):
+        a.attrs.pop('aria-current',None)
+        if a.get('hreflang')=='zh-Hans':a['aria-current']='page'
+    s.select_one('footer').append(BeautifulSoup((ROOT/'i18n/terminology.html').read_text(),'html.parser'))
+    for el in s.select('script[src],link[rel="stylesheet"],iframe[src]'):
+        attr='href' if el.name=='link' else 'src';path=el[attr].split('?')[0]
+        if (ROOT/path).exists():el[attr]=path+'?v='+hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
+    (ROOT/'zh.html').write_text(str(s)+'\n')
+    print('Built zh.html: 678 translated blocks + 158 original bibliographic entries; 4 native figures.')
+
+if __name__=='__main__':main()

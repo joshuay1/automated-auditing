@@ -5,6 +5,11 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let inView = true;
+  const chinese = document.documentElement.lang === 'zh-Hans';
+  const segmenter = chinese && typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('zh-Hans', {granularity: 'word'}) : null;
+  const splitWords = text => !chinese ? text.split(/(\s+)/)
+    : segmenter ? [...segmenter.segment(text)].map(item => item.segment) : Array.from(text);
   const words = items.map(item => {
     const lead = item.querySelector('.summary-takeaway');
     const walker = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT);
@@ -12,7 +17,7 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
       const fragment = document.createDocumentFragment();
-      for (const part of node.textContent.split(/(\s+)/)) {
+      for (const part of splitWords(node.textContent)) {
         if (!part || /^\s+$/.test(part)) fragment.append(document.createTextNode(part));
         else {
           const word = document.createElement('span');

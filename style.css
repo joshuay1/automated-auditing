@@ -450,3 +450,15 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
  :root{--type-body:1rem}
  .reading-layout article{font-size:1rem}
 }
+
+/* Quiet, always available edition links beside the existing theme setting. */
+.language-switch{display:flex;align-items:center;gap:7px;white-space:nowrap;font:500 .75rem/1.4 Manrope,system-ui,sans-serif;color:var(--muted)}
+.language-switch a{color:var(--muted);text-decoration:none;border:0;display:inline-flex;align-items:center;min-height:44px;padding-inline:3px}
+.language-switch a[aria-current="page"]{color:var(--heading);font-weight:700}
+.language-switch a:hover{text-decoration:underline;text-underline-offset:4px}
+.language-switch a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:400px){.header-links{gap:4px}.language-switch{gap:3px;font-size:.6875rem}.wordmark{font-size:.875rem}}
+@media print{.language-switch,.translation-notes{display:none}}
+
+@font-face{font-family:AuditCJK;src:url('assets/fonts/audit-cjk.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+.language-switch a[lang="zh-Hans"]{font-family:AuditCJK,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}

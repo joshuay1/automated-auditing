@@ -6,7 +6,7 @@
   const openingAnimation = article.querySelector('.illustration-pace');
   if (!openingFigure) return;
   const headings = [...article.querySelectorAll('h2,h3,h4')];
-  const summaryHeading = headings.find(node => /^Summary$/i.test(node.textContent.trim()));
+  const summaryHeading = document.getElementById('h.vhnnxsiemctf');
   const firstSummaryItem = article.querySelector('.summary-item');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const actors = [...scene.querySelectorAll('[data-audit-agent]')].map(node => ({
@@ -204,10 +204,10 @@
       const label=heading.textContent.trim();
       const key=label.match(/^(\d+(?:\.\d+)*)\.?\s/)?.[1];
       const mode=sections[key];
-      if (!mode && label!=='References') continue;
+      if (!mode && heading.id!=='h.83y1x9fv8rld') continue;
       const y=heading.getBoundingClientRect().top+scrollY-innerHeight*.35;
       if (y>milestones[milestones.length-1].y) milestones.push({y,key:key||'references',mode:mode||'report'});
-      if (label==='References') break;
+      if (heading.id==='h.83y1x9fv8rld') break;
     }
     reportIndex=milestones.findIndex(beat=>beat.key==='6');
     if (reportIndex<0) reportIndex=Infinity;

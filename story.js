@@ -32,6 +32,10 @@ const frames=[
     "motion/story/investigation.png?v=2f36bcba42bf"
   ],
   [
+    80,
+    "motion/story/privacy.png?v=098ec33d7355"
+  ],
+  [
     90,
     "motion/story/tests.png?v=51cb39b40ab1"
   ],
@@ -182,17 +186,18 @@ function ending(offset){
 // Native scrolling selects a scene. Its short transition completes on a clock,
 // even if the scroll stops partway through a swipe. Units are fractions of
 // the original scroll distance. Both title cards have their own reading time.
-const stops=[0,.88,1.82,2.84,3.89,4.96,5.91,6.68,7.65,8.69,9.43,10.25,11.08,12];
+const stops=[0,.8,1.66,2.58,3.52,4.49,5.37,6.1,7.03,8.01,9.02,9.72,10.45,11.21,12];
 const last=stops.length-1;
 let scene=-1,step=1,top=0,stageHeight=0,ready=false,raf=0,film=0,shown='';
 let start=0,from=-1;
-const cardFor=i=>i<2?i:i===7?3:i===10?4:2;
-const captionFor=i=>i<7?i-2:i<10?i-3:i-4;
+const cardFor=i=>i<2?i:i===7?3:i===11?4:2;
+const captionFor=i=>i<7?i-2:i<11?i-3:i-4;
 function frameTime(i){
  if(i===0)return 1900;
  if(i===2)return 650;
  if(i>2&&i<7)return 420;
  if(i===8||i===9)return 2850;
+ if(i===10)return 2400;
  return 2150;
 }
 function animate(now){
@@ -222,7 +227,7 @@ function switchTo(i){
   card.setAttribute('aria-hidden',String(k!==active));
  });
  $('stage').dataset.scene=i;
- hint.textContent=i===0?'Scroll to explore':i===10?'See examples':'Continue';
+ hint.textContent=i===0?'Scroll to explore':i===11?'See examples':'Continue';
  const inside=active===2;
  captions.forEach((caption,k)=>{
   const visible=inside&&k===captionFor(i);
@@ -230,10 +235,10 @@ function switchTo(i){
   caption.setAttribute('aria-hidden',String(!visible));
  });
  if(inside){
-  const label=i<=6?'Can oversight keep up?':i===8?'Automated auditing':i===9?'Continuous monitoring':'What could automated auditing verify?';
+  const label=i<=6?'Can oversight keep up?':i===8?'Automated auditing':i===9?'Continuous monitoring':i===10?'What leaves the company?':'What could automated auditing verify?';
   if(headline.textContent!==label)headline.textContent=label;
   $('opening').hidden=i!==2;
-  headline.classList.toggle('examples',i>10);
+  headline.classList.toggle('examples',i>11);
  }
  if(inside||i===0){
   animate(start);

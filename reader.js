@@ -72,19 +72,37 @@
     const copy = group.cloneNode(true);
     copy.querySelector('.note-ref')?.remove();
     const text = copy.textContent.trim();
-    const people = [...text.matchAll(/(?!\s)([^(),]+) \(([^()]+)\)([*§]?)/g)];
+    const people = [...text.matchAll(/(?!\s)([^(),]+) \(([^()]+)\)([*†§]?)/g)];
     // Keep the complete original byline if the manuscript format changes.
     return people.length && people.map(match => match[0]).join(', ') === text ? people : null;
   });
   if (!groups.length || entries.includes(null)) return;
 
+  // Preserve the published byline order. Prefer manuscript markers on the next sync.
+  const writers = new Set([
+    'Azza Bouleimen', 'Dave Banerjee', 'Filippo Staffoni',
+    'Madeleine Lee', 'Sraavya Sambara', 'Yasmine Frizlen'
+  ]);
+  const tagged = entries.flat().some(([, , , mark]) => mark === '†');
+  const writingTeam = [];
   const list = document.createElement('ul');
   list.className = 'author-affiliations';
   groups.forEach((group, i) => {
     group.replaceChildren();
     entries[i].forEach(([,name,org,mark], j) => {
       const person = document.createElement('span');
-      person.textContent = name + mark;
+      const authorName = document.createElement('span');
+      if (!tagged && writers.has(name)) mark = '†';
+      if (mark === '†') writingTeam.push(name);
+      authorName.textContent = name + mark;
+      person.append(authorName);
+      // Independent is a contributor status, not an institution.
+      if (org !== 'Independent') {
+        const institution = document.createElement('span');
+        institution.className = 'institution';
+        institution.textContent = ' (' + org + ')';
+        person.append(institution);
+      }
       if (j) group.append(', ');
       group.append(person);
 
@@ -100,17 +118,25 @@
 
   const credits = document.createElement('div');
   credits.className = 'credit-note';
-  for (const label of ['* Equal contribution', '§ Project advisors']) {
+  for (const label of ['* Equal contribution', '† Writing team', '§ Senior authors']) {
     const key = document.createElement('span');
     key.textContent = label;
     credits.append(key);
   }
   reference.removeAttribute('aria-label');
   reference.classList.remove('note-ref');
-  reference.textContent = 'Affiliations and contributions';
+  reference.textContent = 'Author contributions';
   credits.append(reference);
   byline.classList.add('compact-byline');
   byline.after(credits);
+
+  if (writingTeam.length && !note.textContent.includes('†')) {
+    const credit = document.createElement('p');
+    const names = new Intl.ListFormat('en-GB').format(writingTeam);
+    credit.textContent = '† Writing team. ' + names +
+      ' contributed substantially to drafting and revising the manuscript.';
+    note.querySelector('p')?.after(credit);
+  }
 
   const heading = document.createElement('h3');
   heading.textContent = 'Author affiliations';

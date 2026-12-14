@@ -1,6 +1,7 @@
 """Build the static Chinese edition; preserve source links, IDs, tables and SVG geometry."""
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString
+from zh_credits import add_writing_credit
 import json, re, hashlib, html
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -120,7 +121,7 @@ def main():
     for el in s.select('script[src],link[rel="stylesheet"],iframe[src]'):
         attr='href' if el.name=='link' else 'src';path=el[attr].split('?')[0]
         if (ROOT/path).exists():el[attr]=path+'?v='+hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
-    (ROOT/'zh.html').write_text(str(s)+'\n')
+    (ROOT/'zh.html').write_text(add_writing_credit(str(s))+'\n')
     print('Built zh.html: 713 translated blocks + 160 original bibliographic entries; 3 figures with desktop and mobile layouts.')
 
 if __name__=='__main__':main()

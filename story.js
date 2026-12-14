@@ -1,6 +1,13 @@
 // Each sheet has ten columns of pixel art. Scroll selects a scene, then its animation finishes independently.
 (() => {
-document.getElementById('intro').hidden=false;
+const intro=document.getElementById('intro');
+intro.hidden=false;
+const headings=JSON.parse(intro.dataset.headings||'null')||[
+ 'Can oversight keep up?', 'Automated auditing', 'Continuous monitoring',
+ 'What leaves the company?', 'What could automated auditing verify?'
+];
+const actions=JSON.parse(intro.dataset.actions||'null')||['Scroll to explore','See examples','Continue'];
+const sheets=JSON.parse(intro.dataset.sheets||'{}');
 document.getElementById('bridge').hidden=false;
 const frames=[
   [
@@ -57,7 +64,11 @@ function load(src){
  image.src=src;
  return image;
 }
-const reels=frames.map(([count,src])=>({count,sheet:load(src)}));
+const reels=frames.map(([count,src])=>{
+ const name=src.split('/').pop().split('?')[0];
+ const url=sheets[name]?'motion/story/zh/'+name+'?v='+sheets[name]:src;
+ return {count,sheet:load(url)};
+});
 const titleFilm=load('motion/story/cover.png?v=398398745f35');
 const coverPen=$('front').getContext('2d');
 const canvas=document.querySelector('#intro .pic canvas');
@@ -227,7 +238,7 @@ function switchTo(i){
   card.setAttribute('aria-hidden',String(k!==active));
  });
  $('stage').dataset.scene=i;
- hint.textContent=i===0?'Scroll to explore':i===11?'See examples':'Continue';
+ hint.textContent=actions[i===0?0:i===11?1:2];
  const inside=active===2;
  captions.forEach((caption,k)=>{
   const visible=inside&&k===captionFor(i);
@@ -235,7 +246,7 @@ function switchTo(i){
   caption.setAttribute('aria-hidden',String(!visible));
  });
  if(inside){
-  const label=i<=6?'Can oversight keep up?':i===8?'Automated auditing':i===9?'Continuous monitoring':i===10?'What leaves the company?':'What could automated auditing verify?';
+  const label=headings[i<=6?0:i>=12?4:i-7];
   if(headline.textContent!==label)headline.textContent=label;
   $('opening').hidden=i!==2;
   headline.classList.toggle('examples',i>11);

@@ -460,7 +460,7 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
 @media(max-width:400px){.header-links{gap:4px}.language-switch{gap:3px;font-size:.6875rem}.wordmark{font-size:.875rem}}
 @media print{.language-switch,.translation-notes{display:none}}
 
-@font-face{font-family:AuditCJK;src:url('assets/fonts/audit-cjk.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:AuditCJK;src:url('assets/fonts/audit-cjk.woff2?v=2dda8af1f34c') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 .language-switch a[lang="zh-Hans"]{font-family:AuditCJK,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 
 /* Older browsers without ch-width adjustment can use a metric-matched

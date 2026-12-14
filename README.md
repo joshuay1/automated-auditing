@@ -51,11 +51,16 @@ figures and an understated English / 中文 switch. Translation sources, termino
 references, source-version checks and maintenance instructions are in
 [i18n/README.md](i18n/README.md). Keep both editions synchronized when editing the paper.
 
-## English introduction
+## Illustrated introductions
 
 The introductory scenes and credits are in `index.html`. The scroll timing and
 artwork paths are in `story.js`. Each image in `motion/story/` contains ten
 frames per row. Use `story.css` for the introduction and reading layout,
 and `reader.js` for the collapsed contents and simplified figure controls.
-The source manuscript stays in `main`. The Chinese build omits elements
-marked `data-english-only`. Link to `/#reader` to skip the introduction.
+Both editions use the same story timing, controls and manuscript anchors.
+The Chinese build reads `i18n/story-zh.json` and versions the translated
+animation sheets under `motion/story/zh/`. To regenerate those sheets after
+editing the artwork or labels, install Pillow and run
+`python scripts/story-art-zh.py path/to/NotoSansSC.ttf` with the font in
+`i18n/font-provenance.json`. Rebuild and verify the Chinese edition afterward.
+Link to `/#reader` or `/zh.html#reader` to skip the introduction.

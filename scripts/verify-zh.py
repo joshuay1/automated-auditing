@@ -3,10 +3,26 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from collections import Counter
 from fontTools.ttLib import TTFont
-import re,importlib.util
+import re,importlib.util,hashlib,json
 ROOT=Path(__file__).resolve().parents[1]
 en=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser');zh=BeautifulSoup((ROOT/'zh.html').read_text(),'html.parser')
 assert zh.html['lang']=='zh-Hans'
+# The two intros share timing, image dimensions and a direct path to the paper.
+for page in (en,zh):
+ assert page.select_one('#reader') and page.select_one('#bridge a[href="#reader"]')
+ assert page.select_one('#intro .skip[href="#reader"]')
+ assert not page.select_one('#contents[open]')
+ assert len(page.select('#words p'))==11
+ assert page.select_one('#intro .story-language')['hreflang']!=page.html['lang']
+assert en.select_one('#orgs').get_text()==zh.select_one('#orgs').get_text()
+manifest=json.loads(zh.select_one('#intro')['data-sheets'])
+for name in re.findall(r'motion/story/([a-z]+[.]png)',(ROOT/'story.js').read_text()):
+ if name=='cover.png':continue
+ en_sheet=ROOT/'motion/story'/name
+ zh_sheet=(en_sheet.parent/'zh'/name).read_bytes()
+ assert hashlib.sha256(zh_sheet).hexdigest()[:12]==manifest[name],name
+ assert en_sheet.read_bytes()[16:24]==zh_sheet[16:24],name
+
 for selector in ['main [id]','main a[href]','main table','main tr','main td','main th','main svg','main .note-ref']:
  a=en.select(selector);b=zh.select(selector);assert len(a)==len(b),(selector,len(a),len(b))
  if selector=='main [id]':assert [e['id'] for e in a]==[e['id'] for e in b]
@@ -33,7 +49,7 @@ for soup in [en,zh]:
  assert not missing,missing
 assert not re.search(r'⟦/?\d',str(zh))
 font=TTFont(ROOT/'assets/fonts/audit-cjk.woff2');cmap=font.getBestCmap()
-alltext=zh.get_text()+BeautifulSoup((ROOT/'motion/pace-zh.html').read_text(),'html.parser').get_text()
+alltext=(ROOT/'i18n/story-zh.json').read_text()+(ROOT/'reader.js').read_text()+zh.get_text()+BeautifulSoup((ROOT/'motion/pace-zh.html').read_text(),'html.parser').get_text()
 missing=sorted({c for c in alltext if '\u3400'<=c<='\u9fff' and ord(c) not in cmap})
 assert not missing,missing
 assert all('aria-current' in s.select_one('.language-switch a[hreflang="'+lang+'"]') .attrs for s,lang in [(en,'en'),(zh,'zh-Hans')])

@@ -32,11 +32,6 @@ def decode(value, source):
 
 def main():
     s=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
-    # The illustrated introduction is currently available in English.
-    for node in s.select('[data-english-only]'):node.decompose()
-    s.header.attrs.pop('id',None)
-    s.header.attrs.pop('tabindex',None)
-    s.select_one('#contents')['open']=''
     sources=json.loads((ROOT/'i18n/en-blocks.json').read_text())
     translations={}
     for line in (ROOT/'i18n/zh-Hans.txt').read_text().splitlines():
@@ -63,6 +58,7 @@ def main():
         if t.find_parent(['script','style','svg']):continue
         if str(t).strip() in ui:t.replace_with(str(t).replace(str(t).strip(),ui[str(t).strip()]))
     for e in s.select('[aria-label], [title]'):
+        if e.get('id')=='intro' or e.find_parent(id='intro'):continue
         for attr in ['aria-label','title']:
             value=e.get(attr)
             if not value:continue
@@ -71,6 +67,31 @@ def main():
             else:
                 assert value in ui,f'Untranslated {attr}: {value}'
                 e[attr]=ui[value]
+    # Reuse the same stage and controls, leaving institution names as supplied.
+    story=json.loads((ROOT/'i18n/story-zh.json').read_text())
+    for selector,text in story['labels'].items():
+        node=s.select_one(selector)
+        node.clear()
+        node.extend(list(BeautifulSoup(text,'html.parser').contents))
+    for node,text in zip(s.select('#words p'),story['captions'],strict=True):
+        node.clear()
+        node.extend(list(BeautifulSoup(text,'html.parser').contents))
+    intro=s.select_one('#intro')
+    intro['aria-label']='动画导读'
+    intro.select_one('.pic canvas')['aria-label']=story['alt']
+    for key in ['headings','actions']:
+        intro['data-'+key]=json.dumps(story[key],ensure_ascii=False)
+    versions={}
+    for path in sorted((ROOT/'motion/story/zh').glob('*.png')):
+        versions[path.name]=hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    assert len(versions)==11
+    intro['data-sheets']=json.dumps(versions)
+    lang=intro.select_one('.story-language')
+    lang['lang']=lang['hreflang']='en'
+    lang['href']='index.html'
+    lang.string='English'
+    for node in s.select('#intro .skip, #bridge a'):
+        node.contents[0].replace_with('阅读白皮书 ')
     specs=json.loads((ROOT/'i18n/figures-zh.json').read_text())
     for i,svg in enumerate(s.select('main svg.web-manuscript-art')):
         spec=specs[i]

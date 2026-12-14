@@ -187,3 +187,4 @@
 #intro[hidden],#bridge[hidden],#reader .wordmark[hidden]{display:none}
 .phone-plot{cursor:default;touch-action:auto}
 @media screen { .reading-layout article{margin-inline:auto} }
+#intro .story-language{pointer-events:auto;margin-left:auto;margin-right:1.4em;color:var(--cream);font-family:Screen,AuditCJK,sans-serif;font-size:max(15px,1em)}

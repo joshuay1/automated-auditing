@@ -1,3 +1,4 @@
+const chineseReader=document.documentElement.lang==='zh-Hans';
 // Keep the source paper and the translation pipeline independent of the reading controls.
 (() => {
   const reader=document.querySelector('body > header');
@@ -5,11 +6,10 @@
   const rail=contents.closest('.reading-rail');
   document.body.id='start';
   const home=reader.querySelector('.wordmark');
-  home.textContent='↑ Intro';
+  home.textContent=chineseReader?'↑ 导读':'↑ Intro';
   home.href='#start';
-  const english=reader.querySelector('.language-switch a[lang="en"]');
-  english.nextElementSibling.remove();
-  english.remove();
+  reader.querySelector('.language-switch [aria-current="page"]').remove();
+  reader.querySelector('.language-switch span').remove();
   contents.open=false;
   contents.querySelectorAll('.toc-current,.toc-subsections').forEach(node=>node.remove());
   contents.querySelectorAll('[data-section="paper"],[data-section^="section-a-"]').forEach(link=>link.closest('li').remove());
@@ -17,11 +17,12 @@
   rail.remove();
   document.querySelector('.method-picker')?.remove();
   document.querySelector('.method-focus')?.remove();
-  const caption=Array.from(document.querySelectorAll(".figure-caption")).find(node=>node.textContent.includes("Sources for the plotted methods"));
+  const appendix=chineseReader?'附录 F':'Appendix F';
+  const caption=Array.from(document.querySelectorAll(".figure-caption")).find(node=>node.textContent.includes(chineseReader?"图中方法的来源":"Sources for the plotted methods"));
   const last=caption?.lastChild;
-  if (last?.nodeType===Node.TEXT_NODE && last.data.includes('Appendix F.')){
-    const name=last.splitText(last.data.lastIndexOf('Appendix F.'));
-    name.splitText('Appendix F'.length);
+  if (last?.nodeType===Node.TEXT_NODE && last.data.includes(appendix)){
+    const name=last.splitText(last.data.lastIndexOf(appendix));
+    name.splitText(appendix.length);
     const link=document.createElement('a');
     link.href='#h.6qdidsfva6pj';
     name.replaceWith(link);
@@ -110,7 +111,7 @@
       const author = document.createElement('strong');
       const affiliation = document.createElement('span');
       author.textContent = name;
-      affiliation.textContent = org;
+      affiliation.textContent = chineseReader && org==='Independent' ? '独立研究者' : org;
       row.append(author, affiliation);
       list.append(row);
     });
@@ -118,14 +119,16 @@
 
   const credits = document.createElement('div');
   credits.className = 'credit-note';
-  for (const label of ['* Equal contribution', '† Writing team', '§ Senior authors']) {
+  const roles = chineseReader ? ['* 同等贡献','† 撰写团队','§ 资深作者'] :
+    ['* Equal contribution', '† Writing team', '§ Senior authors'];
+  for (const label of roles) {
     const key = document.createElement('span');
     key.textContent = label;
     credits.append(key);
   }
   reference.removeAttribute('aria-label');
   reference.classList.remove('note-ref');
-  reference.textContent = 'Author contributions';
+  reference.textContent = chineseReader ? '作者贡献' : 'Author contributions';
   credits.append(reference);
   byline.classList.add('compact-byline');
   byline.after(credits);
@@ -133,15 +136,15 @@
   if (writingTeam.length && !note.textContent.includes('†')) {
     const credit = document.createElement('p');
     const names = new Intl.ListFormat('en-GB').format(writingTeam);
-    credit.textContent = '† Writing team. ' + names +
+    credit.textContent = chineseReader ? '† 撰写团队。标有 † 的作者对稿件的起草和修订作出了重要贡献。' : '† Writing team. ' + names +
       ' contributed substantially to drafting and revising the manuscript.';
     note.querySelector('p')?.after(credit);
   }
 
   const heading = document.createElement('h3');
-  heading.textContent = 'Author affiliations';
+  heading.textContent = chineseReader ? '作者所属机构' : 'Author affiliations';
   const back = document.createElement('a');
   back.href = '#ref-1';
-  back.textContent = 'Back to authors';
+  back.textContent = chineseReader ? '返回作者名单' : 'Back to authors';
   note.append(heading, list, back);
 })();

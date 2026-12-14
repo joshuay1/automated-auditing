@@ -7,6 +7,8 @@ import sys,hashlib,json
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
 text=''.join(BeautifulSoup((root/p).read_text(),'html.parser').get_text() for p in ['zh.html','motion/pace-zh.html'])
+text+=(root/'i18n/story-zh.json').read_text()
+text+='导读向下滚动查看示例继续资深作者作者贡献返回作者名单独立研究者'
 text+='浅色模式深色模式切换至语言中文'+''.join(chr(i) for i in range(32,127))
 font=TTFont(source);options=subset.Options();options.flavor='woff2';options.name_IDs=['*'];options.name_legacy=True;options.name_languages=['*']
 subsetter=subset.Subsetter(options=options);subsetter.populate(text=text);subsetter.subset(font);font.flavor='woff2'

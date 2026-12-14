@@ -33,24 +33,48 @@
 #orgs span{position:relative;white-space:nowrap}
 #orgs span+span:before{position:absolute;content:'';width:.18em;height:.18em;transform:rotate(45deg);left:-.69em;top:.53em;background:#506365}
 #intro #content h2{font:400 clamp(30px,min(4vw,6.1svh),80px)/1.17 Screen,monospace;letter-spacing:-.02em;width:94%;position:relative}
-#opening,#question,#international em{display:block}
+#opening,#question{display:block}
 #opening{font-size:.8em;line-height:1.23;max-width:95%;margin:auto}
 #question{margin-top:.12em}
-#proposal{position:absolute;inset-inline:0;bottom:1.65em;font-size:.8em;opacity:0;color:#fff6df}
-#international{position:absolute;inset:0;opacity:0}
-#intro .pic{width:min(96vw,91svh,1000px);aspect-ratio:308 / 156;margin:1.65svh 0 2.2svh;position:relative}
+#intro .pic{width:min(94vw,84svh,1000px);aspect-ratio:308 / 156;margin:1.65svh 0 2.2svh;position:relative}
 #intro .pic canvas{width:100%;height:100%;position:absolute;inset:0}
-#words{position:relative;width:100%;display:grid;justify-items:center;align-items:center;overflow:clip;min-height:14svh}
-#intro #words p{grid-area:1/1;opacity:0;will-change:transform,opacity;font-size:clamp(17px,min(1.72vw,2.8svh),28px);line-height:1.44;width:min(90%,31em)}
-#intro #words p:first-child{opacity:1}
-@media (prefers-reduced-motion:no-preference){
- #intro #words .arriving{animation:caption-in .22s ease-out}
- @keyframes caption-in{from{opacity:.35;transform:translateY(.24em)}to{opacity:1;transform:none}}
+#words{position:relative;width:100%;display:grid;justify-items:center;align-items:center;overflow:clip;min-height:16svh}
+#intro #words p{grid-area:1/1;opacity:0;will-change:transform,opacity;font-size:clamp(20px,min(2.12vw,3.38svh),36px);line-height:1.34;width:min(92%,31em)}
+#intro :is(#cover,#credits,#content,.story-card){opacity:0;transition:opacity .13s ease-out}
+#intro :is(#cover,#credits,#content,.story-card).active{opacity:1;transition:opacity .17s ease-out .08s}
+#intro #words p.active{opacity:1;animation:caption-in .16s ease-out}
+@keyframes caption-in{from{opacity:.25;transform:translateY(.15em)}to{opacity:1;transform:none}}
+#intro #opening[hidden]{display:block;visibility:hidden;height:1.23em}
+#intro #question.examples{font-size:.82em;line-height:1.18;max-width:21em;margin-inline:auto;text-wrap:balance}
+#intro .story-card{position:absolute;inset:var(--head) 0;display:grid;place-items:center;text-align:center;pointer-events:none}
+#intro .story-card h2{font:400 min(5vw,8svh)/1.25 Screen,monospace;letter-spacing:-.02em;width:96%}
+#intro .story-card em{display:block;font-size:1.48em;line-height:1.14;margin-block:.12em;white-space:nowrap}
+#intro #proposal h2{font-size:min(3.9vw,6.8svh)}
+#intro #proposal em{font-size:2.04em;margin-top:.18em}
+#intro .story-card.active h2{animation:card-in .34s ease-out both}
+#intro #proposal em::after{content:'';display:inline-block;width:.4em;height:.12em;background:var(--gold);margin-left:.1em;vertical-align:baseline}
+@keyframes card-in{from{opacity:0;transform:translateY(.25em) scale(.96)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio:1/1){
+ #intro .story-card h2,#intro #proposal h2{font-size:min(8vw,6.5svh)}
+ #intro .story-card em,#intro #proposal em{font-size:1.65em;white-space:normal;line-height:1.04;margin:.35em auto;max-width:7em}
+ #intro #question.examples{font-size:.89em}
 }
+#intro #content.active #question{animation:approach .48s ease-out both}
+#intro #stage[data-scene="7"] #content{transition:opacity .21s}
+#intro #stage[data-scene="7"] #question{transform:perspective(600px) translateY(-50%) translateZ(-310px) rotateX(45deg);transition:transform .28s ease-in}
+@keyframes approach{from{transform:perspective(600px) translateY(35%) translateZ(95px) rotateX(24deg);opacity:0}to{transform:none;opacity:1}}
+#bridge b span{display:block;transform-origin:50% 55%;will-change:transform,opacity;text-wrap:balance}
+#bridge b{position:relative;isolation:isolate}
+#bridge b::before{content:'';position:absolute;inset:-2svh 0;z-index:-1;opacity:.8;background:radial-gradient(circle at 4% 44%,#83f4c1 1px,transparent 1.6px),radial-gradient(circle at 12% 14%,#8fc6ff 1px,transparent 1.7px),radial-gradient(circle at 96% 73%,#ffcc78 1px,transparent 1.9px),radial-gradient(circle at 89% 25%,#83f4c1 1px,transparent 1.7px)}
+@media(prefers-reduced-motion:reduce){
+ #intro #stage[data-scene="7"] #question{transform:none;transition:none}
+ #bridge b span{transform:none!important;opacity:1!important}
+}
+
 #track{height:5px;width:min(33vw,205px);background:#1d3734;position:relative}
 #track i{display:block;width:100%;height:100%;background:var(--mint);transform:scaleX(.035);transform-origin:left}
 #track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(5% - 2px),#030405 calc(5% - 2px) 5%)}
-#bridge{font:400 clamp(19px,min(2.15vw,3.6svh),34px)/1.45 Screen,monospace;background:linear-gradient(#030405 calc(100% - 8svh),var(--background));padding:4svh 5vw 8svh;text-align:center;color:#fff6df;position:relative;z-index:11}
+#bridge{overflow:clip;font:400 clamp(19px,min(2.15vw,3.6svh),34px)/1.45 Screen,monospace;background:linear-gradient(#030405 calc(100% - 8svh),var(--background));padding:4svh 5vw 8svh;text-align:center;color:#fff6df;position:relative;z-index:11}
 #bridge p{max-width:33em;margin:auto;text-wrap:balance}
 #bridge p+p{margin-top:1em}
 #bridge b{display:block;font-weight:normal;font-size:1.42em;color:#83f4c1;margin-bottom:1.7svh}
@@ -91,13 +115,13 @@
  #intro #content h2{font-size:clamp(25px,min(7.65vw,4.4svh),52px);line-height:1.22}
  #intro .pic{width:min(99vw,77svh);margin:4svh 0 3svh}
  #words{min-height:18svh}
- #intro #words p{font-size:clamp(16px,min(4.8vw,2.5svh),25px);line-height:1.45;max-width:27em;width:88vw}
- #opening{font-size:.94em;max-width:100%}#international{padding-top:.6em}
+ #intro #words p{font-size:clamp(18px,min(5.56vw,2.95svh),30px);line-height:1.37;max-width:27em;width:91vw}
+ #opening{font-size:.94em;max-width:100%}
 }
 @media(max-height:670px) and (orientation:portrait){
  #intro{--head:48px}
  #intro .pic{margin:2svh 0;width:min(96vw,62svh)}
- #intro #words p{font-size:clamp(15px,4.35vw,17px);line-height:1.4}
+ #intro #words p{font-size:clamp(16px,5vw,20px);line-height:1.4}
  #intro #content h2{font-size:min(7vw,4.6svh)}
 }
 @media(max-height:540px) and (orientation:landscape){
@@ -109,13 +133,11 @@
  #content{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;gap:4svh 0;padding:0 4vw;justify-items:start}
  #words{justify-items:start}#intro #content h2{width:100%;font-size:clamp(20px,3.3vw,32px);text-align:left}
  #intro .pic{grid-area:1/2/3/3;width:min(46vw,95svh);margin:auto}
- #intro #words p{max-width:45vw;text-align:left;width:100%;font-size:clamp(14px,2vw,18px)}
- #international{font-size:.92em}
+ #intro #words p{max-width:45vw;text-align:left;width:100%;font-size:clamp(15px,2.25vw,21px)}
 }
 @media print{#intro,#bridge{display:none!important}}
 
-#intro #international{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.14;padding-top:0;transform-origin:50% 50%;white-space:nowrap}
-@media(max-height:540px) and (orientation:landscape){#intro #international{text-align:center}}
+
 
 /* Keep the only disclosure in the normal paper header. */
 @media screen {

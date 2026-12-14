@@ -28,7 +28,6 @@ p{margin:0 0 26px;overflow-wrap:anywhere}strong{font-weight:600}.section-descrip
   image-rendering:pixelated;
 }
 .audit-scene[hidden] {display:none}
-.inline-scene-visible .margin-audit.is-visible {opacity:0}
 @media print {.audit-scene {display:none}}
 @media(max-width:1183px){.audit-overview .pan-hint,.trust-figure .pan-hint{display:block}}
 @media(max-width:650px){body{font-size:20px;line-height:1.75}header{padding:24px;flex-wrap:wrap;gap:18px}.wordmark{font-size:28px}.header-links{font-size:14px;gap:20px}main{padding:48px 24px 40px}h1{font-size:50px;line-height:1.08;letter-spacing:0}.title-prefix{margin-bottom:16px}.paper-description{font-size:22px;line-height:1.55}.eyebrow{font-size:12px}.source-note{font-size:14px}h2{font-size:34px;line-height:1.2;letter-spacing:-.6px;margin:76px 0 26px;padding-top:24px}h3{font-size:28px;line-height:1.3;letter-spacing:-.4px;margin:48px 0 22px}h4{font-size:23px;line-height:1.4;margin:36px 0 18px}h5,h6{font-size:20px}.section-description{font-size:21px;margin-bottom:30px}.contents{margin:48px 0 60px}.contents ol{grid-template-columns:1fr;gap:13px}.contents li{font-size:16px}.list-item{gap:10px}.list-marker{flex-basis:20px}.level-1{margin-left:14px}.level-2,.level-3{margin-left:24px}.native-figure{width:100%;left:0;transform:none;margin-block:32px 16px}.figure-tools{justify-content:flex-start}.figure-tools p,.figure-tools a{font-size:14px}.figure-caption,.footnote{font-size:17px}.table-label{font-size:15px}footer{padding:0 24px 48px;font-size:15px}}
@@ -420,14 +419,6 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
  .summary-word{color:var(--heading);transition:none}
 }
 @media print{.summary-word{color:inherit!important}.summary-item::before{display:none!important}}
-
-.margin-audit{position:fixed;top:max(110px,calc((100vh - 560px)/2));height:min(560px,calc(100vh - 150px));pointer-events:none;user-select:none;opacity:0;transition:opacity .6s ease;z-index:0;contain:layout style paint}
-.margin-audit[hidden]{display:none}
-.margin-audit.is-visible{opacity:calc(.48 * var(--audit-emergence,0))}
-.margin-audit svg{display:block;width:100%;height:100%;overflow:visible}
-.margin-audit text{font-weight:400;letter-spacing:0}
-@media(max-width:1319px),(max-height:649px),(prefers-reduced-motion:reduce){.margin-audit{display:none!important}}
-@media print{.margin-audit{display:none!important}}
 
 @media screen{
  .reading-layout :is(.manuscript-table-scroll,.comparison-scroll){overflow:visible;max-height:none}

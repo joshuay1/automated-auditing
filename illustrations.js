@@ -62,14 +62,8 @@
       canvas.hidden = true;
       observer?.unobserve(canvas);
       scene.visible = false;
-      syncMargin();
     };
     image.src = src;
-  }
-
-  // Keep the side investigation quiet beside an inline scene.
-  function syncMargin() {
-    root.classList.toggle('inline-scene-visible', [...scenes.values()].some(s => s.visible));
   }
 
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
@@ -86,7 +80,6 @@
         }
       }
     }
-    syncMargin();
   }, {threshold: [0, 0.35]}) : null;
 
   scenes.forEach(scene => {

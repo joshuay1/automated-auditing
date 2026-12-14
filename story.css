@@ -63,21 +63,29 @@
 #intro #stage[data-scene="7"] #content{transition:opacity .21s}
 #intro #stage[data-scene="7"] #question{transform:perspective(600px) translateY(-50%) translateZ(-310px) rotateX(45deg);transition:transform .28s ease-in}
 @keyframes approach{from{transform:perspective(600px) translateY(35%) translateZ(95px) rotateX(24deg);opacity:0}to{transform:none;opacity:1}}
-#bridge b span{display:block;transform-origin:50% 55%;will-change:transform,opacity;text-wrap:balance}
-#bridge b{position:relative;isolation:isolate}
-#bridge b::before{content:'';position:absolute;inset:-2svh 0;z-index:-1;opacity:.8;background:radial-gradient(circle at 4% 44%,#83f4c1 1px,transparent 1.6px),radial-gradient(circle at 12% 14%,#8fc6ff 1px,transparent 1.7px),radial-gradient(circle at 96% 73%,#ffcc78 1px,transparent 1.9px),radial-gradient(circle at 89% 25%,#83f4c1 1px,transparent 1.7px)}
 @media(prefers-reduced-motion:reduce){
  #intro #stage[data-scene="7"] #question{transform:none;transition:none}
- #bridge b span{transform:none!important;opacity:1!important}
 }
 
 #track{height:5px;width:min(33vw,205px);background:#1d3734;position:relative}
 #track i{display:block;width:100%;height:100%;background:var(--mint);transform:scaleX(.035);transform-origin:left}
 #track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(5% - 2px),#030405 calc(5% - 2px) 5%)}
-#bridge{overflow:clip;font:400 clamp(19px,min(2.15vw,3.6svh),34px)/1.45 Screen,monospace;background:linear-gradient(#030405 calc(100% - 8svh),var(--background));padding:4svh 5vw 8svh;text-align:center;color:#fff6df;position:relative;z-index:11}
-#bridge p{max-width:33em;margin:auto;text-wrap:balance}
-#bridge p+p{margin-top:1em}
-#bridge b{display:block;font-weight:normal;font-size:1.42em;color:#83f4c1;margin-bottom:1.7svh}
+#bridge{isolation:isolate;font:400 clamp(19px,min(2.1vw,3.6svh),34px)/1.4 Screen,monospace;background:linear-gradient(#030405 calc(100% - 5svh),var(--background));padding:5svh 5vw clamp(94px,18svh,226px);text-align:center;color:#fff6df;position:relative;z-index:13}
+#bridge .night-sky{image-rendering:pixelated;position:absolute;bottom:0;left:0;width:100%;height:calc(100% + 25svh);z-index:-1;pointer-events:none;mask-image:linear-gradient(transparent,#000 25svh,#000 94%,transparent);opacity:0}
+#bridge p{position:relative;text-shadow:none}
+#bridge p{max-width:32em;margin:auto;text-wrap:balance}
+#bridge p+p{margin-top:.95em}
+#bridge strong,#bridge a{color:#83f4c1;font-weight:400}
+#bridge a{display:inline-flex;align-items:center;gap:.65em;margin-top:1em;min-height:44px;text-decoration:none;font-size:max(17px,.82em)}
+#bridge a:hover,#bridge a:focus-visible{color:#ffcc78}
+@media screen and (prefers-reduced-motion:no-preference){
+ #bridge p{transform:perspective(850px) translateZ(var(--distance,0px)) rotateX(var(--tilt,0deg));transform-origin:50% 100%}
+ #bridge>:is(p,a),#paper .paper-title,#paper .paper-authors{opacity:var(--reveal,1);translate:0 var(--rise,0px)}
+ #bridge a:focus-visible{opacity:1;translate:none}
+ #bridge a span{animation:paper-cue 2s steps(3,end) infinite}
+ #stage,#intro .shortcut{opacity:var(--scene-opacity,1)}
+}
+@keyframes paper-cue{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(.24em)}}
 .skip-link{z-index:22}
 #reader{scroll-margin-top:-32px}
 #reader .wordmark{display:flex;align-items:center;gap:.45em}

@@ -62,7 +62,123 @@ const captions=[...document.querySelectorAll('#words p')];
 const headline=$('question');
 const hint=$('advance').querySelector('span');
 const cards=[$('cover'),$('credits'),$('content'),$('proposal'),$('verification')];
-const endTitle=document.querySelector('#bridge b');
+const bridge=$('bridge');
+const closing=[...bridge.children];
+const paperStart=[document.querySelector('#paper .paper-title'),document.querySelector('#paper .paper-authors')];
+const shortcut=document.querySelector('#intro .shortcut');
+// Use the final audit panel as a sprite sheet so the same pair closes the story.
+const sky=document.createElement('canvas');
+sky.setAttribute('aria-hidden','true');
+sky.className='night-sky';
+bridge.prepend(sky);
+const ctx=sky.getContext('2d');
+let seed=427;
+const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+const stars=Array.from({length:180},()=>[random(),random(),random(),random()]);
+let lastDraw=-100,nightFrame=0,travel=0,visible=false;
+function renderSky(ms){
+ nightFrame=0;
+ if(!visible||!ctx)return;
+ if(!reduced.matches&&ms-lastDraw<95){nightFrame=requestAnimationFrame(renderSky);return}
+ lastDraw=ms;
+ const w=sky.width,h=sky.height,mid=Math.floor(w/2);
+ const tick=reduced.matches?0:Math.floor(ms/100);
+ const drift=reduced.matches?0:Math.round(18*travel);
+ const ground=h-Math.floor(parseFloat(getComputedStyle(bridge).paddingBottom)*h/sky.clientHeight*.39);
+ const reach=Math.min(mid-7,235),bend= Math.min(h-ground-6,Math.round(reach*.16));
+ const line=x=>ground+Math.round(bend*(x/reach)**2);
+ const dot=(x,y,c,width=1,height=1)=>{ctx.fillStyle=c;ctx.fillRect(x,y,width,height)};
+ ctx.clearRect(0,0,w,h);
+ ctx.imageSmoothingEnabled=false;
+ const hues=['#83f4c1','#ffcc78','#91caff','#dda7ff'];
+ for(const [u,v,depth,phase] of stars.slice(0,Math.min(180,Math.ceil(w*h/1200)))){
+  const x=Math.floor(u*w),y=Math.floor((v*h+drift*depth)%h);
+  if(y>ground-6||Math.abs(x-mid)<Math.min(w*.465,216)&&y>h*.23&&y<ground-53)continue;
+  const beat=(tick+Math.floor(phase*60))%60;
+  const c=beat<6?hues[Math.floor(depth*4)]:(depth>.63?'#416689':'#1b3445');
+  dot(x,y,c);
+  if(beat<5&&depth>.45){
+   const r=beat===2?2:1;
+   dot(x-r,y,c,2*r+1);dot(x,y-r,c,1,2*r+1);dot(x,y,'#fff6df');
+  }
+ }
+ // Small four-point glints echo the cover artwork.
+ const topBand=Math.round(stageHeight*.245*h/sky.clientHeight);
+ for(const [i,part] of [.1,.36,.71,.91].entries()){
+  const x=Math.round(w*part),y=topBand+[-2,-15,-7,3][i];
+  const beat=(tick+11*i)%42;
+  const c=beat<10?hues[i]:'#416689';
+  const r=beat<5?2:1;
+  dot(x-r,y,c,2*r+1);dot(x,y-r,c,1,2*r+1);dot(x,y,hues[i]);
+ }
+ // A stepped sunrise, with the same single-pixel highlights as the cover.
+ const pulse=Math.round(2*Math.sin(tick*.19));
+ for(let x=-reach;x<=reach;x++){
+  const dx=Math.abs(x),edge=line(x),px=mid+x;
+  const radius=21+pulse;
+  if(dx<=radius){
+   const height=Math.round(Math.sqrt(radius*radius-x*x)*.78);
+   for(let j=1;j<=height;j++){
+    const dist=Math.hypot(x,j*1.28);
+    if(dist<10)dot(px,ground-j,j>5?'#fff6df':'#ffcc78');
+    else if(dist<13)dot(px,ground-j,'#a0562b');
+    else if((j+x)%2===0)dot(px,ground-j,dist<17?'#663623':'#35221d');
+   }
+  }
+  const tail=reach-dx;
+  if(tail<20&&tail%4<2)continue;
+  dot(px,edge-2,dx<32?'#296b61':'#143453',1,6);
+  dot(px,edge,dx<29?'#fff6df':dx<88?'#83f4c1':dx<reach*.8?'#91caff':'#387db2');
+  dot(px,edge+1,dx<56?'#41ae92':'#265581');
+  if((dx+1)%5<3)dot(px,edge+5,'#143453');
+  if((dx+8)%16<10)dot(px,edge+8,'#0a1c30');
+ }
+ const sheet=reels[reels.length-1];
+ const final=sheet.count-1,sx=(final%10)*308,sy=Math.floor(final/10)*156;
+ const gap=Math.min(78,Math.round(reach*.49));
+ // Lift the audit team, magnifier and record from the existing artwork.
+ ctx.globalCompositeOperation='lighten';
+ ctx.drawImage(sheet.sheet,sx+101,sy+71,44,41,mid-gap-14,line(gap)-41,44,41);
+ ctx.drawImage(sheet.sheet,sx+153,sy+65,51,47,mid+gap-39,line(gap)-47,51,47);
+ ctx.globalCompositeOperation='source-over';
+ // The agent's indicator blinks in time with the little verification marks.
+ if(tick%26<5)dot(mid-gap-1,line(gap)-41,'#ffcc78',2,2);
+ if(!reduced.matches)nightFrame=requestAnimationFrame(renderSky);
+}
+function sizeSky(){
+ const pad=parseFloat(getComputedStyle(bridge).paddingBottom);
+ const pixel=Math.min(pad/86,Math.max(1.25,Math.min(innerWidth/466,innerHeight/390,3)));
+ sky.width=Math.round(sky.clientWidth/pixel);
+ sky.height=Math.round(sky.clientHeight/pixel);
+}
+let lastOffset=null;
+// Reveal each line as it enters. The title is fully visible well before it reaches the top.
+function ending(offset){
+ const v=innerHeight;
+ const t=Math.min(v*2+bridge.offsetHeight,Math.max(0,offset));
+ if(t===lastOffset)return;
+ lastOffset=t;
+ travel=clamp(t/(v+bridge.offsetHeight));
+ visible=t>0&&t<v+bridge.offsetHeight;
+ sky.style.opacity=smooth((t/v-.08)/.45);
+ if(visible&&!nightFrame)nightFrame=requestAnimationFrame(renderSky);
+ const roll=reduced.matches?0:smooth((t/v-.91)/.375);
+ bridge.style.setProperty('--tilt',roll*33+'deg');
+ bridge.style.setProperty('--distance',-roll*160+'px');
+ const positions=closing.map(el=>stageHeight-offset+el.offsetTop);
+ for(const el of paperStart)positions.push(el.getBoundingClientRect().top-(parseFloat(el.style.getPropertyValue('--rise'))||0));
+ const fade=smooth((t/v-.26)/.47);
+ $('intro').style.setProperty('--scene-opacity',1-fade);
+ shortcut.inert=fade>.95;
+ positions.forEach((y,i)=>{
+  const inStory=i<closing.length;
+  const el=inStory?closing[i]:paperStart[i-closing.length];
+  const enter=smooth((v-y)/(v*(inStory ? .15 : .22)));
+  const leave=inStory?smooth((.08*v-y)/(.13*v)):0;
+  el.style.setProperty('--reveal',enter*(1-leave));
+  el.style.setProperty('--rise',((1-enter)*(inStory?16:25)-leave*12)+'px');
+ });
+}
 // Native scrolling selects a scene. Its short transition completes on a clock,
 // even if the scroll stops partway through a swipe. Units are fractions of
 // the original scroll distance. Both title cards have their own reading time.
@@ -135,7 +251,7 @@ function position(y){
 function update(){
  raf=0;
  if(!ready)return;
- const y=scrollY,offset=y-top-last*step;
+ const y=scrollY,offset=y-top-stops[last]*step;
  const p=position(y);
  const bottom=document.querySelector('#intro .bottom');
  bottom.style.opacity=1-clamp(offset/(.13*stageHeight));
@@ -143,19 +259,12 @@ function update(){
  $('track').firstElementChild.style.transform='scaleX('+(.025+.975*p/last)+')';
  // A little hysteresis prevents bouncing at a boundary on a trackpad.
  if(scene<0||Math.abs(p-scene)>.55)switchTo(Math.round(p));
- if(offset>0||endTitle.firstElementChild.style.transform){
-  const v=innerHeight;
-  const yTitle=endTitle.getBoundingClientRect().top;
-  const enter=reduced.matches?1:smooth((v-yTitle)/(.37*v));
-  const leave=reduced.matches?0:smooth((.37*v-yTitle)/(.32*v));
-  const depth=leave*leave;
-  const word=endTitle.firstElementChild;
-  word.style.transform='perspective(620px) translateY('+((1-enter)*38-58*depth)+'%) translateZ('+((1-enter)*120-540*depth)+'px) rotateX('+((1-enter)*18+depth*52)+'deg)';
-  word.style.opacity=enter*(1-leave);
- }
+ ending(offset);
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(update)}
 function measure(){
+ lastOffset=null;
+ sizeSky();
  top=$('intro').getBoundingClientRect().top+scrollY;
  stageHeight=$('stage').offsetHeight;
  step=($('intro').offsetHeight-stageHeight)/stops[last];
@@ -165,10 +274,16 @@ $('advance').onclick=()=>{
  const next=(scene<0?Math.round(position(scrollY)):scene)+1;
  const behavior=reduced.matches?'instant':'smooth';
  if(next>last){
-  $('reader').focus({preventScroll:true});
-  $('reader').scrollIntoView({behavior});
+  bridge.querySelector('a').focus({preventScroll:true});
+  window.scrollTo({top:top+stops[last]*step+stageHeight*.91,behavior});
  }else window.scrollTo({top:top+stops[next]*step,behavior});
 };
+bridge.querySelector('a').addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ $('reader').focus({preventScroll:true});
+ $('reader').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+});
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',measure,{passive:true});
 addEventListener('pageshow',measure);

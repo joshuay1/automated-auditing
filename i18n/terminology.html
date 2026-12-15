@@ -1,6 +1,14 @@
 <details class="translation-notes" id="translation-notes"><summary>译文与术语说明</summary>
 <p>本页为英文白皮书的简体中文译本，正文、图表、附录及注释与英文版对应。术语在关键位置附英文，以便核对。参考文献保留原题、作者及出版信息；译文未另行更新原文的研究或法律判断。</p>
-<p>术语核对于 2026 年 12 月 12 日进行。中文用法并不总是统一；以下注明本文选择及可查来源，而不将单一译法视为通行标准。</p>
+<p>中文版以“审计智能体”为题，指协助审计人员开展调查的 AI 系统。英文原题 Automated Auditing（自动化审计）涵盖整套审计方法，包括人工监督、证据保护和独立复核。</p>
+<ul>
+<li>审计人员确定调查方向并复核结果。审计智能体（AI auditor）在约定范围内核查证据。双方分担调查工作的方式称为人机协作审计（human–AI auditing）。</li>
+<li>嵌入式审计（embedded auditing）允许独立审计方深入企业内部开展调查。审计人员进驻企业现场开展工作时，本文称为驻场审计。</li>
+<li>智能体运行轨迹（agentic traces）按时间顺序记录模型推理、工具调用和环境反馈。审计人员可以结合计算任务记录、审批文件和团队消息来核查企业的主张。</li>
+<li>稳健性（robustness）指审计智能体在信息不完整、受到干扰或遭遇刻意误导时，仍能可靠地开展调查。对抗稳健性（adversarial robustness）也常译为“对抗鲁棒性”。</li>
+<li>篡改可检测（tamper-evident）指改动会留下可检测的痕迹，记录仍可能被修改。敏感信息遮蔽（redaction）指披露前移除或遮盖特定内容，例如报告中的姓名。仅遮蔽姓名仍可能让人通过其他线索识别当事人。</li>
+</ul>
+<p>以下列出部分技术术语的中文用法和参考资料。</p>
 <ul>
 <li>对齐（alignment）、未对齐（misalignment）、思维链（chain-of-thought）、可扩展监督（scalable oversight）、越狱（jailbreaking）：参考 <a href="https://saif.org/research/primer-cn/">Safe AI Forum《人工智能安全研究入门》中文版</a>及其<a href="https://saif.org/wp-content/uploads/2025/09/Chinese-appendix.pdf">技术附录</a>。该附录将 sandbagging 译作“故意失误”；本文用“刻意压低能力表现”解释其含义，保留英文。</li>
 <li>智能体（agent）、前沿 AI（frontier AI）、开放权重（open-weight）：参考<a href="https://internationalaisafetyreport.org/sites/default/files/2026-02/summary-for-policymakers-2026-zh.pdf">《国际人工智能安全报告 2026》中文决策者摘要</a>。</li>
@@ -8,9 +16,8 @@
 <li>安全论证（safety case）：参考 <a href="https://openai.com/zh-Hans-CN/index/towards-safety-cases-for-frontier-ai-training/">OpenAI 的官方中文研究文章</a>。</li>
 <li>可信执行环境（trusted execution environment，TEE）、机密计算（confidential computing）、远程证明（remote attestation）：参考<a href="https://www.alibabacloud.com/help/zh/kms/key-management-service/use-cases/kms-confidential-environment-remote-attestation-best-practices">阿里云中文技术文档</a>。证明执行环境并不等于证明 AI 判断正确。</li>
 <li>多方安全计算（secure multiparty computation，MPC）：参考<a href="https://support.huaweicloud.com/devg-tics/tics_08_0006.html">华为云中文技术文档</a>；一次写入、多次读取（write once, read many，WORM）：参考<a href="https://www.aliyun.com/product/news/28506">阿里云中文产品说明</a>。</li>
-<li>自动化审计（automated auditing）、秘密效忠（secret loyalties）、调查自主性（investigative autonomy）、节奏协调协议（pacing agreements）、结构化透明度（structured transparency）：采用与本文含义对应的译法，不声称存在统一中文标准。“自动化审计”在此指用 AI 调查组织，而非仅审查 AI 模型。</li>
-<li>可显现篡改（tamper-evident）指篡改能够留下可检测痕迹，不等于不可篡改。删隐（redaction）指移除或遮蔽待披露内容，不等同于匿名化（anonymization）。</li>
+<li>调查自主程度（investigative autonomy）指审计智能体可以自行决定哪些调查步骤。AI 研发速度协议（pacing agreements）指有关各方就 AI 研发进度达成的约定。</li>
 <li>谋划（scheming）：<a href="https://cloud.tencent.com/developer/article/2546345">腾讯研究院作者的中文文章</a>使用“谋划行为”“策略性谋划”；本文采用“蓄意谋划”，保留英文，避免与一般欺骗或串通混同。</li>
-<li>对抗鲁棒性（adversarial robustness）：参考<a href="https://www.isclab.org.cn/wp-content/uploads/2021/04/提高对抗鲁棒性的特征降噪方法-于浩淼.pdf">北京理工大学信息系统及安全对抗实验中心的中文讲义</a>。正文在一般语境中也使用“稳健性”。</li>
+<li>“对抗鲁棒性”一词的用法可参见<a href="https://www.isclab.org.cn/wp-content/uploads/2021/04/提高对抗鲁棒性的特征降噪方法-于浩淼.pdf">北京理工大学信息系统及安全对抗实验中心的中文讲义</a>。</li>
 <li>差分隐私（differential privacy）：参考 <a href="https://aws.amazon.com/cn/what-is/differential-privacy/">AWS 中文技术说明</a>及<a href="https://bbs.huaweicloud.com/blogs/263777">华为云中文技术介绍</a>；零知识证明（zero-knowledge proof）：参考<a href="https://www.huaweicloud.com/product/bcs">华为云区块链技术介绍</a>。</li>
 </ul></details>

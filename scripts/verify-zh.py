@@ -15,6 +15,14 @@ for page in (en,zh):
  assert len(page.select('#words p'))==11
  assert page.select_one('#intro .story-language')['hreflang']!=page.html['lang']
 assert en.select_one('#orgs').get_text()==zh.select_one('#orgs').get_text()
+# Both editions inherit author affiliations and contribution marks from the paper.
+assert en.select_one('.paper-authors').get_text()==zh.select_one('.paper-authors').get_text().replace('†','')
+assert len(en.select('main h5'))==len(zh.select('main h5'))
+for original, translated in zip(en.select('main h5'), zh.select('main h5')):
+ assert original.get_text(strip=True)!=translated.get_text(strip=True),original['id']
+for page in (zh,):
+ assert page.select_one('main .figure-caption a[href="#h.6qdidsfva6pj"]')
+ assert all(p.select_one('strong') for p in page.select('main .figure-caption'))
 manifest=json.loads(zh.select_one('#intro')['data-sheets'])
 for name in re.findall(r'motion/story/([a-z]+[.]png)',(ROOT/'story.js').read_text()):
  if name=='cover.png':continue
@@ -23,10 +31,12 @@ for name in re.findall(r'motion/story/([a-z]+[.]png)',(ROOT/'story.js').read_tex
  assert hashlib.sha256(zh_sheet).hexdigest()[:12]==manifest[name],name
  assert en_sheet.read_bytes()[16:24]==zh_sheet[16:24],name
 
-for selector in ['main [id]','main a[href]','main table','main tr','main td','main th','main svg','main .note-ref']:
- a=en.select(selector);b=zh.select(selector);assert len(a)==len(b),(selector,len(a),len(b))
- if selector=='main [id]':assert [e['id'] for e in a]==[e['id'] for e in b]
- if selector=='main a[href]':assert [e['href'] for e in a]==[e['href'] for e in b]
+# Check the edition against the layout it was translated from.
+layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
+for selector,attr in [('article [id]', 'id'),('article a[href]', 'href')]:
+ def values(s):
+  return [e[attr] for e in s.select(selector) if not e.find_parent(class_='paper-authors')]
+ assert values(layout)==values(zh), selector
 for page in (en,zh):
  assert len(page.select('main .web-manuscript-art'))==len(page.select('main .phone-figure svg'))==3
  markers=page.select('.map-highlight[data-method]')
@@ -41,7 +51,7 @@ for page in (en,zh):
 for a,b in zip(en.select('main svg'),zh.select('main svg')):
  for shape in ['path','rect','circle','polygon','line','polyline','ellipse']:
   assert [e.attrs for e in a.select(shape)]==[e.attrs for e in b.select(shape)],shape
-for a,b in zip(en.select('main table'),zh.select('main table')):
+for a,b in zip(layout.select('article table'),zh.select('main table'),strict=True):
  assert [(e.name,e.get('scope'),e.get('colspan'),e.get('rowspan')) for e in a.select('th,td')]==[(e.name,e.get('scope'),e.get('colspan'),e.get('rowspan')) for e in b.select('th,td')]
 for soup in [en,zh]:
  ids=[e['id'] for e in soup.select('[id]')];assert len(ids)==len(set(ids)),'Duplicate IDs'
@@ -53,5 +63,5 @@ alltext=(ROOT/'i18n/story-zh.json').read_text()+(ROOT/'reader.js').read_text()+z
 missing=sorted({c for c in alltext if '\u3400'<=c<='\u9fff' and ord(c) not in cmap})
 assert not missing,missing
 assert all('aria-current' in s.select_one('.language-switch a[hreflang="'+lang+'"]') .attrs for s,lang in [(en,'en'),(zh,'zh-Hans')])
-print('PASS: matching source anchors/links, table structure, desktop and mobile SVG geometries; no broken internal links, duplicate IDs, placeholders or missing CJK glyphs.')
+print('PASS: matching translation layout anchors/links, table structure, desktop and mobile SVG geometries; no broken internal links, duplicate IDs, placeholders or missing CJK glyphs.')
 print('Counts:',{k:len(zh.select(k)) for k in ['main a[href]','main [id]','main table','main tr','main svg','main .note-ref']})

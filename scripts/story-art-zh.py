@@ -93,15 +93,15 @@ def translate(n,i):
             wipe(32,6,145,21);label(85,13,'测试通过',mint,13,a)
             wipe(191,28,300,45);label(246,36,'哪个版本？',gold,13,a)
             wipe(38,125,300,145)
-            label(87,132,'公司内部',blue,13,a);label(252,132,'审计员',gold,13,a)
+            label(87,132,'公司内部',blue,13,a);label(252,132,'审计人员',gold,13,a)
     if n in ('version','investigation','privacy'):
         wipe(15,125,307,145)
-        label(87,132,'公司内部',blue);label(246,132,'人类审计员',gold)
+        label(87,132,'公司内部',blue);label(246,132,'审计人员',gold)
     if n in ('version','investigation'):
         wipe(57,1,135,18)
         label(95,10,'发布版本',blue)
         wipe(7,74,75,108)
-        label(44,89,'AI 审计员',mint)
+        label(44,89,'审计智能体',mint)
         if n=='version' or i<36:
             a=strength(196,15,297,43)
             wipe(196,16,296,44)
@@ -120,7 +120,7 @@ def translate(n,i):
             'coordination':('甲国','乙国','超限了吗？')
         }[n]
         wipe(0,124,307,149)
-        for x,s,c in [(41,first,blue),(115,'AI 智能体',mint),(192,'审计员',gold),(267,last,purple)]:
+        for x,s,c in [(41,first,blue),(115,'审计智能体',mint),(192,'审计人员',gold),(267,last,purple)]:
             label(x,132,s,c)
         if i<30:
             a=strength(154,28,241,38)

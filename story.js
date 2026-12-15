@@ -306,7 +306,20 @@ addEventListener('pageshow',measure);
 reduced.addEventListener('change',()=>{scene=-1;measure()});
 document.fonts.ready.then(measure);
 measure();
-Promise.all([titleFilm.decode(),...reels.map(r=>r.sheet.decode())]).then(()=>{
+// Wait for the sheets to load. Decoding every large frame sheet at once can
+// exhaust browser memory when readers switch languages. Canvas decodes on draw.
+function loaded(image){
+ return new Promise((resolve,reject)=>{
+  if(image.complete){
+   if(image.naturalWidth)resolve();
+   else reject();
+   return;
+  }
+  image.addEventListener('load',resolve,{once:true});
+  image.addEventListener('error',reject,{once:true});
+ });
+}
+Promise.all([loaded(titleFilm),...reels.map(r=>loaded(r.sheet))]).then(()=>{
  ready=true;measure();update();
 }).catch(()=>{$('intro').hidden=true;$('bridge').hidden=true;document.querySelector('#reader .wordmark').hidden=true});
 })();

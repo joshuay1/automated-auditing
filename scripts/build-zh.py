@@ -1,8 +1,8 @@
 """Build the static Chinese edition; preserve source links, IDs, tables and SVG geometry."""
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString
-from zh_credits import add_writing_credit
 import json, re, hashlib, html
+from zh_credits import add_writing_credit
 ROOT=Path(__file__).resolve().parents[1]
 
 def blocks(s):
@@ -10,7 +10,7 @@ def blocks(s):
         if e.find_parent('svg') or e.find_parent(class_='paper-authors') or 'paper-authors' in e.get('class',[]):continue
         if e.find(['p','li','h1','h2','h3','h4','figcaption']):continue
         if 'reference' in ' '.join(e.get('class',[])) or e.find_parent(class_='references'):continue
-        if e.get_text().strip():yield e
+        if e.has_attr('data-zh-block') or e.get_text().strip():yield e
 
 def decode(value, source):
     tokens=re.findall(r'⟦/?\d+/?⟧',value)
@@ -32,23 +32,34 @@ def decode(value, source):
 
 def main():
     s=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
-    sources=json.loads((ROOT/'i18n/en-blocks.json').read_text())
+    # The Chinese release has its own section order, tables and citations.
+    layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
+    layout.select_one('.paper-authors').replace_with(s.select_one('.paper-authors').extract())
+    s.article.replace_with(layout.article.extract())
+    s.select_one('.toc-list').replace_with(layout.select_one('.toc-list').extract())
     translations={}
     for line in (ROOT/'i18n/zh-Hans.txt').read_text().splitlines():
         k,v=line.split('|',1);assert int(k) not in translations;translations[int(k)]=v
     refs=set(json.loads((ROOT/'i18n/reference-blocks.json').read_text()))
-    nodes=list(blocks(s));assert len(nodes)==len(sources)==873
-    assert set(translations)==set(range(873))-refs,'Missing or extra translation blocks'
-    for i,(e,source) in enumerate(zip(nodes,sources)):
-        assert e.decode_contents()==source['html'],f'English source changed at block {i}; review translation before rebuilding'
+    nodes=list(blocks(s))
+    assert set(translations)==set(range(len(nodes)))-refs,'Missing or extra translation blocks'
+    for i,e in enumerate(nodes):
         if i in refs:
             e['lang']='en'
             continue
+        assert int(e.attrs.pop('data-zh-block'))==i
+        tags=[str(tag) for tag in e.find_all(True)]
+        source={'id':i,'tags':tags,'source':''.join(f'⟦{k}⟧⟦/{k}⟧' for k in range(len(tags)))}
         fragment=BeautifulSoup(decode(translations[i],source),'html.parser')
         e.clear();e.extend(list(fragment.contents))
     s.html['lang']='zh-Hans'
-    s.title.string='自动化审计 | Automated Auditing'
-    s.select_one('meta[name="description"]')['content']='自动化审计白皮书：扩大对前沿人工智能公司的独立监督。简体中文全文、原生图表与中英技术术语。'
+    paper_title = s.select_one('.paper-title h1')
+    name = paper_title.select_one('.title-prefix').get_text().split('（')[0]
+    subtitle = paper_title.contents[-1].strip()
+    story=json.loads((ROOT/'i18n/story-zh.json').read_text())
+    headline = story['labels']['#cover h1']
+    s.title.string=f'{headline} | Automated Auditing'
+    s.select_one('meta[name="description"]')['content']=f'{headline}在企业内部持续核查证据，协助独立审计人员核实企业是否履行安全承诺。{subtitle}。'
     # Update the existing navigation from stable section anchors.
     for link in s.select('a[data-section]'):
         target=s.find(id=link['data-section'])
@@ -68,7 +79,8 @@ def main():
                 assert value in ui,f'Untranslated {attr}: {value}'
                 e[attr]=ui[value]
     # Reuse the same stage and controls, leaving institution names as supplied.
-    story=json.loads((ROOT/'i18n/story-zh.json').read_text())
+    assert name == headline
+    assert subtitle == story['labels']['#cover p']
     for selector,text in story['labels'].items():
         node=s.select_one(selector)
         node.clear()
@@ -123,13 +135,14 @@ def main():
                 span.string=line
                 node.append(span)
     # Source labels in the Figure 2 bibliography retain the original paper titles.
-    for e in nodes[805:854]:
+    figure_sources = s.find(id="h.6qdidsfva6pj")
+    for e in figure_sources.find_next_siblings("p"):
         label=e.find('strong')
         if label and label.get_text().rstrip(':') in ui:
             label.string=ui[label.get_text().rstrip(':')]+ '：';label['lang']='zh-Hans'
     title=s.select_one('.title-prefix')
     if title:
-        title.clear();title.append('自动化审计');term=s.new_tag('span',attrs={'class':'title-english','lang':'en'});term.string='(Automated Auditing)';title.append(term)
+        title.clear();title.append(name);term=s.new_tag('span',attrs={'class':'title-english','lang':'en'});term.string='(Automated Auditing)';title.append(term)
     for e in s.select('link[rel="alternate"], link[rel="canonical"]'):e.decompose()
     for lang,url in [('en','index.html'),('zh-Hans','zh.html'),('x-default','index.html')]:
         s.head.append(s.new_tag('link',attrs={'rel':'alternate','hreflang':lang,'href':'https://automatedauditing.ai/'+url}))
@@ -143,6 +156,6 @@ def main():
         attr='href' if el.name=='link' else 'src';path=el[attr].split('?')[0]
         if (ROOT/path).exists():el[attr]=path+'?v='+hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
     (ROOT/'zh.html').write_text(add_writing_credit(str(s))+'\n')
-    print('Built zh.html: 713 translated blocks + 160 original bibliographic entries; 3 figures with desktop and mobile layouts.')
+    print(f'Built zh.html: {len(translations)} translated blocks + {len(refs)} original bibliographic entries; 3 figures with desktop and mobile layouts.')
 
 if __name__=='__main__':main()

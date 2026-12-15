@@ -47,3 +47,9 @@ html:lang(zh-Hans) .translation-notes{margin-top:24px;max-width:850px;font-size:
 @media screen and (max-width:650px){
  #paper .paper-title h1{font-size:clamp(16px,5.05vw,23px);line-height:1.5}
 }
+
+#intro #words :is(.agent-name, em){white-space:nowrap}
+@media screen and (max-width:650px){
+ #intro #cover p{font-size:min(4.48vw,4.75svh);width:94%}
+ #paper .paper-title h1{font-size:min(4.4vw,23px);max-width:none;width:100%}
+}

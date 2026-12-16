@@ -35,6 +35,8 @@ def main():
     # The Chinese release has its own section order, tables and citations.
     layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
     layout.select_one('.paper-authors').replace_with(s.select_one('.paper-authors').extract())
+    options=s.select_one('.paper-options').extract()
+    illustrated=s.select_one('#illustrated').extract()
     s.article.replace_with(layout.article.extract())
     s.select_one('.toc-list').replace_with(layout.select_one('.toc-list').extract())
     translations={}
@@ -81,6 +83,14 @@ def main():
     # Reuse the same stage and controls, leaving institution names as supplied.
     assert name == headline
     assert subtitle == story['labels']['#cover p']
+    s.select_one('.paper-title').insert_after(options)
+    s.select_one('article > h2').insert_before(illustrated)
+    options.select_one('a').string='阅读白皮书 ↓'
+    options.select_one('#explore').string='图解导读'
+    illustrated.select_one('.static-back').string='跳至白皮书 ↓'
+    for img,alt in zip(illustrated.select('#still-story img'),story['stillAlt'],strict=True):
+        img['src']=img['src'].replace('/en/','/zh/')
+        img['alt']=alt
     for selector,text in story['labels'].items():
         node=s.select_one(selector)
         node.clear()
@@ -102,8 +112,8 @@ def main():
     lang['lang']=lang['hreflang']='en'
     lang['href']='index.html'
     lang.string='English'
-    for node in s.select('#intro .skip, #bridge a'):
-        node.contents[0].replace_with('阅读白皮书 ')
+    intro.select_one('.skip').string='跳至白皮书 ↓'
+    s.select_one('#bridge a').contents[0].replace_with('阅读白皮书 ')
     specs=json.loads((ROOT/'i18n/figures-zh.json').read_text())
     for i,svg in enumerate(s.select('main svg.web-manuscript-art')):
         spec=specs[i]

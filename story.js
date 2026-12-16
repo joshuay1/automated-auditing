@@ -1,7 +1,36 @@
 // Each sheet has ten columns of pixel art. Scroll selects a scene, then its animation finishes independently.
 (() => {
 const intro=document.getElementById('intro');
-intro.hidden=false;
+const wrap=document.getElementById('illustrated');
+const startStory=document.getElementById('explore');
+const summary=wrap.nextElementSibling;
+startStory.setAttribute('aria-expanded','false');
+function openStory(event){
+ if(event)event.preventDefault();
+ wrap.classList.add('open');
+ scene=-1;
+ startStory.setAttribute('aria-expanded','true');
+ measure();
+ window.scrollTo({top:wrap.getBoundingClientRect().top+scrollY,behavior:'instant'});
+ const link=still.hidden?intro.querySelector('.skip'):still.querySelector('a');
+ link.focus({preventScroll:true});
+ schedule();
+}
+function closeStory(event){
+ event?.preventDefault();
+ wrap.classList.remove('open');
+ startStory.setAttribute('aria-expanded','false');
+ if(location.hash==='#illustrated')history.replaceState(null,'',location.pathname+location.search);
+ visible=false;
+ summary.focus({preventScroll:true});
+ window.scrollTo({top:summary.getBoundingClientRect().top+scrollY-24,behavior:'instant'});
+}
+startStory.addEventListener('click',openStory);
+for(const link of document.querySelectorAll('.paper-options a:first-child,#illustrated a[href^="#"]'))link.addEventListener('click',closeStory);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open')&&scrollY>=top-2&&scrollY<top+wrap.offsetHeight)closeStory()});
+if(location.hash==='#illustrated')requestAnimationFrame(()=>openStory());
+
+const still=document.getElementById('still-story');still.hidden=true;intro.hidden=false;
 const headings=JSON.parse(intro.dataset.headings||'null')||[
  'Can oversight keep up?', 'Automated auditing', 'Continuous monitoring',
  'What leaves the company?', 'What could automated auditing verify?'
@@ -79,7 +108,7 @@ const hint=$('advance').querySelector('span');
 const cards=[$('cover'),$('credits'),$('content'),$('proposal'),$('verification')];
 const bridge=$('bridge');
 const closing=[...bridge.children];
-const paperStart=[document.querySelector('#paper .paper-title'),document.querySelector('#paper .paper-authors')];
+const paperStart=[];
 const shortcut=document.querySelector('#intro .shortcut');
 // Use the final audit panel as a sprite sheet so the same pair closes the story.
 const sky=document.createElement('canvas');
@@ -197,8 +226,27 @@ function ending(offset){
 // Native scrolling selects a scene. Its short transition completes on a clock,
 // even if the scroll stops partway through a swipe. Units are fractions of
 // the original scroll distance. Both title cards have their own reading time.
-const stops=[0,.8,1.66,2.58,3.52,4.49,5.37,6.1,7.03,8.01,9.02,9.72,10.45,11.21,12];
+const stops=[0,1,1.84,2.67,3.5,4.33,5.16,6,6.86,7.73,8.6,9.44,10.27,11.13,12];
 const last=stops.length-1;
+const track=$('track');
+const meter=document.createElement('div');
+meter.className='meter';
+meter.setAttribute('role','progressbar');
+meter.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'导读进度':'Story progress');
+meter.setAttribute('aria-valuemin','1');
+meter.setAttribute('aria-valuemax',String(stops.length));
+const counter=document.createElement('span');
+counter.innerHTML='<b></b><small> / '+stops.length+'</small>';
+track.before(meter);
+meter.append(counter,track);
+const ticks=stops.map(()=>document.createElement('i'));
+track.replaceChildren(...ticks);
+function markScene(i){
+ counter.firstChild.textContent=String(i+1).padStart(2,'0');
+ meter.setAttribute('aria-valuenow',String(i+1));
+ ticks.forEach((tick,k)=>tick.className=k<i?'done':k===i?'current':'');
+}
+let length=0,entry=0,played=0;
 let scene=-1,step=1,top=0,stageHeight=0,ready=false,raf=0,film=0,shown='';
 let start=0,from=-1;
 const cardFor=i=>i<2?i:i===7?3:i===11?4:2;
@@ -207,14 +255,16 @@ function frameTime(i){
  if(i===0)return 1900;
  if(i===2)return 650;
  if(i>2&&i<7)return 420;
- if(i===8||i===9)return 2850;
- if(i===10)return 2400;
- return 2150;
+ if(i===8||i===9)return 2050;
+ if(i===10)return 1800;
+ return 1650;
 }
 function animate(now){
  film=0;
  const duration=frameTime(scene);
- const t=reduced.matches?1:clamp((now-start)/duration);
+ // Let a continuing swipe finish the illustration before the next scene.
+ const distance=Math.abs(position(scrollY)-entry);
+ const t=played=reduced.matches?1:Math.max(played,clamp((now-start)/duration),scene>=8?smooth(distance/.73):0);
  const index=captionFor(scene);
  const reverse=scene>=2&&scene<6&&from===scene+1;
  const clip=scene===0?{count:60,sheet:titleFilm}:reels[index+(reverse?1:0)];
@@ -232,6 +282,7 @@ function animate(now){
 function switchTo(i){
  cancelAnimationFrame(film);film=0;
  from=scene;scene=i;start=performance.now();
+ entry=position(scrollY);played=0;markScene(i);
  const active=cardFor(i);
  cards.forEach((card,k)=>{
   card.classList.toggle('active',k===active);
@@ -246,10 +297,8 @@ function switchTo(i){
   caption.setAttribute('aria-hidden',String(!visible));
  });
  if(inside){
-  const label=headings[i<=6?0:i>=12?4:i-7];
-  if(headline.textContent!==label)headline.textContent=label;
-  $('opening').hidden=i!==2;
-  headline.classList.toggle('examples',i>11);
+  headline.parentElement.setAttribute('aria-hidden',String(i!==4));
+  $('opening').hidden=true;
  }
  if(inside||i===0){
   animate(start);
@@ -266,24 +315,26 @@ function position(y){
 }
 function update(){
  raf=0;
- if(!ready)return;
- const y=scrollY,offset=y-top-stops[last]*step;
+ if(!ready||!wrap.classList.contains("open"))return;
+ const y=scrollY,offset=y-top-length;
  const p=position(y);
  const bottom=document.querySelector('#intro .bottom');
  bottom.style.opacity=1-clamp(offset/(.13*stageHeight));
  bottom.inert=offset>.1*stageHeight;
- $('track').firstElementChild.style.transform='scaleX('+(.025+.975*p/last)+')';
- // A little hysteresis prevents bouncing at a boundary on a trackpad.
- if(scene<0||Math.abs(p-scene)>.55)switchTo(Math.round(p));
+ // Ignore small reversals at scene boundaries without intercepting the gesture.
+ if(scene<0||Math.abs(p-scene)>.62)switchTo(Math.round(p));
+ const fraction=scene===0?p/.62:scene===last?(p-last+.38)/.38:p-scene+.38;
+ track.style.setProperty('--fill',.33+.67*clamp(fraction));
  ending(offset);
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(update)}
-function measure(){
+function measure(){if(!wrap.classList.contains("open"))return;
  lastOffset=null;
  sizeSky();
  top=$('intro').getBoundingClientRect().top+scrollY;
  stageHeight=$('stage').offsetHeight;
- step=($('intro').offsetHeight-stageHeight)/stops[last];
+ length=intro.offsetHeight-stageHeight;
+ step=length/(stops[last]+.35);
  schedule();
 }
 $('advance').onclick=()=>{
@@ -291,15 +342,9 @@ $('advance').onclick=()=>{
  const behavior=reduced.matches?'instant':'smooth';
  if(next>last){
   bridge.querySelector('a').focus({preventScroll:true});
-  window.scrollTo({top:top+stops[last]*step+stageHeight*.91,behavior});
+  window.scrollTo({top:top+length+stageHeight*.91,behavior});
  }else window.scrollTo({top:top+stops[next]*step,behavior});
 };
-bridge.querySelector('a').addEventListener('click',event=>{
- if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- event.preventDefault();
- $('reader').focus({preventScroll:true});
- $('reader').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
-});
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',measure,{passive:true});
 addEventListener('pageshow',measure);
@@ -321,5 +366,5 @@ function loaded(image){
 }
 Promise.all([loaded(titleFilm),...reels.map(r=>loaded(r.sheet))]).then(()=>{
  ready=true;measure();update();
-}).catch(()=>{$('intro').hidden=true;$('bridge').hidden=true;document.querySelector('#reader .wordmark').hidden=true});
+}).catch(()=>{still.hidden=false;$('intro').hidden=true;$('bridge').hidden=true;document.querySelector('#reader .wordmark').hidden=true});
 })();

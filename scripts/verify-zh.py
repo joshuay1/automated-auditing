@@ -11,8 +11,8 @@ assert zh.html['lang']=='zh-Hans'
 for page in (en,zh):
  assert page.select_one('#reader') and page.select_one('#bridge a[href="#h.vhnnxsiemctf"]')
  assert page.select_one('#intro .skip[href="#h.vhnnxsiemctf"]')
- assert page.select_one('.paper-title + .paper-options #explore[href="#illustrated"]')
- assert page.select_one('.paper-authors + #illustrated + h2')
+ assert page.select_one('.paper-title + .paper-options a[href="https://arxiv.org/abs/2612.23541"]')
+ assert page.select_one('.paper-authors + #explore[href="#illustrated"] + #illustrated + h2')
  assert len(page.select('#still-story img'))==16
  assert all((ROOT/img['src']).is_file() for img in page.select('#still-story img'))
  assert not page.select_one('#contents[open]')
@@ -39,7 +39,7 @@ for name in re.findall(r'motion/story/([a-z]+[.]png)',(ROOT/'story.js').read_tex
 layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
 for selector,attr in [('article [id]', 'id'),('article a[href]', 'href')]:
  def values(s):
-  return [e[attr] for e in s.select(selector) if not e.find_parent(class_='paper-authors') and not e.find_parent(class_='paper-options') and not e.find_parent(id='illustrated') and e.get('id')!='illustrated']
+  return [e[attr] for e in s.select(selector) if not e.find_parent(class_='paper-authors') and not e.find_parent(class_='paper-options') and not e.find_parent(id='illustrated') and e.get('id') not in ('illustrated','explore')]
  assert values(layout)==values(zh), selector
 for page in (en,zh):
  assert len(page.select('main .web-manuscript-art'))==len(page.select('main .phone-figure svg'))==3

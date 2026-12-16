@@ -36,8 +36,8 @@ def main():
     layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
     layout.select_one('.paper-authors').replace_with(s.select_one('.paper-authors').extract())
     options=s.select_one('.paper-options').extract()
-    explore=s.select_one('#explore').extract()
-    illustrated=s.select_one('#illustrated').extract()
+    fold=s.select_one('.story-fold').extract()
+    illustrated=fold.select_one('#illustrated')
     s.article.replace_with(layout.article.extract())
     s.select_one('.toc-list').replace_with(layout.select_one('.toc-list').extract())
     translations={}
@@ -85,10 +85,9 @@ def main():
     assert name == headline
     assert subtitle == story['labels']['#cover p']
     s.select_one('.paper-title').insert_after(options)
-    s.select_one('article > h2').insert_before(illustrated)
-    illustrated.insert_before(explore)
-    explore.select_one('strong').string='观看动画'
-    explore.select_one('.invite span').string='向下滚动，了解审计智能体'
+    s.select_one('article > h2').insert_before(fold)
+    fold.select_one('.fold-down').string='展开动画'
+    fold.select_one('.fold-up').string='收起动画'
     illustrated.select_one('.static-back').string='跳至白皮书 ↓'
     for img,alt in zip(illustrated.select('#still-story img'),story['stillAlt'],strict=True):
         img['src']=img['src'].replace('/en/','/zh/')

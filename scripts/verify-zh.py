@@ -12,7 +12,8 @@ for page in (en,zh):
  assert page.select_one('#reader') and page.select_one('#bridge a[href="#h.vhnnxsiemctf"]')
  assert page.select_one('#intro .skip[href="#h.vhnnxsiemctf"]')
  assert page.select_one('.paper-title + .paper-options a[href="https://arxiv.org/abs/2612.23541"]')
- assert page.select_one('.paper-authors + #explore[href="#illustrated"] + #illustrated + h2')
+ assert page.select_one('.paper-authors + details.story-fold:not([open]) + h2')
+ assert page.select_one('.story-fold > summary#explore + #illustrated')
  assert len(page.select('#still-story img'))==16
  assert all((ROOT/img['src']).is_file() for img in page.select('#still-story img'))
  assert not page.select_one('#contents[open]')

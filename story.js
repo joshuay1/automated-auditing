@@ -3,40 +3,33 @@
 const intro=document.getElementById('intro');
 const wrap=document.getElementById('illustrated');
 const startStory=document.getElementById('explore');
-const summary=wrap.nextElementSibling;
-startStory.setAttribute('aria-expanded','false');
-function openStory(event){
- if(event)event.preventDefault();
- if(wrap.classList.contains('open')){
-  wrap.classList.remove('open');
-  startStory.setAttribute('aria-expanded','false');
+const fold=startStory.parentElement;
+const summary=fold.nextElementSibling;
+fold.addEventListener('toggle',()=>{
+ if(fold.open){
+  scene=-1;
+  measure();
+  schedule();
+ }else{
   visible=false;
+  cancelAnimationFrame(film);
   if(location.hash==='#illustrated')history.replaceState(null,'',location.pathname+location.search);
-  return;
  }
- wrap.classList.add('open');
- scene=-1;
- startStory.setAttribute('aria-expanded','true');
- measure();
- window.scrollTo({top:wrap.getBoundingClientRect().top+scrollY,behavior:reduced.matches?'instant':'smooth'});
- const link=still.hidden?intro.querySelector('.skip'):still.querySelector('a');
- link.focus({preventScroll:true});
- schedule();
-}
+});
 function closeStory(event){
  event?.preventDefault();
- wrap.classList.remove('open');
- startStory.setAttribute('aria-expanded','false');
- if(location.hash==='#illustrated')history.replaceState(null,'',location.pathname+location.search);
- visible=false;
+ fold.open=false;
  summary.focus({preventScroll:true});
  window.scrollTo({top:summary.getBoundingClientRect().top+scrollY-24,behavior:'instant'});
 }
-startStory.addEventListener('click',openStory);
-for(const link of document.querySelectorAll('#illustrated a[href^="#"]'))link.addEventListener('click',closeStory);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open')&&scrollY>=top-2&&scrollY<top+wrap.offsetHeight)closeStory()});
-if(location.hash==='#illustrated')requestAnimationFrame(()=>openStory());
-
+for(const link of wrap.querySelectorAll('a[href^="#"]'))link.addEventListener('click',closeStory);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&fold.open&&scrollY<top+wrap.offsetHeight){
+  if(scrollY>=top-2)closeStory();
+  else {fold.open=false;startStory.focus({preventScroll:true})}
+ }
+});
+if(location.hash==='#illustrated')fold.open=true;
 const still=document.getElementById('still-story');still.hidden=true;intro.hidden=false;
 const headings=JSON.parse(intro.dataset.headings||'null')||[
  'Can oversight keep up?', 'Automated auditing', 'Continuous monitoring',
@@ -273,9 +266,9 @@ const inks=new Map(Object.entries({
  'dda7ff':'7947a0','ff8969':'b63b26','fff3d4':'42301f','fff6df':'243633',
  'b1f8f5':'006b74','ffe0a7':'ae6424','f7913d':'d0772c','45ae8c':'389481'
 }).map(([a,b])=>[parseInt(a,16),parseInt(b,16)]));
-function paintPalette(c,banner=false){
+function paintPalette(c){
  const day=light();
- if(!day&&!banner)return;
+ if(!day)return;
  if(location.protocol==='file:'){
   c.canvas.style.filter=day?'invert(1) hue-rotate(180deg)':'none';
   return;
@@ -284,8 +277,7 @@ function paintPalette(c,banner=false){
  for(let i=0;i<d.length;i+=4){
   const key=d[i]*65536+d[i+1]*256+d[i+2];
   if(key===0x030405||key===0){
-   if(banner)d[i+3]=0;
-   else {d[i]=250;d[i+1]=251;d[i+2]=248;}
+   d[i]=250;d[i+1]=251;d[i+2]=248;
   }else if(day){
    let rgb=inks.get(key);
    if(rgb===undefined){
@@ -299,35 +291,61 @@ function paintPalette(c,banner=false){
  }
  c.putImageData(image,0,0);
 }
-const bannerPen=startStory.querySelector('canvas').getContext('2d',{willReadFrequently:true});
-let previewFrame;
-function preview(play=false){
- cancelAnimationFrame(previewFrame);
- if(!titleFilm.naturalWidth)return;
- const time=performance.now();
- function draw(now){
-  const frame=play&&!reduced.matches?Math.min(59,Math.floor((now-time)/45)):59;
-  bannerPen.drawImage(titleFilm,(frame%10)*288,Math.floor(frame/10)*98,288,98,0,0,288,98);
-  paintPalette(bannerPen,true);
-  if(frame<59)previewFrame=requestAnimationFrame(draw);
+// Draw a shallow version of the ending's stepped sunrise at the reader's width.
+const horizon=startStory.querySelector('canvas');
+const brush=horizon.getContext('2d');
+let sunriseTimer,nearby=false;
+function sunrise(){
+ clearTimeout(sunriseTimer);
+ if(!nearby||document.hidden)return;
+ const w=horizon.width=Math.round(startStory.clientWidth/2);
+ const h=horizon.height=79,m=Math.floor(w/2);
+ const tick=reduced.matches?0:Math.floor(performance.now()/130);
+ const day=light();
+ const [mint,blue,gold,white,skyInk]=day?
+ ['#197c65','#4779a5','#bc7023','#8c4e16','#97b3b5']:
+ ['#83f4c1','#91caff','#ffcc78','#fff6df','#42607b'];
+ function dot(x,y,color,a=1,width=1,height=1){
+  brush.globalAlpha=a;brush.fillStyle=color;brush.fillRect(x,y,width,height);
  }
- draw(time);
+ for(const [u,v,d,p] of stars.slice(0,Math.ceil(w*.42))){
+  const x=Math.floor(u*w),y=Math.floor(v*61)+3;
+  if(Math.abs(x-m)<(y<29?Math.min(66,m*.75):28))continue;
+  const pulse=(tick+Math.floor(p*49))%49;
+  dot(x,y,pulse<5?mint:skyInk,.5+d*.48);
+ }
+ for(const [i,u] of [.073,.23,.35,.65,.78,.92].entries()){
+  const x=Math.round(w*u),y=[24,43,32,45,36,15][i];
+  const size=(tick+i*13)%36<6?2:1;
+  const hue=[gold,blue,mint][i%3];
+  dot(x-size,y,hue,.78,size*2+1);dot(x,y-size,hue,.78,1,size*2+1);dot(x,y,hue);
+ }
+ const r=14+Math.round(Math.sin(tick*.18));
+ for(let x=-m;x<m;x++){
+  const dx=Math.abs(x),u=dx/m,edge=59+Math.round(14*u*u);
+  const a=Math.min(1,(1-u)*4);
+  if(dx<r){
+   const height=Math.round(Math.sqrt(r*r-x*x)*.68);
+   for(let j=1;j<=height;j++){
+    const dist=Math.hypot(x,1.45*j);
+    if(dist<6)dot(m+x,59-j,dist<4?white:gold);
+    else if((x+j)%2===0)dot(m+x,59-j,gold,(r-dist)/r);
+   }
+  }
+  if(u>.82&&dx%5<2)continue;
+  dot(m+x,edge,dx<17?gold:u<.55?mint:blue,a);
+  dot(m+x,edge+1,mint,.45*a);
+  if(dx%5<3)dot(m+x,edge+4,blue,.28*a);
+  if(dx%13<5)dot(m+x,edge+7,blue,.15*a);
+ }
+ if(!reduced.matches)sunriseTimer=setTimeout(sunrise,130);
 }
-if(titleFilm.complete)preview();else titleFilm.addEventListener('load',()=>preview());
-if('IntersectionObserver' in window){
- const observe=new IntersectionObserver(entries=>{
-  if(!entries[0].isIntersecting)return;
-  if(titleFilm.naturalWidth)preview(true);
-  else titleFilm.addEventListener('load',()=>preview(true),{once:true});
-  observe.disconnect();
- },{threshold:.5});
- observe.observe(startStory);
-}
-startStory.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')preview(true)});
-startStory.addEventListener('focus',()=>{if(startStory.matches(':focus-visible'))preview(true)});
+new IntersectionObserver(([entry])=>{nearby=entry.isIntersecting;sunrise()}).observe(startStory);
+new ResizeObserver(sunrise).observe(startStory);
+document.addEventListener('visibilitychange',sunrise);
 new MutationObserver(()=>{
- preview();shown='';
- if(ready&&wrap.classList.contains('open')){scene=-1;schedule()}
+ sunrise();shown='';
+ if(ready&&fold.open){scene=-1;schedule()}
 }).observe(document.documentElement,{attributeFilter:['data-theme']});
 
 function animate(now){
@@ -387,7 +405,7 @@ function position(y){
 }
 function update(){
  raf=0;
- if(!ready||!wrap.classList.contains("open"))return;
+ if(!ready||!fold.open)return;
  const y=scrollY,offset=y-top-length;
  const p=position(y);
  const bottom=document.querySelector('#intro .bottom');
@@ -400,7 +418,7 @@ function update(){
  ending(offset);
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(update)}
-function measure(){if(!wrap.classList.contains("open"))return;
+function measure(){if(!fold.open)return;
  lastOffset=null;
  sizeSky();
  top=$('intro').getBoundingClientRect().top+scrollY;
@@ -420,7 +438,7 @@ $('advance').onclick=()=>{
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',measure,{passive:true});
 addEventListener('pageshow',measure);
-reduced.addEventListener('change',()=>{scene=-1;measure()});
+reduced.addEventListener('change',()=>{sunrise();scene=-1;measure()});
 document.fonts.ready.then(measure);
 measure();
 // Wait for the sheets to load. Decoding every large frame sheet at once can

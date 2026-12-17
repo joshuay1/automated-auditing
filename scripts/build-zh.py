@@ -63,7 +63,7 @@ def main():
     headline = story['labels']['#cover h1']
     s.title.string=f'{headline} | Automated Auditing'
     # The English head supplies the card format and dimensions for both editions.
-    description='这份白皮书探讨独立审计人员如何借助 AI 核实前沿人工智能企业是否履行安全承诺。'
+    description='这份白皮书探讨独立审计人员如何借助 AI 核实前沿人工智能企业是否履行安全承诺。可在 arXiv 阅读英文原文。'
     image='https://automatedauditing.ai/assets/share/automated-auditing-zh.png'
     alt=f'《{headline}》白皮书封面。审计人员与审计智能体共同核查一份打了勾的文件。'
     s.select_one('meta[name="description"]')['content']=description
@@ -87,6 +87,7 @@ def main():
     for link in s.select('a[data-section]'):
         target=s.find(id=link['data-section'])
         link.string='概览' if link['data-section']=='paper' else target.get_text(' ',strip=True)
+    s.select_one('.paper-title').insert_after(options)
     ui=json.loads((ROOT/'i18n/ui-zh.json').read_text())
     for t in list(s.find_all(string=True)):
         if t.find_parent(['script','style','svg']):continue
@@ -104,7 +105,6 @@ def main():
     # Reuse the same stage and controls, leaving institution names as supplied.
     assert name == headline
     assert subtitle == story['labels']['#cover p']
-    s.select_one('.paper-title').insert_after(options)
     s.select_one('article > h2').insert_before(fold)
     fold.select_one('.fold-down').string='展开动画'
     fold.select_one('.fold-up').string='收起动画'

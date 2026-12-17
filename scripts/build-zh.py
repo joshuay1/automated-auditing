@@ -87,7 +87,7 @@ def main():
     for link in s.select('a[data-section]'):
         target=s.find(id=link['data-section'])
         link.string='概览' if link['data-section']=='paper' else target.get_text(' ',strip=True)
-    s.select_one('.paper-title').insert_after(options)
+    paper_title.insert_before(options)
     ui=json.loads((ROOT/'i18n/ui-zh.json').read_text())
     for t in list(s.find_all(string=True)):
         if t.find_parent(['script','style','svg']):continue

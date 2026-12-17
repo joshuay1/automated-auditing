@@ -29,9 +29,13 @@ for page,lang,locale in [(en,'en','en_US'),(zh,'zh','zh_CN')]:
 for page in (en,zh):
  assert page.select_one('#reader') and page.select_one('#bridge a[href="#h.vhnnxsiemctf"]')
  assert page.select_one('#intro .skip[href="#h.vhnnxsiemctf"]')
- links=page.select_one('.paper-title + .paper-options')
- assert len(links.select('a'))==1
- assert links.select_one('a[href="https://arxiv.org/abs/2612.23541"]').get_text(strip=True).startswith('Read on arXiv' if page is en else '在 arXiv 阅读英文原文')
+ links,=page.select('.paper-options')
+ assert page.select_one('.paper-title > .paper-options + h1')
+ assert links.select_one('.paper-kind').get_text(strip=True)==('White paper' if page is en else '白皮书')
+ link,=links.select('a')
+ assert link['href']=='https://arxiv.org/abs/2612.23541'
+ assert link.get_text(strip=True)==('Read on arXiv' if page is en else '在 arXiv 阅读英文原文')
+ assert link.select_one('svg[aria-hidden="true"] .page-turn')
  pdf,=page.select('#reader .header-links a[href="https://arxiv.org/pdf/2612.23541"]')
  assert pdf.get_text(strip=True)==('View PDF' if page is en else '查看 PDF')
  assert page.select_one('.paper-authors + details.story-fold:not([open]) + h2')

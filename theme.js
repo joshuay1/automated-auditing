@@ -1,6 +1,6 @@
 (() => {
   const root = document.documentElement;
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const defaultTheme = root.dataset.theme || 'dark';
   const key = 'automated-auditing-theme';
   let preference = null;
   try {
@@ -9,7 +9,7 @@
   } catch (_) { /* Theme controls still work if storage is unavailable. */ }
 
   function apply() {
-    const theme = preference || (system.matches ? 'dark' : 'light');
+    const theme = preference || defaultTheme;
     root.dataset.theme = theme;
     document.querySelectorAll('[data-toggle-theme]').forEach(button => {
       const chinese = root.lang === 'zh-Hans';
@@ -30,7 +30,6 @@
     });
     apply();
   });
-  system.addEventListener('change', () => { if (!preference) apply(); });
   window.addEventListener('storage', event => {
     if (event.key !== key && event.key !== null) return;
     preference = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;

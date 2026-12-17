@@ -7,6 +7,24 @@ import re,importlib.util,hashlib,json
 ROOT=Path(__file__).resolve().parents[1]
 en=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser');zh=BeautifulSoup((ROOT/'zh.html').read_text(),'html.parser')
 assert zh.html['lang']=='zh-Hans'
+# Validate the static link cards as a crawler would, without running the page scripts.
+for page,lang,locale in [(en,'en','en_US'),(zh,'zh','zh_CN')]:
+ def meta(key):
+  attr='property' if key.startswith('og:') else 'name'
+  tag,=page.select(f'head meta[{attr}="{key}"]')
+  return tag['content']
+ assert meta('og:url')==page.select_one('link[rel="canonical"]')['href']
+ assert meta('og:locale')==locale
+ assert meta('twitter:card')=='summary_large_image'
+ assert meta('description')==meta('og:description')==meta('twitter:description')
+ headline=page.select_one('#cover h1').get_text(strip=True)
+ assert all(headline in meta(k) for k in ('og:title','twitter:title','og:image:alt'))
+ assert meta('og:image:alt')==meta('twitter:image:alt')
+ path=f'assets/share/automated-auditing-{lang}.png'
+ assert meta('og:image')==meta('twitter:image')=='https://automatedauditing.ai/'+path
+ png=(ROOT/path).read_bytes()
+ assert meta('og:image:type')=='image/png' and png.startswith(b'\x89PNG\r\n\x1a\n')
+ assert [int.from_bytes(png[i:i+4],'big') for i in (16,20)]==[int(meta('og:image:'+k)) for k in ('width','height')]==[1200,630]
 # The two intros share timing, image dimensions and a direct path to the paper.
 for page in (en,zh):
  assert page.select_one('#reader') and page.select_one('#bridge a[href="#h.vhnnxsiemctf"]')

@@ -64,3 +64,13 @@ editing the artwork or labels, install Pillow and run
 `python scripts/story-art-zh.py path/to/NotoSansSC.ttf` with the font in
 `i18n/font-provenance.json`. Rebuild and verify the Chinese edition afterward.
 Link to `/#reader` or `/zh.html#reader` to skip the introduction.
+
+## Link previews
+
+The Open Graph and X tags in `index.html` and `zh.html` reference static PNGs in
+`assets/share/`. Edit the English tags in `index.html` and the Chinese overrides
+in `scripts/build-zh.py`. Both images use the last frame of the illustrated cover.
+To change the artwork or typography, install Playwright for Python and Chromium
+and run `python3 scripts/render-share.py`. The normal site build uses the checked-in
+images. Run `python3 scripts/build-zh.py` and `python3 scripts/verify-zh.py`
+to rebuild the Chinese page and check both editions.

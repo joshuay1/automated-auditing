@@ -62,7 +62,27 @@ def main():
     story=json.loads((ROOT/'i18n/story-zh.json').read_text())
     headline = story['labels']['#cover h1']
     s.title.string=f'{headline} | Automated Auditing'
-    s.select_one('meta[name="description"]')['content']=f'{headline}在企业内部持续核查证据，协助独立审计人员核实企业是否履行安全承诺。{subtitle}。'
+    # The English head supplies the card format and dimensions for both editions.
+    description='这份白皮书探讨独立审计人员如何借助 AI 核实前沿人工智能企业是否履行安全承诺。'
+    image='https://automatedauditing.ai/assets/share/automated-auditing-zh.png'
+    alt=f'《{headline}》白皮书封面。审计人员与审计智能体共同核查一份打了勾的文件。'
+    s.select_one('meta[name="description"]')['content']=description
+    for key,value in {
+        'og:site_name':headline,
+        'og:title':f'{headline}：{subtitle}',
+        'og:description':description,
+        'og:url':'https://automatedauditing.ai/zh.html',
+        'og:locale':'zh_CN',
+        'og:locale:alternate':'en_US',
+        'og:image':image,
+        'og:image:alt':alt,
+        'twitter:title':f'{headline} | 白皮书',
+        'twitter:description':description,
+        'twitter:image':image,
+        'twitter:image:alt':alt,
+    }.items():
+        attr='property' if key.startswith('og:') else 'name'
+        s.select_one(f'meta[{attr}="{key}"]')['content']=value
     # Update the existing navigation from stable section anchors.
     for link in s.select('a[data-section]'):
         target=s.find(id=link['data-section'])

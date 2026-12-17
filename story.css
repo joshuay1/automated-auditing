@@ -287,6 +287,12 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
 @media(prefers-reduced-motion:reduce){#explore{transition:none}}
 
 #illustrated{position:relative;width:100vw;left:50%;margin-left:-50vw;scroll-margin:0}
+/* Size the open story to the page width, excluding non-overlay scrollbars. */
+@supports (width:1cqw) and selector(body:has(details[open])){
+ body:has(.story-fold[open]){container-type:inline-size}
+ .story-fold[open] #illustrated{width:100cqw;margin-left:-50cqw}
+ #intro .pic,#cover canvas{max-width:100%}
+}
 
 #illustrated[hidden]{display:none}
 

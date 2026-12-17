@@ -325,13 +325,9 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
 .involve-link:hover,.involve-end a:hover,.feedback-fields summary:hover{color:var(--heading)}
 .involve-end{margin-block:30px 14px}
 #get-involved{
- position:relative;isolation:isolate;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:28px;
- margin-block:clamp(32px,6vw,64px);padding-block:16px;scroll-margin-top:24px;
- font-size:clamp(16px,2vw,18px);line-height:1.55;color:var(--text)
-}
-#get-involved::before{
- content:"";position:absolute;inset:-40px 0 -24px;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse 50% 50% at center,color-mix(in srgb,var(--accent) 8%,transparent),transparent)
+ display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:28px;
+ margin-block:clamp(32px,6vw,64px);padding:clamp(20px,4vw,32px);scroll-margin-top:24px;
+ background:var(--surface);font-size:clamp(16px,2vw,18px);line-height:1.55;color:var(--text)
 }
 /* Indicate the fragment target at the heading, without framing the whole form. */
 #get-involved:focus{outline:none}
@@ -357,7 +353,7 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
 .updates-form textarea{resize:vertical;display:block}
 .updates-form input::placeholder{color:var(--muted);opacity:1}
 .updates-form :is(input,textarea):hover{border-color:var(--heading)}
-.updates-form :is(input,textarea):focus{border-color:var(--reader-mint);background:var(--surface)}
+.updates-form :is(input,textarea):focus{border-color:var(--reader-mint);background:var(--background)}
 .updates-form :focus-visible{outline:2px solid var(--reader-mint);outline-offset:3px}
 .updates-form button{
  min-height:48px;max-width:100%;border:0;border-radius:4px;padding:10px 18px;gap:14px;
@@ -404,7 +400,11 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
  .updates-form button{font-size:18px;gap:9px;padding-inline:12px}
  .feedback-fields:not([open])+button{margin-inline-start:8px}
 }
-@media screen and (max-width:359px){
+@media screen and (max-width:400px){
  .feedback-fields:not([open])+button{grid-area:3/1/4/-1;margin-inline-start:0}
+}
+@media screen and (max-width:359px){
+ #get-involved{padding:16px}
+ .feedback-fields summary:lang(en){font-size:17px;gap:8px}
 }
 @media print{.involve-link,#get-involved,.involve-end{display:none!important}}

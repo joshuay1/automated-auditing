@@ -148,3 +148,28 @@ const chineseReader=document.documentElement.lang==='zh-Hans';
   back.textContent = chineseReader ? '返回作者名单' : 'Back to authors';
   note.append(heading, list, back);
 })();
+
+// Email is only used for updates. Keep any collapsed feedback draft out of a signup.
+(() => {
+  const form = document.querySelector('.updates-form');
+  if (!form) return;
+  const email = form.querySelector('input[type=email]');
+  const feedback = form.querySelector('details');
+  const fields = [...feedback.querySelectorAll('input,textarea')];
+  const button = form.querySelector('button');
+  const subscribe = chineseReader ? '订阅' : 'Subscribe';
+  const send = chineseReader ? '发送反馈' : 'Send feedback';
+  const both = chineseReader ? '发送反馈并订阅' : 'Send feedback and subscribe';
+  function sync() {
+    fields.forEach(field => { field.disabled = !feedback.open; });
+    const hasFeedback = feedback.open && fields.some(field => field.value.trim());
+    email.setCustomValidity(email.value || hasFeedback ? '' : chineseReader
+      ? '请输入电子邮件地址或分享想法。' : 'Enter an email for updates or share your thoughts.');
+    button.textContent = hasFeedback && email.value ? both :
+      feedback.open && !email.value ? send : subscribe;
+  }
+  form.addEventListener('input', sync);
+  feedback.addEventListener('toggle', sync);
+  window.addEventListener('pageshow', sync);
+  sync();
+})();

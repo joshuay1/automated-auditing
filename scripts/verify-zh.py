@@ -39,14 +39,15 @@ for page in (en,zh):
  form,=signup.select('form')
  assert form['method']=='post' and form['action'].startswith('https://docs.google.com/forms/d/e/') and form['action'].endswith('/formResponse')
  assert form['action']==en.select_one('#get-involved form')['action']
- email,=form.select('input')
- assert email['name']=='emailAddress' and email['type']=='email' and email.has_attr('required')
- assert form.select_one('label')['for']==email['id']
- assert form.select_one('button[type="submit"]').get_text(strip=True)==('Subscribe' if page is en else '订阅')
- assert not page.select('#get-involved a[href^="mailto:"], .involve-end a[href^="mailto:"]')
- feedback,=signup.select('a.feedback-link')
- assert feedback['href'].startswith('https://docs.google.com/forms/d/e/') and feedback['href'].endswith('/viewform')
- assert page.select_one('.involve-end a.feedback-link')['href']==feedback['href']==en.select_one('#get-involved .feedback-link')['href']
+ fields=form.select('input,textarea')
+ assert len(fields)==len({field['name'] for field in fields})==6
+ assert not form.select('[required]') and len(form.select('button[type="submit"]'))==1
+ assert {field['id'] for field in fields}=={label['for'] for label in form.select('label')}
+ assert form.select_one('input[type="email"]')['name']=='entry.2021744972'
+ assert len(form.select('details:not([open]) :is(input,textarea)'))==5
+ assert {field['id']:field['name'] for field in fields}=={field['id']:field['name'] for field in en.select('#get-involved form :is(input,textarea)')}
+ assert page.select_one('.involve-end a[href="#get-involved"]')
+ assert not page.select('#get-involved a, .involve-end a[href^="mailto:"]')
  assert signup.select_one('#involve-heading').get_text(strip=True)==('Stay in the loop' if page is en else '订阅研究动态')
  assert link['href']=='https://arxiv.org/abs/2612.23541'
  assert link.get_text(strip=True)==('Read on arXiv' if page is en else '在 arXiv 阅读英文原文')

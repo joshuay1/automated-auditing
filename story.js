@@ -291,6 +291,88 @@ function paintPalette(c){
  }
  c.putImageData(image,0,0);
 }
+// An open book echoes the horizon, with a ribbon and light travelling along the pages.
+const paper=document.querySelector('.paper-options');
+const book=paper.querySelector('canvas');
+const ink=book?.getContext('2d');
+const arxivLink=paper.querySelector('.paper-arxiv');
+const pdfLink=paper.querySelector('.paper-pdf');
+let bookTimer,bookVisible=false;
+function drawBook(){
+ clearTimeout(bookTimer);
+ if(!bookVisible||document.hidden||!ink)return;
+ const w=Math.round(paper.clientWidth/2),h=Math.round(paper.clientHeight/2),mid=Math.floor(w/2);
+ if(book.width!==w)book.width=w;
+ if(book.height!==h)book.height=h;
+ ink.clearRect(0,0,w,h);
+ const tick=reduced.matches?0:Math.floor(performance.now()/135);
+ const [mint,blue,gold,white,dust,shade]=light()?
+  ['#08664e','#376ea4','#ac5a16','#624118','#7d9ca6','#9fc8c0']:
+  ['#83f4c1','#91caff','#ffcc78','#fff6df','#42607b','#28665e'];
+ function dot(x,y,c,a=1,dx=1,dy=1){
+  ink.globalAlpha=a;ink.fillStyle=c;ink.fillRect(x,y,dx,dy);
+ }
+ const span=Math.min(134,Math.max(1,Math.floor(w*.385))),base=h-14;
+ const clear=arxivLink.offsetWidth/4+5,lower=pdfLink.offsetWidth/4+2;
+ const labelBottom=arxivLink.offsetHeight/2+2;
+ for(const [u,v,d,p] of stars.slice(0,Math.ceil(w*.31))){
+  const x=Math.floor(u*w),y=Math.floor(v*(h-20))+2;
+  if(Math.abs(x-mid)<(y<labelBottom?clear:lower))continue;
+  dot(x,y,(tick+Math.floor(p*55))%55<4?mint:dust,.37+d*.63);
+ }
+ for(const [i,u] of [.065,.19,.29,.69,.81,.935].entries()){
+  const x=Math.round(w*u),y=[23,9,30,31,12,25][i];
+  if(Math.abs(x-mid)<(y<labelBottom?clear:lower))continue;
+  const hue=[gold,mint,blue][i%3],size=(tick+11*i)%37<5?2:1;
+  dot(x-size,y,hue,.8,2*size+1);dot(x,y-size,hue,.8,1,2*size+1);dot(x,y,white);
+ }
+ // Each leaf curves toward the spine. The cover extends past the page edges.
+ for(let x=0;x<=span+9;x++){
+  const u=Math.min(1,x/span);
+  const y=base-Math.round(14*(2*u-u*u)-4*u**5);
+  const bottom=base+9-Math.round(9*(2*u-u*u));
+  for(const sign of [-1,1]){
+   const px=mid+sign*x;
+   dot(px,bottom,blue,.72,1,2);
+   if(x>span+7)continue;
+   dot(px,y+2,shade,.36,1,bottom-y-2);
+   for(let k=1;k<=3;k++){
+    if(x<=span+k*2)dot(px,y+2*k+Math.round(k*u),k===1?mint:blue,.6-k*.1);
+   }
+   if(x>span)continue;
+   const shine=(tick+sign*13)%54/40;
+   const lit=!reduced.matches&&Math.abs(u-shine)<.05;
+   dot(px,y,x<4||lit?white:u<.65?mint:blue);
+   dot(px,y+1,mint,.54);
+  }
+ }
+ // The edge of a leaf rises from the right and settles on the left.
+ const phase=tick%58;
+ if(phase>0&&phase<14){
+  const angle=Math.PI*phase/14,extent=Math.round(span*Math.cos(angle));
+  const length=Math.abs(extent),rise=Math.sin(angle);
+  if(!length)dot(mid,base-13,white,.85,1,13);
+  for(let i=1;i<=length;i++){
+   const u=i/length,px=mid+i*Math.sign(extent);
+   const rest=14*(2*u-u*u)-4*u**5;
+   const lift=13*u+5*Math.sin(Math.PI*u);
+   const edge=base-Math.round(rest*(1-rise)+rise*lift);
+   dot(px,edge,blue,.18,1,Math.max(1,base-edge));
+   dot(px,edge,phase<7?white:mint,.9);
+  }
+ }
+ // A split gold bookmark on the right-hand page.
+ const tag=Math.round(span*.61);
+ for(let x=0;x<9;x++){
+  const px=mid+tag+x,top=base-11;
+  dot(px,top,x<2?white:gold,1,1,17-Math.min(x,8-x));
+ }
+ dot(mid-3,base+8,mint,1,7,2);
+ if(!reduced.matches)bookTimer=setTimeout(drawBook,135);
+}
+new IntersectionObserver(([entry])=>{bookVisible=entry.isIntersecting;drawBook()}).observe(paper);
+new ResizeObserver(drawBook).observe(paper);
+document.addEventListener('visibilitychange',drawBook);
 // Draw a shallow version of the ending's stepped sunrise at the reader's width.
 const horizon=startStory.querySelector('canvas');
 const brush=horizon.getContext('2d');
@@ -344,7 +426,7 @@ new IntersectionObserver(([entry])=>{nearby=entry.isIntersecting;sunrise()}).obs
 new ResizeObserver(sunrise).observe(startStory);
 document.addEventListener('visibilitychange',sunrise);
 new MutationObserver(()=>{
- sunrise();shown='';
+ drawBook();sunrise();shown='';
  if(ready&&fold.open){scene=-1;schedule()}
 }).observe(document.documentElement,{attributeFilter:['data-theme']});
 
@@ -438,7 +520,7 @@ $('advance').onclick=()=>{
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',measure,{passive:true});
 addEventListener('pageshow',measure);
-reduced.addEventListener('change',()=>{sunrise();scene=-1;measure()});
+reduced.addEventListener('change',()=>{drawBook();sunrise();scene=-1;measure()});
 document.fonts.ready.then(measure);
 measure();
 // Wait for the sheets to load. Decoding every large frame sheet at once can

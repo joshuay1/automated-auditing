@@ -48,7 +48,9 @@ for page in (en,zh):
  assert {field['id']:field['name'] for field in fields}=={field['id']:field['name'] for field in en.select('#get-involved form :is(input,textarea)')}
  assert page.select_one('.involve-end a[href="#get-involved"]')
  assert not page.select('#get-involved a, .involve-end a[href^="mailto:"]')
- assert signup.select_one('#involve-heading').get_text(strip=True)==('Stay in the loop' if page is en else '订阅研究动态')
+ involved='Stay involved' if page is en else '参与交流'
+ assert signup.select_one('#involve-heading').get_text(strip=True)==involved
+ assert all(a.get_text(strip=True).strip('↓↑')==involved for a in page.select('a[href="#get-involved"]'))
  assert link['href']=='https://arxiv.org/abs/2612.23541'
  assert link.get_text(strip=True)==('Read on arXiv' if page is en else '在 arXiv 阅读英文原文')
  assert link.select_one('svg[aria-hidden="true"] .page-turn')
@@ -57,7 +59,17 @@ for page in (en,zh):
  assert page.select_one('.paper-authors + details.story-fold:not([open]) + h2')
  assert page.select_one('.story-fold > summary#explore + #illustrated')
  assert len(page.select('#still-story img'))==16
- assert all((ROOT/img['src']).is_file() for img in page.select('#still-story img'))
+ stills=page.select('#still-story img')
+ for img in stills:
+  path,_,version=img['src'].partition('?v=')
+  assert (ROOT/path).is_file(),path
+  if version:assert version==hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
+ names=[span.get_text() for span in page.select('#orgs span')]
+ assert names[:7]==['MIT','Oxford AIGI','Anthropic','OpenAI','AVERI','Redwood Research','Caesura Research']
+ assert stills[1]['alt'].splitlines()==[page.select_one('#credits h2').get_text(),*names]
+ assert stills[4]['alt']==page.select_one('#question').get_text()+' '+page.select('#words p')[2].get_text()
+ assert stills[6]['alt']==page.select('#words p')[4].get_text()
+ assert stills[-1]['alt']==' '.join(p.get_text() for p in page.select('#bridge p'))
  assert not page.select_one('#contents[open]')
  assert len(page.select('#words p'))==11
  assert page.select_one('#intro .story-language')['hreflang']!=page.html['lang']

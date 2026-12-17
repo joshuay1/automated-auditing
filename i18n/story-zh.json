@@ -2,21 +2,22 @@
   "labels": {
     "#cover h1": "审计智能体",
     "#cover p": "用 AI 加强对前沿人工智能企业的独立监督",
-    "#credits h2": "作者所属机构",
+    "#credits h2": "参与撰写的研究人员来自",
     "#proposal h2": "我们提出<em>审计智能体</em>",
     "#verification h2": "<em>审计智能体</em>能核实什么？",
     "#opening": "AI 企业正在用 AI 开发下一代模型。",
     "#question": "独立监督能跟上吗？",
-    "#bridge p:first-child": "让<strong>独立监督</strong>跟上 AI 发展的脚步，也让各国更有信心携手合作。",
-    "#bridge p+p": "我们正在开发审计智能体，测试它们在受到干扰时能否可靠地工作。",
+    "#bridge p:nth-of-type(1)": "即使彼此缺乏信任，<strong>相互竞争的 AI 企业</strong>也可以请独立审计人员核实双方是否遵守约定，无需向对方提供原始日志。",
+    "#bridge p:nth-of-type(2)": "我们希望<strong>独立审计</strong>能跟上前沿 AI 的发展速度，为公众提供可靠的证据，说明企业如何开发模型。",
+    "#bridge p:nth-of-type(3)": "我们正在开发审计智能体，测试它们抵御操纵的能力。",
     "#advance span": "向下滚动"
   },
   "captions": [
     "AI 企业正用<em>智能体</em>开发新模型。",
     "智能体写代码、做实验，留下<span class=\"gold\">海量记录。</span>",
-    "仅是<span class=\"gold\">智能体运行轨迹</span>中的工具调用和推理记录，审计人员就很难看完。",
+    "审计人员面对的记录越来越多，也越来越复杂，比如<span class=\"gold\">多个智能体协同工作时留下的运行轨迹。</span>",
     "再加上团队消息、GPU 日志和审批记录，<span class=\"gold\">关键线索</span>很容易被淹没。",
-    "安全测试通过了。<span class=\"gold\">测的是哪个版本？</span>",
+    "如果公开证据会泄露<span class=\"gold\">个人信息或专有源代码</span>，有些承诺就很难核实。",
     "<em>审计智能体</em>在企业内部持续运行，由<span class=\"gold\">独立审计人员</span>决定查什么。",
     "每次发布前，它都会<span class=\"coral\">标出缺失的测试结果</span>，交由人工复核。",
     "原始日志留在企业内部。审计智能体在分享证据前<em>隐去敏感信息。</em>",
@@ -36,15 +37,15 @@
     "查看示例",
     "继续"
   ],
-  "alt": "两个 AI 智能体共同开发模型，留下大量运行轨迹。工具调用、测试结果和推理记录与团队消息、代码变更、GPU 计算任务记录和审批文件交织在一起。独立审计人员想查明哪个版本通过了测试，便让企业内部的审计智能体逐一核查。审计智能体发现第三版缺少测试结果，提醒审计人员跟进，同时继续核查第四版。它在报告中隐去姓名，保留测试结果缺失这一信息。原始日志留在企业内部。随后，审计人员与审计智能体共同核对测试版本与发布版本是否一致、训练是否遵守了承诺的规则，以及两国的训练算力是否超出约定上限。",
+  "alt": "两个 AI 智能体共同开发模型，留下大量运行轨迹。工具调用、测试结果和推理记录与团队消息、代码变更、GPU 计算任务记录和审批文件交织在一起。原始日志中包含个人姓名和专有源代码。一把锁将这些记录留在企业内部。独立审计人员让企业内部的审计智能体核查每次发布的测试记录。审计智能体发现第三版缺少测试结果，提醒审计人员跟进，同时继续核查第四版。它在报告中隐去姓名，保留测试结果缺失这一信息。原始日志留在企业内部。随后，审计人员与审计智能体共同核对测试版本与发布版本是否一致、训练是否遵守了承诺的规则，以及两国的训练算力是否超出约定上限。",
   "stillAlt": [
     "审计智能体\n\n用 AI 加强对前沿人工智能企业的独立监督",
-    "作者所属机构\nMIT\nOxford AIGI\nAVERI\nOpenAI\nAnthropic\nCaesura Research\nHugging Face\nETH Zurich\nHillproof\nOpenMined\nLucid Computing\nRedwood Research\nArcadia Impact\nFormation Research\nApertus\nCIP\nCornell\nEssex\nGovAI\nIAPS\nJohns Hopkins\nOxford\nSASH\nSPEC\nSTABL\nStanford\nYale",
+    "参与撰写的研究人员来自\nMIT\nOxford AIGI\nAnthropic\nOpenAI\nAVERI\nRedwood Research\nCaesura Research\nETH Zurich\nOpenMined\nLucid Computing\nCIP\nGovAI\nHugging Face\nApertus\nFormation Research\nArcadia Impact\nCornell\nEssex\nIAPS\nJohns Hopkins\nOxford\nSASH\nSPEC\nStanford\nYale\nHillproof\nSTABL",
     "AI 企业正用智能体开发新模型。",
     "智能体写代码、做实验，留下海量记录。",
-    "独立监督能跟上吗？ 仅是智能体运行轨迹中的工具调用和推理记录，审计人员就很难看完。",
+    "独立监督能跟上吗？ 审计人员面对的记录越来越多，也越来越复杂，比如多个智能体协同工作时留下的运行轨迹。",
     "再加上团队消息、GPU 日志和审批记录，关键线索很容易被淹没。",
-    "安全测试通过了。测的是哪个版本？",
+    "如果公开证据会泄露个人信息或专有源代码，有些承诺就很难核实。",
     "我们提出\n审计智能体",
     "审计智能体在企业内部持续运行，由独立审计人员决定查什么。",
     "每次发布前，它都会标出缺失的测试结果，交由人工复核。",
@@ -53,6 +54,6 @@
     "发布的版本做过承诺的每一项安全测试吗？",
     "训练模型时，企业遵守了承诺的规则吗？",
     "两国企业都遵守了约定的训练算力上限吗？",
-    "我们希望独立审计人员能更频繁地核实更多承诺。 我们正在开发审计智能体，测试它们抵御操纵的能力。"
+    "即使彼此缺乏信任，相互竞争的 AI 企业也可以请独立审计人员核实双方是否遵守约定，无需向对方提供原始日志。 我们希望独立审计能跟上前沿 AI 的发展速度，为公众提供可靠的证据，说明企业如何开发模型。 我们正在开发审计智能体，测试它们抵御操纵的能力。"
   ]
 }

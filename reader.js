@@ -146,7 +146,7 @@ const chineseReader=document.documentElement.lang==='zh-Hans';
   }
 
   const heading = document.createElement('h3');
-  heading.textContent = chineseReader ? '作者所属机构' : 'Author affiliations';
+  heading.textContent = chineseReader ? '作者及所属机构' : 'Authors and affiliations';
   const back = document.createElement('a');
   back.href = '#ref-1';
   back.textContent = chineseReader ? '返回作者名单' : 'Back to authors';

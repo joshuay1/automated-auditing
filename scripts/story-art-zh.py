@@ -61,6 +61,43 @@ def report(i):
         t=min(1,max(0,(i-36)/24))
         record(78+round(168*t*t*(3-2*t)),True)
 
+def smooth(t):
+    t=max(0,min(1,t))
+    return t*t*(3-2*t)
+
+@lru_cache(None)
+def last_scale_frame():
+    with Image.open(out/'scale.png') as sheet:
+        return sheet.crop((9*308,6*156,10*308,7*156)).convert('RGB')
+
+def confidential_log(i):
+    # The previous scene contracts into an internal log behind the locked gate.
+    if i<18:
+        t=smooth(i/20)
+        size=(round(308-186*t),round(156-77*t))
+        tile.paste(last_scale_frame().resize(size,Image.Resampling.NEAREST),(round(12*t),round(20*t)))
+    if i>=12:
+        offset=round(round(120*(1-smooth((i-12)/13)))/3)
+        wipe(12,124,307,155)
+        label(87,132+offset,'公司内部',blue)
+        label(246,132+offset,'审计人员',gold)
+    if i>=18:
+        y=round(12*(1-smooth((i-18)/12)))
+        draw.rectangle((12,22+y,134,40+y),fill='#0d1e31')
+        label(74,31+y,'内部日志',blue)
+    if i>=21:
+        y=16+round(9*(1-smooth((i-21)/9)))
+        wipe(196,y+1,298,y+24)
+        label(247,y+13,'核实承诺',gold)
+    if i>=24:
+        y=round(12*(1-smooth((i-18)/12)))
+        wipe(40,46+y,133,66+y)
+        label(66,55+y,'姓名',gold)
+        label(105,55+y,'小林',cream)
+    if i>=31:
+        wipe(39,72,133,94)
+        label(85,82,'源代码',purple)
+
 def translate(n,i):
     if n in ('model','agent'):
         model()
@@ -83,17 +120,7 @@ def translate(n,i):
         if 14<=i<21:wipe(246,118,292,128)
         if i>=12:sources(i)
     if n=='evidence':
-        if i<=16:
-            a=max(0,min(1,(16-i)/10))
-            for y,s,c in [(21,'团队消息',mint),(58,'代码',blue),(96,'GPU 任务',purple),(133,'审批',gold)]:
-                wipe(230,y-8,307,y+7)
-                label(271,y,s,c,13,a)
-        if i>=49:
-            a=(i-49)/12
-            wipe(32,6,145,21);label(85,13,'测试通过',mint,13,a)
-            wipe(191,28,300,45);label(246,36,'哪个版本？',gold,13,a)
-            wipe(38,125,300,145)
-            label(87,132,'公司内部',blue,13,a);label(252,132,'审计人员',gold,13,a)
+        confidential_log(i)
     if n in ('version','investigation','privacy'):
         wipe(15,125,307,145)
         label(87,132,'公司内部',blue);label(246,132,'审计人员',gold)

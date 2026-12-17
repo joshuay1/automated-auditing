@@ -57,7 +57,7 @@ const frames=[
   ],
   [
     70,
-    "motion/story/evidence.png?v=4f7f2df279c3"
+    "motion/story/evidence.png?v=8ecfb7e1c2c5"
   ],
   [
     100,
@@ -254,7 +254,8 @@ const captionFor=i=>i<7?i-2:i<11?i-3:i-4;
 function frameTime(i){
  if(i===0)return 1900;
  if(i===2)return 650;
- if(i>2&&i<7)return 420;
+ if(i===6)return 1320;
+ if(i>2&&i<6)return 420;
  if(i===8||i===9)return 2050;
  if(i===10)return 1800;
  return 1650;
@@ -355,7 +356,7 @@ function animate(now){
  const duration=frameTime(scene);
  // Let a continuing swipe finish the illustration before the next scene.
  const distance=Math.abs(position(scrollY)-entry);
- const t=played=reduced.matches?1:Math.max(played,clamp((now-start)/duration),scene>=8?smooth(distance/.73):0);
+ const t=played=reduced.matches?1:Math.max(played,clamp((now-start)/duration),scene>=6?smooth(distance/.73):0);
  const index=captionFor(scene);
  const reverse=scene>=2&&scene<6&&from===scene+1;
  const clip=scene===0?{count:60,sheet:titleFilm}:reels[index+(reverse?1:0)];

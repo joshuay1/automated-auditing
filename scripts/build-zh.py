@@ -113,7 +113,8 @@ def main():
     fold.select_one('.fold-up').string='收起动画'
     illustrated.select_one('.static-back').string='跳至白皮书 ↓'
     for img,alt in zip(illustrated.select('#still-story img'),story['stillAlt'],strict=True):
-        img['src']=img['src'].replace('/en/','/zh/')
+        src=img['src'].split('?')[0].replace('/en/','/zh/')
+        img['src']=src+'?v='+hashlib.sha256((ROOT/src).read_bytes()).hexdigest()[:12] if '?' in img['src'] else src
         img['alt']=alt
     for selector,text in story['labels'].items():
         node=s.select_one(selector)

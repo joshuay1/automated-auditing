@@ -265,7 +265,10 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
 #illustrated #stage h2,#illustrated #cover h1{border:0;padding:0;text-align:center}
 #illustrated #stage h2:before,#illustrated #stage h2:after{content:none}
 #illustrated #bridge p{color:#fff6df}
-@media(max-width:520px){#paper .paper-title .title-prefix{font-size:clamp(1.55rem,7.85vw,2.55rem)}}
+@media screen and (max-width:650px){
+ body #paper .paper-title h1{max-width:none;text-wrap:balance}
+ #paper .paper-title .title-prefix{font-size:clamp(2.25rem,14vw,3.75rem);font-weight:800;line-height:1.03}
+}
 @media print{#explore,.paper-options,#illustrated{display:none!important}}
 
 #still-story img{width:100%;height:auto;display:block}

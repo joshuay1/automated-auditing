@@ -36,11 +36,18 @@ for page in (en,zh):
  link,=links.select('a.paper-arxiv')
  assert links.select_one('a[href="#get-involved"]')
  signup,=page.select('article .summary-list + #get-involved')
- assert signup.select_one('a.join-list')['href'].split('?')[0]=='mailto:'+signup.select_one('.join-address span').get_text(strip=True)
- form,=signup.select('a.collaborate')
- assert form['href'].startswith('https://docs.google.com/forms/d/e/') and form['href'].endswith('/viewform')
- assert page.select_one('.involve-end a[target="_blank"]')['href']==form['href']
- assert signup.select_one('#involve-heading').get_text(strip=True)==('Get involved' if page is en else '参与项目')
+ form,=signup.select('form')
+ assert form['method']=='post' and form['action'].startswith('https://docs.google.com/forms/d/e/') and form['action'].endswith('/formResponse')
+ assert form['action']==en.select_one('#get-involved form')['action']
+ email,=form.select('input')
+ assert email['name']=='emailAddress' and email['type']=='email' and email.has_attr('required')
+ assert form.select_one('label')['for']==email['id']
+ assert form.select_one('button[type="submit"]').get_text(strip=True)==('Subscribe' if page is en else '订阅')
+ assert not page.select('#get-involved a[href^="mailto:"], .involve-end a[href^="mailto:"]')
+ feedback,=signup.select('a.feedback-link')
+ assert feedback['href'].startswith('https://docs.google.com/forms/d/e/') and feedback['href'].endswith('/viewform')
+ assert page.select_one('.involve-end a.feedback-link')['href']==feedback['href']==en.select_one('#get-involved .feedback-link')['href']
+ assert signup.select_one('#involve-heading').get_text(strip=True)==('Stay in the loop' if page is en else '订阅研究动态')
  assert link['href']=='https://arxiv.org/abs/2612.23541'
  assert link.get_text(strip=True)==('Read on arXiv' if page is en else '在 arXiv 阅读英文原文')
  assert link.select_one('svg[aria-hidden="true"] .page-turn')

@@ -795,7 +795,7 @@ verify?" decoding="async" height="1520" loading="lazy" src="motion/stills/en/12.
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p><strong>A competitor FAIC&#x27;s model</strong>: this offers comparable capability from a different developer, although errors can correlate across developers (<a href="https://proceedings.mlr.press/v267/goel25b.html">Goel et al., 2025</a>). An audit would need to host the model while keeping records of the audit hidden from the competitor, such as through using a third-party cloud service or a protected environment.
 </p></div>
-<div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p><strong>An open-weight model</strong>: this gives the auditor the most control over how the model runs, and can be openly red-teamed and evaluated by different parties. We would be concerned about cases in which there is a large capability gap with frontier models.
+<div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p><strong>An open-weight model</strong>: this gives the auditor the most control over how the model runs, and can be openly red-teamed and evaluated by different parties. Choosing a model from a different training lineage may reduce the risk of shared blind spots, though a large capability gap with frontier models remains a concern.
 </p></div>
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">●</span><p><strong>Model ensembles or monitoring setups:</strong> this is our top recommendation, as this provides the most independence and diversity while maintaining capability levels. However, this setup may be impractical for early audits. In model ensembles, models can investigate the same records separately, review each other&#x27;s findings, or divide planning from evidence retrieval, which can improve robustness and spread dependence across developers. Nevertheless, correlated errors across models can substantially limit the benefits of ensembling model judgements (<a href="https://arxiv.org/abs/2605.29800">Kohli, 2026</a>).
 </p></div>
@@ -844,6 +844,8 @@ verify?" decoding="async" height="1520" loading="lazy" src="motion/stills/en/12.
 <div class="list-item level-0" role="listitem"><span class="list-marker" aria-hidden="true">•</span><p><strong>Incidents and response:</strong> reconstruct a past incident from logs, tickets and messages, and check whether it was reported as required, as in the examples in Section 3.
 </p></div>
 </div>
+<p>Open-weight model releases could provide a particularly useful setting for early pilots. For example, an independent auditor could verify whether the released weights correspond to those used in the developer’s reported safety evaluations. A model hosting platform such as the Hugging Face Hub could facilitate the audit and publish the auditor’s signed findings.
+</p>
 <p>Before each pilot starts, the parties should agree what success looks like:
 </p>
 <div role="list" class="list-group">

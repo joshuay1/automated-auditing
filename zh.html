@@ -540,7 +540,7 @@ Yale" decoding="async" height="1520" loading="lazy" src="motion/stills/zh/02.png
 <div class="list-group" role="list">
 <div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>被审计 FAIC 自身的模型</strong>：能力可能相对较强，但独立性最低。它可能与产生活动轨迹的模型共享失效模式，而且模型可能偏好与自身相似的输出（<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/7f1f0218e45f5414c79c0679633e47bc-Abstract-Conference.html">Panickssery et al., 2024</a>）。</p></div>
 <div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>竞争 FAIC 的模型</strong>：来自不同开发者，能力相当，但不同开发者模型之间的错误仍可能相关（<a href="https://proceedings.mlr.press/v267/goel25b.html">Goel et al., 2025</a>）。审计需在托管该模型的同时，让竞争者无法看到审计记录，例如使用第三方云服务或受保护环境。</p></div>
-<div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>开放权重模型</strong>：审计方对模型运行方式拥有最大控制权，不同主体也可公开开展红队测试和评估。我们担心的是，它与前沿模型之间可能存在很大的能力差距。</p></div>
+<div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>开放权重模型</strong>：审计方对模型运行方式拥有最大控制权，不同主体也可公开开展红队测试和评估。如果审计智能体所用的模型与受审计模型来自不同的训练谱系，两者出现相同盲点的风险可能较低。但我们仍担心，审计所用模型与前沿模型之间的能力差距可能过大。</p></div>
 <div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>模型集成（model ensembles）或监测配置：</strong>我们认为，这一方向有望在保留使用高能力模型机会的同时，减少对任一开发者的依赖。但早期审计可能难以采用。模型集成可让不同模型分别调查同一组记录、复核彼此的结果，或将规划与证据检索分开，从而提高稳健性，并分散对不同开发者的依赖。然而，模型间的相关错误会显著限制汇总模型判断所带来的益处（<a href="https://arxiv.org/abs/2605.29800">Kohli, 2026</a>）。</p></div>
 </div>
 <h4 id="h.9uowqkbf2xxp" tabindex="-1">3.5.2 报告义务与发布前审查</h4>
@@ -565,6 +565,7 @@ Yale" decoding="async" height="1520" loading="lazy" src="motion/stills/zh/02.png
 <div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>防护措施与对齐：</strong>使用受限证据核查部署是否满足 FAIC 的审批要求，并确保其他人仍能核验相关结果。</p></div>
 <div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>事件与响应：</strong>在 FAIC 报告网络安全事件后，试点审计可依据日志、工单和消息还原事件，核查是否按要求报告。</p></div>
 </div>
+<p>开放权重模型的发布环节可能尤其适合开展早期试点审计。例如，独立审计方可核查公开发布的模型权重是否与开发者所报告的安全评估中使用的权重一致。Hugging Face Hub 等模型托管服务可协助开展审计，并公布由审计方签署的审计结果。</p>
 <p>我们还为未来的试点审计设定了衡量成效的指标。</p>
 <div class="list-group" role="list">
 <div class="list-item level-0" role="listitem"><span aria-hidden="true" class="list-marker">•</span><p><strong>审计质量：</strong>审计智能体能否得出证据支持的结论，发现后果重大的错误与遗漏，并识别证据不足的情况？独立复核者能否发现并纠正其错误？</p></div>

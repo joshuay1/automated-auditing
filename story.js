@@ -312,31 +312,32 @@ function drawBook(){
  function dot(x,y,c,a=1,dx=1,dy=1){
   ink.globalAlpha=a;ink.fillStyle=c;ink.fillRect(x,y,dx,dy);
  }
- const span=Math.min(134,Math.max(1,Math.floor(w*.385))),base=h-14;
- const clear=arxivLink.offsetWidth/4+5,lower=pdfLink.offsetWidth/4+2;
- const labelBottom=arxivLink.offsetHeight/2+2;
- for(const [u,v,d,p] of stars.slice(0,Math.ceil(w*.31))){
-  const x=Math.floor(u*w),y=Math.floor(v*(h-20))+2;
-  if(Math.abs(x-mid)<(y<labelBottom?clear:lower))continue;
+ const span=Math.min(104,Math.max(1,Math.floor(w*.36))),base=h-9;
+ // Leave the whole row clear, including the space between the two targets.
+ const left=arxivLink.offsetLeft/2-5,right=(pdfLink.offsetLeft+pdfLink.offsetWidth)/2+5;
+ for(const [u,v,d,p] of stars.slice(0,Math.ceil(w*.22))){
+  const x=Math.floor(u*w),y=Math.floor(v*(h-12))+2;
+  if(x>left&&x<right)continue;
   dot(x,y,(tick+Math.floor(p*55))%55<4?mint:dust,.37+d*.63);
  }
- for(const [i,u] of [.065,.19,.29,.69,.81,.935].entries()){
-  const x=Math.round(w*u),y=[23,9,30,31,12,25][i];
-  if(Math.abs(x-mid)<(y<labelBottom?clear:lower))continue;
+ for(const [i,u] of [.035,.13,.21,.79,.87,.965].entries()){
+  const x=Math.round(w*u),y=[15,7,18,6,17,10][i];
+  if(x>left&&x<right)continue;
   const hue=[gold,mint,blue][i%3],size=(tick+11*i)%37<5?2:1;
   dot(x-size,y,hue,.8,2*size+1);dot(x,y-size,hue,.8,1,2*size+1);dot(x,y,white);
  }
+ const curve=u=>9*(2*u-u*u)-3*u**5;
  // Each leaf curves toward the spine. The cover extends past the page edges.
  for(let x=0;x<=span+9;x++){
   const u=Math.min(1,x/span);
-  const y=base-Math.round(14*(2*u-u*u)-4*u**5);
-  const bottom=base+9-Math.round(9*(2*u-u*u));
+  const y=base-Math.round(curve(u));
+  const bottom=base+6-Math.round(6*(2*u-u*u));
   for(const sign of [-1,1]){
    const px=mid+sign*x;
    dot(px,bottom,blue,.72,1,2);
    if(x>span+7)continue;
    dot(px,y+2,shade,.36,1,bottom-y-2);
-   for(let k=1;k<=3;k++){
+   for(let k=1;k<=2;k++){
     if(x<=span+k*2)dot(px,y+2*k+Math.round(k*u),k===1?mint:blue,.6-k*.1);
    }
    if(x>span)continue;
@@ -351,11 +352,11 @@ function drawBook(){
  if(phase>0&&phase<14){
   const angle=Math.PI*phase/14,extent=Math.round(span*Math.cos(angle));
   const length=Math.abs(extent),rise=Math.sin(angle);
-  if(!length)dot(mid,base-13,white,.85,1,13);
+  if(!length)dot(mid,base-8,white,.85,1,8);
   for(let i=1;i<=length;i++){
    const u=i/length,px=mid+i*Math.sign(extent);
-   const rest=14*(2*u-u*u)-4*u**5;
-   const lift=13*u+5*Math.sin(Math.PI*u);
+   const rest=curve(u);
+   const lift=8*u+3*Math.sin(Math.PI*u);
    const edge=base-Math.round(rest*(1-rise)+rise*lift);
    dot(px,edge,blue,.18,1,Math.max(1,base-edge));
    dot(px,edge,phase<7?white:mint,.9);
@@ -363,11 +364,11 @@ function drawBook(){
  }
  // A split gold bookmark on the right-hand page.
  const tag=Math.round(span*.61);
- for(let x=0;x<9;x++){
-  const px=mid+tag+x,top=base-11;
-  dot(px,top,x<2?white:gold,1,1,17-Math.min(x,8-x));
+ for(let x=0;x<7;x++){
+  const px=mid+tag+x,top=base-7;
+  dot(px,top,x<2?white:gold,1,1,12-Math.min(x,6-x));
  }
- dot(mid-3,base+8,mint,1,7,2);
+ dot(mid-2,base+6,mint,1,5,2);
  if(!reduced.matches)bookTimer=setTimeout(drawBook,135);
 }
 new IntersectionObserver(([entry])=>{bookVisible=entry.isIntersecting;drawBook()}).observe(paper);

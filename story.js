@@ -296,7 +296,6 @@ const paper=document.querySelector('.paper-options');
 const book=paper.querySelector('canvas');
 const ink=book?.getContext('2d');
 const arxivLink=paper.querySelector('.paper-arxiv');
-const pdfLink=paper.querySelector('.paper-pdf');
 let bookTimer,bookVisible=false;
 function drawBook(){
  clearTimeout(bookTimer);
@@ -313,8 +312,8 @@ function drawBook(){
   ink.globalAlpha=a;ink.fillStyle=c;ink.fillRect(x,y,dx,dy);
  }
  const span=Math.min(104,Math.max(1,Math.floor(w*.36))),base=h-9;
- // Leave the whole row clear, including the space between the two targets.
- const left=arxivLink.offsetLeft/2-5,right=(pdfLink.offsetLeft+pdfLink.offsetWidth)/2+5;
+ // Leave a clear margin around the centered arXiv link.
+ const left=arxivLink.offsetLeft/2-5,right=(arxivLink.offsetLeft+arxivLink.offsetWidth)/2+5;
  for(const [u,v,d,p] of stars.slice(0,Math.ceil(w*.22))){
   const x=Math.floor(u*w),y=Math.floor(v*(h-12))+2;
   if(x>left&&x<right)continue;

@@ -172,7 +172,11 @@
   #reader{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:0;padding-block:14px 8px}
   #reader .wordmark,#reader .header-links{grid-row:1;z-index:1;min-height:44px}
   #reader .wordmark{grid-column:1}
-  #reader .header-links{grid-column:3;flex-wrap:nowrap}
+  #reader .header-links{grid-column:3;flex-wrap:nowrap;gap:clamp(8px,5vw - 8px,28px)}
+  #reader .theme-switch button{padding-inline:0;min-height:44px}
+  #reader .language-switch a:only-child{min-width:44px;justify-content:center}
+  .paper-pdf{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.8125rem;font-weight:600;white-space:nowrap}
+  .paper-pdf:is(:hover,:focus-visible){color:var(--heading);text-decoration:underline;text-underline-offset:4px}
   .reading-layout{display:block;margin-inline:auto;padding:0;--reading-area:min(760px,calc(100vw - 2 * var(--page-gutter)))}
   .reading-layout main{padding-top:clamp(24px,4.5vh,50px)}
   #contents{grid-row:1;grid-column:1/-1;min-width:0}
@@ -191,6 +195,7 @@
   #contents .toc-list li:nth-child(9){break-before:column}
 }
 @media screen and (max-width:650px){
+  .paper-pdf{font-size:.75rem}
   #contents .toc-list{columns:1}
   #contents .toc-list li:nth-child(9){break-before:auto}
   #contents .toc-list a{min-height:44px}
@@ -214,21 +219,17 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
 :lang(zh-Hans) #paper .paper-title:before{content:"白皮书"}
 /* The paper and the illustrated introduction share the same pixel lettering. */
 .paper-options{
- position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
- gap:0 clamp(.75rem,4vw,1.55rem);margin:.8rem 0 .1rem;padding-bottom:var(--book-height);--book-height:32px;
- color:#83f4c1;--page-gold:#ffcc78
+ position:relative;isolation:isolate;display:flex;justify-content:center;
+ margin:.8rem 0 .1rem;padding-bottom:var(--book-height);--book-height:32px;color:#83f4c1
 }
-:root[data-theme=light] .paper-options{color:#08664e;--page-gold:#924b0b}
+:root[data-theme=light] .paper-options{color:#08664e}
 .paper-options canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:-1}
 .paper-options a{display:flex;align-items:center;justify-content:center;gap:.5em;max-width:100%;text-align:center;min-height:44px;color:inherit;text-decoration:none}
 .paper-options a:focus-visible{outline-offset:2px}
 .paper-arxiv{font:400 clamp(20px,6.2vw,28px)/1.15 Screen,monospace}
 .paper-arxiv:lang(zh-Hans){font:650 clamp(16px,4.8vw,20px)/1.4 var(--cjk)}
 .paper-arxiv span{width:.68em;height:.68em;background:currentColor;flex-shrink:0;clip-path:polygon(30% 0,100% 0,100% 70%,80% 70%,80% 30%,70% 30%,70% 40%,60% 40%,60% 50%,50% 50%,50% 60%,40% 60%,40% 70%,30% 70%,30% 80%,20% 80%,20% 90%,10% 90%,10% 100%,0 100%,0 80%,10% 80%,10% 70%,20% 70%,20% 60%,30% 60%,30% 50%,40% 50%,40% 40%,50% 40%,50% 30%,60% 30%,60% 20%,30% 20%)}
-.paper-options .paper-pdf{position:relative;padding-inline:.25em;color:var(--page-gold);font:400 clamp(17px,4.8vw,21px)/1.2 Screen,monospace}
-.paper-pdf:lang(zh-Hans){font:600 15px/1.4 var(--cjk)}
 .paper-options a:is(:hover,:focus-visible){color:var(--heading)}
-.paper-pdf:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
 .paper-arxiv::before{content:"";position:absolute;inset:auto 0 0;height:var(--book-height)}
 @media(scripting:none){
  .paper-options{padding-bottom:0}

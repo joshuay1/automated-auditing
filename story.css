@@ -331,7 +331,13 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
 }
 #get-involved::before{
  content:"";position:absolute;inset:-40px 0 -24px;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse at 35% 40%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 69%)
+ background:radial-gradient(ellipse 50% 50% at center,color-mix(in srgb,var(--accent) 8%,transparent),transparent)
+}
+/* Indicate the fragment target at the heading, without framing the whole form. */
+#get-involved:focus{outline:none}
+#get-involved:focus-visible #involve-heading{color:var(--reader-mint)}
+#get-involved:focus-visible #involve-heading::after{
+ content:"";display:inline-block;width:.42em;height:.12em;margin-inline-start:.18em;background:var(--letter-gold)
 }
 .updates-letter{grid-area:1/1/3/2;width:100%;height:auto;align-self:start;color:var(--reader-mint)}
 #involve-heading{

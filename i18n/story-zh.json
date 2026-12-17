@@ -39,7 +39,7 @@
   "alt": "两个 AI 智能体共同开发模型，留下大量运行轨迹。工具调用、测试结果和推理记录与团队消息、代码变更、GPU 计算任务记录和审批文件交织在一起。独立审计人员想查明哪个版本通过了测试，便让企业内部的审计智能体逐一核查。审计智能体发现第三版缺少测试结果，提醒审计人员跟进，同时继续核查第四版。它在报告中隐去姓名，保留测试结果缺失这一信息。原始日志留在企业内部。随后，审计人员与审计智能体共同核对测试版本与发布版本是否一致、训练是否遵守了承诺的规则，以及两国的训练算力是否超出约定上限。",
   "stillAlt": [
     "审计智能体\n\n用 AI 加强对前沿人工智能企业的独立监督",
-    "作者所属机构\nMIT\nOxford AIGI\nAVERI\nOpenAI\nAnthropic\nHugging Face\nETH Zurich\nHillproof\nOpenMined\nLucid Computing\nRedwood Research\nArcadia Impact\nCaesura Research\nFormation Research\nApertus\nCIP\nCornell\nEssex\nGovAI\nIAPS\nJohns Hopkins\nOxford\nSASH\nSPEC\nSTABL\nStanford\nYale",
+    "作者所属机构\nMIT\nOxford AIGI\nAVERI\nOpenAI\nAnthropic\nCaesura Research\nHugging Face\nETH Zurich\nHillproof\nOpenMined\nLucid Computing\nRedwood Research\nArcadia Impact\nFormation Research\nApertus\nCIP\nCornell\nEssex\nGovAI\nIAPS\nJohns Hopkins\nOxford\nSASH\nSPEC\nSTABL\nStanford\nYale",
     "AI 企业正用智能体开发新模型。",
     "智能体写代码、做实验，留下海量记录。",
     "独立监督能跟上吗？ 仅是智能体运行轨迹中的工具调用和推理记录，审计人员就很难看完。",

@@ -2,6 +2,7 @@
 from pathlib import Path
 from bs4 import BeautifulSoup
 from collections import Counter
+from copy import deepcopy
 from fontTools.ttLib import TTFont
 import re,importlib.util,hashlib,json
 ROOT=Path(__file__).resolve().parents[1]
@@ -64,12 +65,21 @@ for name in re.findall(r'motion/story/([a-z]+[.]png)',(ROOT/'story.js').read_tex
 
 # Check the edition against the layout it was translated from.
 layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
+# Figure 1 is shared directly from the English page, including its SVG marker IDs.
+workflow,=en.select('article .audit-workflow')
+layout.find(id=workflow['id']).replace_with(deepcopy(workflow))
 for selector,attr in [('article [id]', 'id'),('article a[href]', 'href')]:
  def values(s):
   return [e[attr] for e in s.select(selector) if not e.find_parent(class_='paper-authors') and not e.find_parent(class_='paper-options') and not e.find_parent(id='illustrated') and e.get('id') not in ('illustrated','explore')]
  assert values(layout)==values(zh), selector
 for page in (en,zh):
  assert len(page.select('main .web-manuscript-art'))==len(page.select('main .phone-figure svg'))==3
+ wide,phone=page.select('.audit-workflow svg')
+ for diagram in (wide,phone):
+  assert all(diagram.find(id=ref) for ref in diagram['aria-labelledby'].split())
+  for arrow in diagram.select('[marker-end]'):
+   ref=arrow['marker-end'].removeprefix('url(#').removesuffix(')')
+   assert diagram.find('marker',id=ref),ref
  markers=page.select('.map-highlight[data-method]')
  points=page.select('.phone-plot [data-point]')
  assert len(markers)==len(points)==49

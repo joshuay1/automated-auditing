@@ -537,3 +537,44 @@ body:has(.reading-dialog[open]) .reading-rail{visibility:hidden}
   html:lang(zh-Hans) .phone-figure {font-family:var(--cjk);font-size:14px;line-height:1.45}
   html:lang(zh-Hans) .method-field {font-size:16px}
 }
+
+/* Figure 1 uses the paper's colors for protected records and human decisions. */
+.audit-workflow {
+  --org:#f1f0ec; --tee:#dceee6; --ink:#1e3941;
+  --agent:#356e60; --agent-ink:#fff;
+  --human:#eed8cb; --human-ink:#79442e;
+  --flow:#1a695b; --review:#904e32;
+  --gate:#d79930; --gate-text:#84510a; --pass:#94bead;
+  --file-back:#83b09e; --file-top:#b2d4c7; --sheet:white; --rule:#71988e;
+  print-color-adjust:exact;
+}
+@media screen {
+  :root[data-theme="dark"] .audit-workflow {
+    --org:#212524; --tee:#1b3c35; --ink:#f0f6f3;
+    --agent:#9de6c8; --agent-ink:#12372f;
+    --human:#533729; --human-ink:#ffdcc6;
+    --flow:#98e3c7; --review:#f7bb98;
+    --gate:#ebb255; --gate-text:#ffd285; --pass:#53796f;
+    --file-back:#659e8d; --file-top:#a5d8c6; --sheet:#e6f5ee; --rule:#669688;
+  }
+}
+#paper .audit-workflow text {
+  font-family:Manrope,var(--cjk,system-ui),sans-serif;
+  font-weight:750; font-size-adjust:none; letter-spacing:0; fill:var(--ink);
+}
+#paper .audit-workflow .agent-label {fill:var(--agent-ink); font-weight:800}
+#paper .audit-workflow .role {fill:var(--human-ink); font-weight:800}
+#paper .audit-workflow .responsibility {fill:var(--human-ink); font-weight:550}
+#paper .audit-workflow .action {fill:var(--flow); font-weight:600}
+#paper .audit-workflow .return {fill:var(--review); font-weight:600}
+#paper .audit-workflow .gate-label {fill:var(--gate-text)}
+#paper .audit-workflow .figure-viewport {overflow:visible; padding:0}
+#paper .audit-workflow svg {text-size-adjust:100%; -webkit-text-size-adjust:100%}
+@media screen and (min-width:820px) {
+  #paper .audit-workflow {width:min(1000px,100vw - 64px); left:50%; transform:translateX(-50%)}
+}
+@media screen and (max-width:819.98px) {
+  .audit-workflow .figure-viewport {display:none}
+  .audit-workflow .phone-figure {display:block; max-width:440px; margin-inline:auto; padding:0}
+  .audit-workflow .phone-figure svg {display:block; width:100%; height:auto}
+}

@@ -33,10 +33,11 @@ in the HTML so returning readers receive the new version.
 
 Content reflects the current collaborative Main draft, including its proposed
 text, the revised example auditing scopes, and the auditor manipulation appendix.
-Preserve the original web figure design: inline SVG, pixel typography, theme
-colours and diagram geometry. At widths up to 650 CSS pixels, each figure uses its vertical
-SVG in the same figure element. Keep both layouts and their labels in
-`i18n/figures-zh.json` in sync. The mobile plot uses the original method IDs
+Each figure has wide and vertical inline SVGs in the same figure element.
+Figure 1 follows the paper’s borderless blocks and switches to its vertical
+layout below 820 CSS pixels. Both languages use its geometry from `index.html`.
+Figures 2 and 3 retain their pixel typography and switch at 650 CSS pixels or less.
+Keep both layouts and their labels in `i18n/figures-zh.json` in sync. The mobile plot uses the original method IDs
 and names via `mobile-map.js`. Run `python3 scripts/build-zh.py` and
 `python3 scripts/verify-zh.py` after edits. Keep tables as row-and-column HTML tables on every
 screen size; do not convert them into cards or stacked labelled entries. Mobile

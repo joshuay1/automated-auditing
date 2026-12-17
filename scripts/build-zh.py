@@ -35,6 +35,9 @@ def main():
     # The Chinese release has its own section order, tables and citations.
     layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
     layout.select_one('.paper-authors').replace_with(s.select_one('.paper-authors').extract())
+    # Figure 1 shares both responsive layouts with the English edition.
+    workflow=s.select_one('.audit-workflow').extract()
+    layout.find(id=workflow['id']).replace_with(workflow)
     options=s.select_one('.paper-options').extract()
     fold=s.select_one('.story-fold').extract()
     illustrated=fold.select_one('#illustrated')
@@ -136,8 +139,19 @@ def main():
     intro.select_one('.skip').string='跳至白皮书 ↓'
     s.select_one('#bridge a').contents[0].replace_with('阅读白皮书 ')
     specs=json.loads((ROOT/'i18n/figures-zh.json').read_text())
-    for i,svg in enumerate(s.select('main svg.web-manuscript-art')):
-        spec=specs[i]
+    for svg,key in zip(workflow.select('svg'),('labels','phoneLabels'),strict=True):
+        svg.title.string=specs[0]['title']
+        svg.desc.string=specs[0]['desc']
+        for node,label in zip(svg.select('text'),specs[0][key],strict=True):
+            # Keep shorter Chinese labels centered on the same block or arrow.
+            spans=node.select('tspan')
+            lines=label.split('|')
+            if len(lines)==1 and len(spans)>1:
+                node['y']=str(float(node['y'])+sum(float(t['dy']) for t in spans)/2)
+                for t in spans[1:]:t.decompose()
+            for span,line in zip(node.select('tspan'),lines,strict=True):
+                span.string=line
+    for svg,spec in zip(s.select('main svg.web-manuscript-art')[1:],specs[1:],strict=True):
         svg.find('title').string=spec['title'];svg.find('desc').string=spec['desc']
         texts=svg.select('text');assert len(texts)==len(spec['labels'])
         for j,(t,label) in enumerate(zip(texts,spec['labels'])):
@@ -148,12 +162,11 @@ def main():
             x=t['x'];t.clear()
             for k,line in enumerate(label.split('|')):
                 span=s.new_tag('tspan');span['x']=x;span['dy']='0' if k==0 else str(spec.get('leading',26));span.string=line
-                if i==0 and j==1 and k==1:span['style']='font-size:14px'
                 t.append(span)
         for title in svg.select('title')[1:]:
             original=title.get_text();title.string=ui.get(original,original)
         svg['data-locale']='zh-Hans'
-    for figure,spec in zip(s.select('main .phone-figure svg'),specs,strict=True):
+    for figure,spec in zip(s.select('main .phone-figure svg')[1:],specs[1:],strict=True):
         figure.find('title').string=spec['title']
         figure.find('desc').string=spec['desc']
         for node,label in zip(figure.select('text'),spec['phoneLabels'],strict=True):

@@ -69,6 +69,9 @@ const chineseReader=document.documentElement.lang==='zh-Hans';
   if (!reference || !note) return;
 
   const groups = [...byline.querySelectorAll('.author-group')];
+  const profiles = new Map([...byline.querySelectorAll('a.author-link')].map(link =>
+    [link.textContent.trim(), link]
+  ));
   const entries = groups.map(group => {
     const copy = group.cloneNode(true);
     copy.querySelector('.note-ref')?.remove();
@@ -95,7 +98,8 @@ const chineseReader=document.documentElement.lang==='zh-Hans';
       const authorName = document.createElement('span');
       if (!tagged && writers.has(name)) mark = '†';
       if (mark === '†') writingTeam.push(name);
-      authorName.textContent = name + mark;
+      const profile = profiles.get(name);
+      authorName.append(profile ?? name, mark);
       person.append(authorName);
       // Independent is a contributor status, not an institution.
       if (org !== 'Independent') {
@@ -110,7 +114,7 @@ const chineseReader=document.documentElement.lang==='zh-Hans';
       const row = document.createElement('li');
       const author = document.createElement('strong');
       const affiliation = document.createElement('span');
-      author.textContent = name;
+      author.append(profile?.cloneNode(true) ?? name);
       affiliation.textContent = chineseReader && org==='Independent' ? '独立研究者' : org;
       row.append(author, affiliation);
       list.append(row);

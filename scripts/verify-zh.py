@@ -64,6 +64,12 @@ for page in (en,zh):
 assert en.select_one('#orgs').get_text()==zh.select_one('#orgs').get_text()
 # Both editions inherit author affiliations and contribution marks from the paper.
 assert en.select_one('.paper-authors').get_text()==zh.select_one('.paper-authors').get_text().replace('†','')
+def author_links(page):
+ links = [(a.get_text(), a['href']) for a in page.select('.paper-authors a.author-link')]
+ assert links and all(url.startswith('https://') for _, url in links)
+ assert len(links) == len({name for name, _ in links})
+ return links
+assert author_links(en) == author_links(zh)
 assert len(en.select('main h5'))==len(zh.select('main h5'))
 for original, translated in zip(en.select('main h5'), zh.select('main h5')):
  assert original.get_text(strip=True)!=translated.get_text(strip=True),original['id']

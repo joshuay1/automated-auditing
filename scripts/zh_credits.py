@@ -13,9 +13,9 @@ def add_writing_credit(html):
     end = html.index('</p>', start)
     byline = html[start:end]
     for name in WRITING_TEAM:
-        pattern = rf'({re.escape(name)} \([^()]+\))(?!†)'
-        byline = re.sub(pattern, r'\1†', byline)
-        assert re.search(rf'{re.escape(name)} \([^()]+\)†', byline), name
+        entry = rf'{re.escape(name)}(?:</a>)? \([^()]+\)'
+        byline = re.sub(rf'({entry})(?!†)', r'\1†', byline)
+        assert re.search(rf'{entry}†', byline), name
     html = html[:start] + byline + html[end:]
     start = html.index('id="note-1"')
     end = html.index('id="note-2"', start)

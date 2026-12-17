@@ -115,6 +115,9 @@
 #paper .compact-byline .author-group{margin:0 0 .7rem}
 .compact-byline .author-group>span{overflow-wrap:anywhere}
 .compact-byline .author-group>span>span:first-child{white-space:nowrap}
+.author-link{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}
+.author-link:is(:hover,:focus-visible){color:var(--accent);text-decoration-color:currentColor}
+.author-link:focus-visible{outline-offset:2px;scroll-margin-block:5rem}
 .compact-byline .institution{font-size:max(.91em,13px);font-weight:400;color:var(--muted)}
 .compact-byline .author-group:is(:first-child,:last-child)>span{display:inline-block;max-width:100%}
 .compact-byline .author-group:is(:first-child,:last-child){font-weight:600;color:var(--heading)}

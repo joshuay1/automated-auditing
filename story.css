@@ -308,3 +308,26 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
 #still-story{background:#030405}
 #still-story>div{max-width:480px;margin:auto}
 #illustrated #bridge[hidden],#illustrated #intro[hidden],#still-story[hidden]{display:none!important}
+
+/* Subscription and research contacts are separate opt-ins. */
+.involve-link{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;font:400 17px/1.2 Screen,monospace;color:var(--accent);text-decoration:none}
+.involve-link:lang(zh-Hans){font:600 14px/1.4 Manrope,var(--cjk)}
+.involve-link span,.involve-actions span,.involve-end span{font-family:system-ui,sans-serif}
+.involve-link:hover,.involve-actions .collaborate:hover,.involve-end a:hover{text-decoration:underline}
+#get-involved{margin-block:clamp(28px,6vw,56px);padding:clamp(20px,4vw,32px);background:var(--surface);color:var(--text);font-size:clamp(16px,2vw,18px);line-height:1.55;text-wrap:pretty;scroll-margin-top:24px}
+#involve-heading{font:400 32px/1.2 Screen,monospace;color:var(--accent);margin-bottom:10px}
+#involve-heading:lang(zh-Hans){font:700 24px/1.45 var(--cjk)}
+.involve-actions,.involve-end{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-block:22px 14px}
+.involve-actions a,.involve-end a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;text-decoration:none;color:var(--accent)}
+.involve-actions .join-list{background:var(--accent);color:var(--background);padding:10px 16px;border-radius:4px}
+.join-list:hover{background:var(--heading)}
+.join-help,.join-address{font-size:14px;line-height:1.55;color:var(--muted)}
+.join-address summary{width:fit-content;padding:6px 0;cursor:pointer;color:var(--accent)}
+.join-address span{user-select:all;overflow-wrap:anywhere;color:var(--text)}
+.involve-end{margin-top:30px}
+@media screen and (max-width:430px){
+ .paper-options .paper-kind{display:none}
+ .involve-actions{flex-direction:column;align-items:stretch}
+ .involve-end{column-gap:16px}
+}
+@media print{.involve-link,#get-involved,.involve-end{display:none!important}}

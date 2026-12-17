@@ -2,7 +2,7 @@
 from pathlib import Path
 from bs4 import BeautifulSoup
 from collections import Counter
-from copy import deepcopy
+from copy import copy
 from fontTools.ttLib import TTFont
 import re,importlib.util,hashlib,json
 ROOT=Path(__file__).resolve().parents[1]
@@ -33,7 +33,14 @@ for page in (en,zh):
  links,=page.select('.paper-options')
  assert page.select_one('.paper-title > .paper-options + h1')
  assert links.select_one('.paper-kind').get_text(strip=True)==('White paper' if page is en else '白皮书')
- link,=links.select('a')
+ link,=links.select('a.paper-arxiv')
+ assert links.select_one('a[href="#get-involved"]')
+ signup,=page.select('article .summary-list + #get-involved')
+ assert signup.select_one('a.join-list')['href'].split('?')[0]=='mailto:'+signup.select_one('.join-address span').get_text(strip=True)
+ form,=signup.select('a.collaborate')
+ assert form['href'].startswith('https://docs.google.com/forms/d/e/') and form['href'].endswith('/viewform')
+ assert page.select_one('.involve-end a[target="_blank"]')['href']==form['href']
+ assert signup.select_one('#involve-heading').get_text(strip=True)==('Get involved' if page is en else '参与项目')
  assert link['href']=='https://arxiv.org/abs/2612.23541'
  assert link.get_text(strip=True)==('Read on arXiv' if page is en else '在 arXiv 阅读英文原文')
  assert link.select_one('svg[aria-hidden="true"] .page-turn')
@@ -67,7 +74,7 @@ for name in re.findall(r'motion/story/([a-z]+[.]png)',(ROOT/'story.js').read_tex
 layout=BeautifulSoup((ROOT/'i18n/zh-layout.html').read_text(),'html.parser')
 # Figure 1 is shared directly from the English page, including its SVG marker IDs.
 workflow,=en.select('article .audit-workflow')
-layout.find(id=workflow['id']).replace_with(deepcopy(workflow))
+layout.find(id=workflow['id']).replace_with(copy(workflow))
 for selector,attr in [('article [id]', 'id'),('article a[href]', 'href')]:
  def values(s):
   return [e[attr] for e in s.select(selector) if not e.find_parent(class_='paper-authors') and not e.find_parent(class_='paper-options') and not e.find_parent(id='illustrated') and e.get('id') not in ('illustrated','explore')]

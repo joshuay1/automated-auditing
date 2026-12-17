@@ -237,6 +237,7 @@ body #paper .paper-title h1{font-family:Manrope,system-ui,sans-serif;letter-spac
  @keyframes unveil{from{opacity:0}to{opacity:1}}
 }
 .story-fold+h2{margin-top:1.35rem}
+@media screen{.story-fold:not([open])+h2{margin-top:clamp(2.5rem,5vw,3rem)}}
 @media print{.story-fold{display:none!important}}
 #still-story a.static-back{display:inline-flex;align-items:center;text-decoration:none}
 :root[data-theme=light] #intro{--black:#fafbf8;--cream:#182d28;--mint:#06634c;--gold:#905312;--coral:#b13726}
